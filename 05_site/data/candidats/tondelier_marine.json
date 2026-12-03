@@ -7,7 +7,7 @@
   "groupe_an": "ECO",
   "groupe_an_note": null,
   "statut": "Désignée",
-  "statut_detail": "Désignée par les adhérents des Écologistes (86 %) le 8 décembre 2025, puis candidature autonome validée en juillet 2026. Le 18 novembre 2026 sur France 2, elle se dit prête à une coalition autour de Jean-Luc Mélenchon et indique rester candidate tant que son mouvement n'a pas tranché. Un vote des adhérents du 10 au 13 décembre 2026 choisira entre son maintien et un ralliement.",
+  "statut_detail": "Désignée par les adhérents des Écologistes (86 %) le 8 décembre 2025, puis candidature autonome validée en juillet 2026. Le 30 novembre 2026, LFI et Les Écologistes annoncent un projet d'accord : s'il est approuvé par le vote des adhérents du 10 au 13 décembre 2026, elle renoncera à sa candidature pour soutenir Jean-Luc Mélenchon. Elle reste candidate d'ici là.",
   "a_verifier": false,
   "date_declaration": "2025-12-08",
   "site_campagne": "https://marinetondelier.fr/",
@@ -18,8 +18,9 @@
     { "titre": "LCP, pas de choix définitif des Écologistes avant la mi-décembre", "url": "https://lcp.fr/actualites/candidature-a-la-presidentielle-pas-de-choix-definitif-des-ecologistes-avant-la-mi", "date": "2026-09-21", "consulte": "2026-11-09" },
     { "titre": "LCP, liste des candidats déjà en lice", "url": "https://lcp.fr/actualites/presidentielle-2027-la-liste-des-candidats-deja-en-lice-et-des-pretendants-436373", "date": "2026-10-14", "consulte": "2026-11-09" },
     { "titre": "Les Écologistes, page Projet 2027", "url": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027", "date": "2026-07-01", "consulte": "2026-11-09" },
-    { "titre": "Reporterre, Marine Tondelier prête à rallier Jean-Luc Mélenchon", "url": "https://reporterre.net/Marine-Tondelier-prete-a-rallier-Jean-Luc-Melenchon-de-nombreux-soutiens-et-quelques", "date": "2026-11-20", "consulte": "2026-11-20" }
+    { "titre": "Reporterre, Marine Tondelier prête à rallier Jean-Luc Mélenchon", "url": "https://reporterre.net/Marine-Tondelier-prete-a-rallier-Jean-Luc-Melenchon-de-nombreux-soutiens-et-quelques", "date": "2026-11-20", "consulte": "2026-11-20" },
+    { "titre": "France 24, Accord LFI-Les Écologistes : les concessions sur l'international seront-elles respectées ?", "url": "https://www.france24.com/fr/france/20261201-presidentielle-2027-accord-la-france-insoumise-les-ecologistes-doutes-concessions-jean-luc-melenchon-personnellement-engage-marine-tondelier", "date": "2026-12-01", "consulte": "2026-12-03" }
   ],
   "confiance": "Bon",
-  "date_maj": "2026-11-20"
+  "date_maj": "2026-12-03"
 }

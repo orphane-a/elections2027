@@ -1,6 +1,6 @@
 {
   "id": "zemmour_eric",
-  "date_verif": "2026-11-26",
+  "date_verif": "2026-12-03",
   "programme_publie": false,
   "themes": {
     "education": [
@@ -126,6 +126,18 @@
         "sous_theme": "Médias",
         "chiffrage": null,
         "source": { "titre": "Var Actu, Éric Zemmour à Toulon : les annonces à retenir de son premier meeting pour 2027 (meeting du 21 novembre 2026)", "url": "https://www.varactu.fr/eric-zemmour-a-toulon-les-annonces-a-retenir-de-son-premier-meeting-pour-2027/", "date": "2026-11-22", "type": "presse", "consulte": "2026-11-26" }
+      },
+      {
+        "texte": "Préserver l'anonymat des utilisateurs sur Internet.",
+        "sous_theme": "Libertés numériques",
+        "chiffrage": null,
+        "source": { "titre": "Var Actu, Éric Zemmour à Toulon : les annonces à retenir de son premier meeting pour 2027", "url": "https://www.varactu.fr/eric-zemmour-a-toulon-les-annonces-a-retenir-de-son-premier-meeting-pour-2027/", "date": "2026-11-22", "type": "presse", "consulte": "2026-12-03" }
+      },
+      {
+        "texte": "Supprimer de nombreuses agences publiques.",
+        "sous_theme": "Administration",
+        "chiffrage": null,
+        "source": { "titre": "Var Actu, Éric Zemmour à Toulon : les annonces à retenir de son premier meeting pour 2027", "url": "https://www.varactu.fr/eric-zemmour-a-toulon-les-annonces-a-retenir-de-son-premier-meeting-pour-2027/", "date": "2026-11-22", "type": "presse", "consulte": "2026-12-03" }
       }
     ],
     "europe": []

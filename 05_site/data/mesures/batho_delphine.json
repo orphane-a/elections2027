@@ -1,6 +1,6 @@
 {
   "id": "batho_delphine",
-  "date_verif": "2026-11-26",
+  "date_verif": "2026-12-03",
   "programme_publie": true,
   "themes": {
     "education": [
@@ -39,7 +39,14 @@
         "source": { "titre": "delphinebatho.fr, « Interdire le Black Friday et ses arnaques »", "url": "https://www.delphinebatho.fr/interdire-le-black-friday-et-ses-arnaques/", "date": "2026-11-22", "type": "site", "consulte": "2026-11-26" }
       }
     ],
-    "travail": [],
+    "travail": [
+      {
+        "texte": "Développer l'économie circulaire, avec un objectif annoncé d'un million d'emplois non délocalisables.",
+        "sous_theme": "Emploi et industrie",
+        "chiffrage": null,
+        "source": { "titre": "Delphine Batho, priorité « La sécurité climatique et la paix »", "url": "https://www.delphinebatho.fr/priorites/la-securite-climatique-et-la-paix/", "date": "2026-11-03", "type": "programme", "consulte": "2026-12-03" }
+      }
+    ],
     "sante": [
       {
         "texte": "Réguler l'installation des médecins et créer des centres de santé pour mettre fin aux déserts médicaux.",
@@ -60,7 +67,14 @@
         "source": { "titre": "Site de campagne, priorité « La pleine santé »", "url": "https://www.delphinebatho.fr/priorites/la-pleine-sante/", "date": "2026-11-03", "type": "site", "consulte": "2026-11-09" }
       }
     ],
-    "logement": [],
+    "logement": [
+      {
+        "texte": "Investir dans la rénovation des logements pour réduire la consommation d'énergie et le coût de la vie.",
+        "sous_theme": "Rénovation énergétique",
+        "chiffrage": null,
+        "source": { "titre": "Delphine Batho, priorité « La sécurité climatique et la paix »", "url": "https://www.delphinebatho.fr/priorites/la-securite-climatique-et-la-paix/", "date": "2026-11-03", "type": "programme", "consulte": "2026-12-03" }
+      }
+    ],
     "securite": [
       {
         "texte": "Créer un ministère de la sécurité civile et voter une loi de programmation budgétaire pour les pompiers.",

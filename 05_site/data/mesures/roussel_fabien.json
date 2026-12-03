@@ -1,6 +1,6 @@
 {
   "id": "roussel_fabien",
-  "date_verif": "2026-11-26",
+  "date_verif": "2026-12-03",
   "programme_publie": false,
   "themes": {
     "education": [
@@ -83,7 +83,20 @@
         "source": { "titre": "France 24, déclaration de candidature de Fabien Roussel sur TF1", "url": "https://www.france24.com/fr/france/20260906-pr%C3%A9sidentielle-2027-fabien-roussel-officialise-sa-candidature-avec-le-pcf", "date": "2026-09-06", "type": "presse", "consulte": "2026-11-09" }
       }
     ],
-    "sante": [],
+    "sante": [
+      {
+        "texte": "Ouvrir 100 000 emplois de personnels de santé à l'hôpital public.",
+        "sous_theme": "Hôpital",
+        "chiffrage": null,
+        "source": { "titre": "Fabien Roussel 2027, Nos propositions", "url": "https://www.fabienroussel2027.fr/pages/1rwsiNi7SAI0XvTGq0MO4N/nos-propositions", "date": null, "type": "site", "consulte": "2026-12-03" }
+      },
+      {
+        "texte": "Faire prendre en charge par la Sécurité sociale 100 % des soins prescrits.",
+        "sous_theme": "Remboursement",
+        "chiffrage": null,
+        "source": { "titre": "Fabien Roussel 2027, Nos propositions", "url": "https://www.fabienroussel2027.fr/pages/1rwsiNi7SAI0XvTGq0MO4N/nos-propositions", "date": null, "type": "site", "consulte": "2026-12-03" }
+      }
+    ],
     "logement": [
       {
         "texte": "Construire un million de logements sociaux en cinq ans, soit 200 000 par an.",
@@ -121,6 +134,13 @@
         "source": { "titre": "Discours de Fabien Roussel à la Fête de l'Humanité 2026", "url": "https://www.pcf.fr/fete_de_lhumanite_2026_discours_de_fabien_roussel", "date": "2026-09-15", "type": "declaration", "consulte": "2026-11-09" }
       }
     ],
-    "europe": []
+    "europe": [
+      {
+        "texte": "Faire sortir la France de l'OTAN et arrêter l'alignement sur les États-Unis.",
+        "sous_theme": "Défense",
+        "chiffrage": null,
+        "source": { "titre": "Fabien Roussel 2027, Nos propositions", "url": "https://www.fabienroussel2027.fr/pages/1rwsiNi7SAI0XvTGq0MO4N/nos-propositions", "date": null, "type": "site", "consulte": "2026-12-03" }
+      }
+    ]
   }
 }

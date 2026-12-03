@@ -6,9 +6,9 @@
   "parti_sigle": "PS",
   "groupe_an": "SOC",
   "groupe_an_note": "Rattachement par son appartenance au PS. Sa candidature est indépendante de la primaire socialiste remportée par Raphaël Glucksmann en octobre 2026.",
-  "statut": "Déclaré",
-  "statut_detail": "Candidature annoncée le 9 juin 2026 sur France Inter, hors primaire. Le 9 novembre 2026 sur Sud Radio, il déclare : « Je suis candidat à l'élection présidentielle ».",
-  "a_verifier": true,
+  "statut": "Retiré",
+  "statut_detail": "Candidature annoncée le 9 juin 2026 sur France Inter, hors primaire. A retiré sa candidature le 3 décembre 2026 sur BFMTV et annoncé son soutien à Raphaël Glucksmann.",
+  "a_verifier": false,
   "date_declaration": "2026-06-09",
   "site_campagne": "https://www.karimbouamrane2027.org/",
   "programme": null,
@@ -17,8 +17,10 @@
     { "titre": "Sud Radio, Karim Bouamrane (PS) : « C'est moi le recours à gauche »", "url": "https://www.sudradio.fr/sud-radio/karim-bouamrane-ps-cest-moi-le-recours-a-gauche", "date": "2026-08-31", "consulte": "2026-11-09" },
     { "titre": "LCP, liste des candidats déjà en lice et des prétendants", "url": "https://lcp.fr/actualites/presidentielle-2027-la-liste-des-candidats-deja-en-lice-et-des-pretendants-436373", "date": "2026-10-14", "consulte": "2026-11-09" },
     { "titre": "Public Sénat, le dernier décompte des candidats", "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-le-dernier-decompte-des-candidats-deja-sur-la-ligne-de-depart", "date": "2026-09-18", "consulte": "2026-11-09" },
-    { "titre": "Sud Radio, Karim Bouamrane : « Il faut arrêter de regarder Mélenchon comme le Superman de la gauche »", "url": "https://www.sudradio.fr/linvite-politique/karim-bouamrane-il-faut-arreter-de-regarder-melenchon-comme-le-superman-de-la-gauche", "date": "2026-11-09", "consulte": "2026-11-20" }
+    { "titre": "Sud Radio, Karim Bouamrane : « Il faut arrêter de regarder Mélenchon comme le Superman de la gauche »", "url": "https://www.sudradio.fr/linvite-politique/karim-bouamrane-il-faut-arreter-de-regarder-melenchon-comme-le-superman-de-la-gauche", "date": "2026-11-09", "consulte": "2026-11-20" },
+    { "titre": "LCP, Présidentielle 2027 : Karim Bouamrane, le maire PS de Saint-Ouen, retire sa candidature et soutient Raphaël Glucksmann", "url": "https://lcp.fr/actualites/presidentielle-2027-karim-bouamrane-le-maire-ps-de-saint-ouen-retire-sa-candidature-et", "date": "2026-12-03", "consulte": "2026-12-03" },
+    { "titre": "franceinfo, direct du 3 décembre 2026 : Karim Bouamrane annonce le retrait de sa candidature et son soutien à Raphaël Glucksmann", "url": "https://www.franceinfo.fr/elections/direct-presidentielle-2027-le-second-quinquennat-d-emmanuel-macron-sera-le-plus-rate-de-la-ve-republique-juge-edouard-philippe_8312049.html", "date": "2026-12-03", "consulte": "2026-12-03" }
   ],
   "confiance": "Moyen",
-  "date_maj": "2026-11-26"
+  "date_maj": "2026-12-03"
 }

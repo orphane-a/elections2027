@@ -1,9 +1,16 @@
 {
   "id": "rohou_erwan",
-  "date_verif": "2026-11-26",
+  "date_verif": "2026-12-03",
   "programme_publie": false,
   "themes": {
-    "education": [],
+    "education": [
+      {
+        "texte": "Faire lutter l'école contre la reproduction des inégalités sociales.",
+        "sous_theme": "Égalité des chances",
+        "chiffrage": null,
+        "source": { "titre": "MEI, Projet politique du MEI pour 2027", "url": "https://les-ecologistes-mei.org/projet-politique-du-mei-pour-2027/", "date": null, "type": "programme", "consulte": "2026-12-03" }
+      }
+    ],
     "ecologie": [
       {
         "texte": "Ne plus ajouter de capacités éoliennes ou intermittentes en attendant la mise en service des 14 réacteurs EPR2.",
@@ -45,8 +52,28 @@
         "source": { "titre": "MEI, Projet politique pour 2027, chapitre 08", "url": "https://les-ecologistes-mei.org/projet-politique-du-mei-pour-2027/", "date": null, "type": "site", "consulte": "2026-11-26" }
       }
     ],
-    "sante": [],
-    "logement": [],
+    "sante": [
+      {
+        "texte": "Garantir l'accès aux soins pour tous, sur l'ensemble du territoire.",
+        "sous_theme": "Accès aux soins",
+        "chiffrage": null,
+        "source": { "titre": "MEI, Projet politique du MEI pour 2027", "url": "https://les-ecologistes-mei.org/projet-politique-du-mei-pour-2027/", "date": null, "type": "programme", "consulte": "2026-12-03" }
+      }
+    ],
+    "logement": [
+      {
+        "texte": "Orienter la construction en priorité vers les zones déjà urbanisées, pour limiter l'artificialisation des sols.",
+        "sous_theme": "Urbanisme",
+        "chiffrage": null,
+        "source": { "titre": "MEI, Projet politique du MEI pour 2027", "url": "https://les-ecologistes-mei.org/projet-politique-du-mei-pour-2027/", "date": null, "type": "programme", "consulte": "2026-12-03" }
+      },
+      {
+        "texte": "Imposer un haut niveau de performance énergétique aux constructions neuves.",
+        "sous_theme": "Construction",
+        "chiffrage": null,
+        "source": { "titre": "MEI, Projet politique du MEI pour 2027", "url": "https://les-ecologistes-mei.org/projet-politique-du-mei-pour-2027/", "date": null, "type": "programme", "consulte": "2026-12-03" }
+      }
+    ],
     "securite": [],
     "immigration": [],
     "institutions": [

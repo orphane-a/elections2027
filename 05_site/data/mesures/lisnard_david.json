@@ -1,6 +1,6 @@
 {
   "id": "lisnard_david",
-  "date_verif": "2026-11-26",
+  "date_verif": "2026-12-03",
   "programme_publie": true,
   "themes": {
     "education": [
@@ -97,6 +97,18 @@
         "sous_theme": "Logement social",
         "chiffrage": null,
         "source": { "titre": "Nouvelle Énergie, programme, axe 2 « Réussir une nouvelle ambition française »", "url": "https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/", "date": null, "type": "programme", "consulte": "2026-11-09" }
+      },
+      {
+        "texte": "Supprimer le diagnostic de performance énergétique (DPE) et les interdictions de louer liées à la performance énergétique.",
+        "sous_theme": "Location et DPE",
+        "chiffrage": null,
+        "source": { "titre": "SeLoger, Présidentielles : focus sur les propositions de David Lisnard pour le logement", "url": "https://edito.seloger.com/actualites/presidentielles/presidentielles-focus-propositions-de-david-lisnard-logement-article", "date": "2026-11-19", "type": "presse", "consulte": "2026-12-03" }
+      },
+      {
+        "texte": "Construire 500 000 logements par an, notamment en transformant des zones commerciales et en mobilisant les terrains de l'État.",
+        "sous_theme": "Construction",
+        "chiffrage": null,
+        "source": { "titre": "SeLoger, Présidentielles : focus sur les propositions de David Lisnard pour le logement", "url": "https://edito.seloger.com/actualites/presidentielles/presidentielles-focus-propositions-de-david-lisnard-logement-article", "date": "2026-11-19", "type": "presse", "consulte": "2026-12-03" }
       }
     ],
     "securite": [

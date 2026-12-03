@@ -1,6 +1,6 @@
 {
   "id": "polony_natacha",
-  "date_verif": "2026-11-26",
+  "date_verif": "2026-12-03",
   "programme_publie": false,
   "themes": {
     "education": [],
@@ -27,7 +27,14 @@
         "source": { "titre": "LCP, Natacha Polony annonce sa candidature (entretien sur France Inter)", "url": "https://lcp.fr/actualites/natacha-polony-annonce-sa-candidature-a-l-election-presidentielle-443808", "date": "2026-10-14", "type": "declaration", "consulte": "2026-11-09" }
       }
     ],
-    "sante": [],
+    "sante": [
+      {
+        "texte": "Rembourser à 100 % les bilans de dépistage du handicap dès la suspicion d'un trouble, sans attendre la reconnaissance par la MDPH.",
+        "sous_theme": "Handicap",
+        "chiffrage": null,
+        "source": { "titre": "Concours pluripro, Natacha Polony dévoile son « plan handicap » pour 2027", "url": "https://www.concourspluripro.fr/exercice-pluriprofessionnel/coordination/formation-au-reperage-precoce-referent-de-parcours-conges", "date": "2026-12-02", "type": "presse", "consulte": "2026-12-03" }
+      }
+    ],
     "logement": [],
     "securite": [],
     "immigration": [],
