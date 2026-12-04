@@ -188,7 +188,7 @@ test('script en ligne de commande : run complet, régénération et rapport', ()
     assert.match(out, new RegExp(`Mise à jour du ${RUN_MAJ_FR}`));
     assert.match(out, /Fiches vérifiées : (\d+) sur \1\n/);
     const html = fs.readFileSync(path.join(tmp, '05_site/public/index.html'), 'utf8');
-    assert.match(html, new RegExp(`Dernière vérification de toutes les fiches : ${RUN_MAJ_FR}\\.`));
+    assert.match(html, new RegExp(`Dernière vérification : ${RUN_MAJ_FR}\\.`));
     assert.match(html, /Aucun nouveau candidat ni nouveau programme lors de la dernière mise à jour\./);
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 });

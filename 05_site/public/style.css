@@ -75,6 +75,15 @@ footer.pied .liens a{display:inline-flex;align-items:center;min-height:44px}
 .tuile:hover{border-color:var(--texte);box-shadow:0 0 0 1px var(--texte)}
 .tuile .emo{display:flex;align-items:center;justify-content:center;width:36px;height:36px;background:#fff;border-radius:50%;font-size:20px;line-height:1}
 .tuile h3{margin:0;font-family:var(--corps);font-size:16px;font-weight:600;line-height:1.25;letter-spacing:0}
+/* Cartouche de thème sans état ni date (ticket 108) : icône et nom seuls */
+.tuile.seule{justify-content:space-between;gap:14px;min-height:96px}
+.tuile.seule .emo{flex:none}
+.tuile.seule :is(h2,h3){margin:0;font-family:var(--corps);font-size:17px;font-weight:600;line-height:1.25;letter-spacing:0}
+@media (max-width:520px){
+  .tuile.seule{flex-direction:row;align-items:center;justify-content:flex-start;min-height:64px;gap:10px}
+  .tuile.seule :is(h2,h3){font-size:15px}
+  .tuile.seule .emo{width:30px;height:30px;font-size:17px}
+}
 .etat{display:flex;align-items:center;gap:8px;margin-top:auto;font-size:14px;color:var(--doux)}
 .pt{display:inline-block;flex:none;width:12px;height:12px;border-radius:50%}
 .pt.ok{background:var(--texte)}
