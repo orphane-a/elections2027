@@ -167,3 +167,14 @@ test('style : cartouche sans état, 96 pixels sur ordinateur, 64 pixels en ligne
   assert.ok(iOrdi > 0 && iTel > iOrdi);
   assert.match(css.slice(iTel), /\.tuile\.seule :is\(h2,h3\)\{font-size:15px\}/);
 });
+
+test('téléphone : la page Tous les thèmes garde la grille commune (deux colonnes), l\'icône ne se tasse pas', () => {
+  situation();
+  const { 'themes.html': html } = generer(tmp);
+  assert.match(html, /<div class="tuiles" style="margin-bottom:40px">/);
+  assert.equal(/<div class="tuiles" style="[^"]*grid-template-columns/.test(html), false);
+  const css = fs.readFileSync(path.join(tmp, '05_site', 'src', 'style.css'), 'utf8');
+  assert.match(css, /\.tuile\.seule \.emo\{flex:none\}/);
+  const iTel = css.indexOf('.tuile.seule{flex-direction:row');
+  assert.match(css.slice(iTel), /^[^}]*\}\s*\.tuile\.seule :is\(h2,h3\)\{font-size:15px\}\s*\.tuile\.seule \.emo\{width:30px;height:30px;font-size:17px\}/);
+});
