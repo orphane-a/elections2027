@@ -1,6 +1,6 @@
 {
   "id": "cheve_joel",
-  "date_verif": "2026-11-20",
+  "date_verif": "2026-12-03",
   "programme_publie": false,
   "themes": {
     "education": [],
@@ -35,8 +35,27 @@
           "type": "declaration",
           "consulte": "2026-11-16"
         }
+      },
+      {
+        "texte": "Faire vérifier par la HATVP (Haute Autorité pour la transparence de la vie publique) les déclarations d'intérêts des ministres avant leur nomination.",
+        "sous_theme": "Transparence",
+        "chiffrage": null,
+        "source": { "titre": "Joël Chevé, page « Programme »", "url": "https://joelcheve.fr/programme/", "date": null, "type": "site", "consulte": "2026-12-03" }
       }
     ],
-    "europe": []
+    "europe": [
+      {
+        "texte": "Soumettre à référendum toute nouvelle adhésion à l'Union européenne.",
+        "sous_theme": "Élargissement",
+        "chiffrage": null,
+        "source": { "titre": "Joël Chevé, page « Programme »", "url": "https://joelcheve.fr/programme/", "date": null, "type": "site", "consulte": "2026-12-03" }
+      },
+      {
+        "texte": "Faire ratifier les traités internationaux les plus engageants après un vote du Parlement.",
+        "sous_theme": "Traités",
+        "chiffrage": null,
+        "source": { "titre": "Joël Chevé, page « Programme »", "url": "https://joelcheve.fr/programme/", "date": null, "type": "site", "consulte": "2026-12-03" }
+      }
+    ]
   }
 }

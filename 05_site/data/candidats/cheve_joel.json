@@ -10,7 +10,7 @@
   "statut_detail": "Président du mouvement La France adulte, il demande aux élus leur parrainage pour la présidentielle dans une lettre datée du 27 mars 2026. Aucune date d'annonce de candidature trouvée.",
   "a_verifier": true,
   "date_declaration": null,
-  "site_campagne": "https://www.lafranceadulte.fr/election2027",
+  "site_campagne": "https://joelcheve.fr/",
   "programme": null,
   "sources": [
     {
@@ -36,8 +36,9 @@
       "url": "https://www.lafranceadulte.fr/election2027",
       "date": null,
       "consulte": "2026-11-16"
-    }
+    },
+    { "titre": "Joël Chevé, page « Programme »", "url": "https://joelcheve.fr/programme/", "date": null, "consulte": "2026-12-03" }
   ],
   "confiance": "Faible",
-  "date_maj": "2026-11-20"
+  "date_maj": "2026-12-03"
 }

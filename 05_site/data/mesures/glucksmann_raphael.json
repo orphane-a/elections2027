@@ -1,6 +1,6 @@
 {
   "id": "glucksmann_raphael",
-  "date_verif": "2026-11-20",
+  "date_verif": "2026-12-03",
   "programme_publie": false,
   "themes": {
     "education": [
@@ -145,6 +145,12 @@
         "sous_theme": "Constitution",
         "chiffrage": null,
         "source": { "titre": "Révolution écologique : les premiers 100 jours (livret de campagne, première partie)", "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_100_jours_revolution_ecologique_accessible.pdf", "date": "2026-11-09", "type": "programme", "consulte": "2026-11-20" }
+      },
+      {
+        "texte": "Adopter une loi de programmation écologique, sur le modèle de la loi de programmation militaire, qui s'impose chaque année aux lois de finances.",
+        "sous_theme": "Lois de programmation",
+        "chiffrage": null,
+        "source": { "titre": "Glucksmann 2027, livret « Révolution pour sortir des énergies fossiles : les premiers 100 jours », p. 14", "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_100_jours_revolution_ecologique_accessible.pdf", "date": "2026-11-09", "type": "programme", "consulte": "2026-12-03" }
       }
     ],
     "europe": [

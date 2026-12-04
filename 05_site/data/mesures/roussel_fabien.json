@@ -1,9 +1,28 @@
 {
   "id": "roussel_fabien",
-  "date_verif": "2026-11-20",
+  "date_verif": "2026-12-03",
   "programme_publie": false,
   "themes": {
-    "education": [],
+    "education": [
+      {
+        "texte": "Abroger Parcoursup et la réforme du bac de 2019, et supprimer le contrôle continu au bac.",
+        "sous_theme": "Lycée et orientation",
+        "chiffrage": null,
+        "source": { "titre": "franceinfo, Fabien Roussel propose la mise en place de 60 000 « policiers, gendarmes et douaniers » de proximité (opération « Nos services publics »)", "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-fabien-roussel-propose-la-mise-en-place-de-60-000-policiers-gendarmes-et-douaniers-de-proximite_8279156.html", "date": "2026-11-12", "type": "declaration", "consulte": "2026-11-26" }
+      },
+      {
+        "texte": "Recruter 90 000 enseignants.",
+        "sous_theme": "Enseignants",
+        "chiffrage": null,
+        "source": { "titre": "franceinfo, Fabien Roussel propose la mise en place de 60 000 « policiers, gendarmes et douaniers » de proximité (opération « Nos services publics »)", "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-fabien-roussel-propose-la-mise-en-place-de-60-000-policiers-gendarmes-et-douaniers-de-proximite_8279156.html", "date": "2026-11-12", "type": "declaration", "consulte": "2026-11-26" }
+      },
+      {
+        "texte": "Demander davantage de mixité sociale aux écoles privées.",
+        "sous_theme": "École",
+        "chiffrage": null,
+        "source": { "titre": "franceinfo, Fabien Roussel propose la mise en place de 60 000 « policiers, gendarmes et douaniers » de proximité (opération « Nos services publics »)", "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-fabien-roussel-propose-la-mise-en-place-de-60-000-policiers-gendarmes-et-douaniers-de-proximite_8279156.html", "date": "2026-11-12", "type": "declaration", "consulte": "2026-11-26" }
+      }
+    ],
     "ecologie": [
       {
         "texte": "Installer 2 millions de pompes à chaleur par an dans les logements.",
@@ -64,7 +83,20 @@
         "source": { "titre": "France 24, déclaration de candidature de Fabien Roussel sur TF1", "url": "https://www.france24.com/fr/france/20260906-pr%C3%A9sidentielle-2027-fabien-roussel-officialise-sa-candidature-avec-le-pcf", "date": "2026-09-06", "type": "presse", "consulte": "2026-11-09" }
       }
     ],
-    "sante": [],
+    "sante": [
+      {
+        "texte": "Ouvrir 100 000 emplois de personnels de santé à l'hôpital public.",
+        "sous_theme": "Hôpital",
+        "chiffrage": null,
+        "source": { "titre": "Fabien Roussel 2027, Nos propositions", "url": "https://www.fabienroussel2027.fr/pages/1rwsiNi7SAI0XvTGq0MO4N/nos-propositions", "date": null, "type": "site", "consulte": "2026-12-03" }
+      },
+      {
+        "texte": "Faire prendre en charge par la Sécurité sociale 100 % des soins prescrits.",
+        "sous_theme": "Remboursement",
+        "chiffrage": null,
+        "source": { "titre": "Fabien Roussel 2027, Nos propositions", "url": "https://www.fabienroussel2027.fr/pages/1rwsiNi7SAI0XvTGq0MO4N/nos-propositions", "date": null, "type": "site", "consulte": "2026-12-03" }
+      }
+    ],
     "logement": [
       {
         "texte": "Construire un million de logements sociaux en cinq ans, soit 200 000 par an.",
@@ -85,7 +117,14 @@
         "source": { "titre": "Journal de l'Agence, propositions de septembre 2026", "url": "https://www.journaldelagence.com/1414457-presidentielle-2027-les-propositions-de-fabien-roussel-pour-relancer-le-logement", "date": "2026-10-28", "type": "presse", "consulte": "2026-11-09" }
       }
     ],
-    "securite": [],
+    "securite": [
+      {
+        "texte": "Créer 60 000 postes de policiers, gendarmes et douaniers de proximité, notamment contre le narcotrafic.",
+        "sous_theme": "Police de proximité",
+        "chiffrage": "Coût annoncé : 1 Md€ pour l'ensemble du plan sécurité.",
+        "source": { "titre": "franceinfo, Fabien Roussel propose la mise en place de 60 000 « policiers, gendarmes et douaniers » de proximité (opération « Nos services publics »)", "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-fabien-roussel-propose-la-mise-en-place-de-60-000-policiers-gendarmes-et-douaniers-de-proximite_8279156.html", "date": "2026-11-12", "type": "declaration", "consulte": "2026-11-26" }
+      }
+    ],
     "immigration": [],
     "institutions": [
       {
@@ -95,6 +134,13 @@
         "source": { "titre": "Discours de Fabien Roussel à la Fête de l'Humanité 2026", "url": "https://www.pcf.fr/fete_de_lhumanite_2026_discours_de_fabien_roussel", "date": "2026-09-15", "type": "declaration", "consulte": "2026-11-09" }
       }
     ],
-    "europe": []
+    "europe": [
+      {
+        "texte": "Faire sortir la France de l'OTAN et arrêter l'alignement sur les États-Unis.",
+        "sous_theme": "Défense",
+        "chiffrage": null,
+        "source": { "titre": "Fabien Roussel 2027, Nos propositions", "url": "https://www.fabienroussel2027.fr/pages/1rwsiNi7SAI0XvTGq0MO4N/nos-propositions", "date": null, "type": "site", "consulte": "2026-12-03" }
+      }
+    ]
   }
 }

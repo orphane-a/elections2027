@@ -1,5 +1,35 @@
 [
   {
+    "date": "2026-12-03",
+    "nouveautes": [
+      {
+        "type": "candidat_retire",
+        "candidat": "bouamrane_karim",
+        "phrase": "Karim Bouamrane (Parti socialiste (mouvement La France humaine et forte)) a retiré sa candidature.",
+        "source": {
+          "titre": "LCP, Présidentielle 2027 : Karim Bouamrane, le maire PS de Saint-Ouen, retire sa candidature et soutient Raphaël Glucksmann",
+          "url": "https://lcp.fr/actualites/presidentielle-2027-karim-bouamrane-le-maire-ps-de-saint-ouen-retire-sa-candidature-et",
+          "date": "2026-12-03"
+        }
+      }
+    ]
+  },
+  {
+    "date": "2026-11-26",
+    "nouveautes": [
+      {
+        "type": "candidat_retire",
+        "candidat": "ruffin_francois",
+        "phrase": "François Ruffin (Debout !) a retiré sa candidature.",
+        "source": {
+          "titre": "LCP, François Ruffin se retire de la présidentielle 2027 sans soutenir aucun des candidats de gauche encore en lice",
+          "url": "https://lcp.fr/actualites/francois-ruffin-se-retire-de-la-presidentielle-2027-sans-soutenir-aucun-des-candidats-de",
+          "date": "2026-11-21"
+        }
+      }
+    ]
+  },
+  {
     "date": "2026-11-20",
     "nouveautes": [
       {

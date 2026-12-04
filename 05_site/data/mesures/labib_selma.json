@@ -1,6 +1,6 @@
 {
   "id": "labib_selma",
-  "date_verif": "2026-11-20",
+  "date_verif": "2026-12-03",
   "programme_publie": false,
   "themes": {
     "education": [],
@@ -48,6 +48,12 @@
         "sous_theme": "Régularisation",
         "chiffrage": null,
         "source": { "titre": "NPA-Révolutionnaires, intervention de Selma Labib à la fête de l'Humanité 2026", "url": "https://npa-revolutionnaires.org/articles/intervention-de-selma-labib-a-la-fete-de-lhumanite-2026", "date": "2026-09-15", "type": "declaration", "consulte": "2026-11-09" }
+      },
+      {
+        "texte": "Instaurer l'égalité des droits entre Français et étrangers.",
+        "sous_theme": "Droits des étrangers",
+        "chiffrage": null,
+        "source": { "titre": "NPA-Révolutionnaires, intervention de Selma Labib au meeting du 28 novembre", "url": "https://npa-revolutionnaires.org/articles/meeting-de-lancement-de-campagne-de-selma-labib-conductrice-de-bus-et-candidate-du-npa-r", "date": "2026-11-28", "type": "declaration", "consulte": "2026-12-03" }
       }
     ],
     "institutions": [],

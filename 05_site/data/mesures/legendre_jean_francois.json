@@ -1,6 +1,6 @@
 {
   "id": "legendre_jean_francois",
-  "date_verif": "2026-11-20",
+  "date_verif": "2026-12-03",
   "programme_publie": true,
   "themes": {
     "education": [
@@ -103,6 +103,12 @@
           "type": "programme",
           "consulte": "2026-11-16"
         }
+      },
+      {
+        "texte": "Augmenter les impôts uniquement pour les hauts revenus et réduire les possibilités d'optimisation fiscale.",
+        "sous_theme": "Fiscalité",
+        "chiffrage": null,
+        "source": { "titre": "Jean-François Legendre, manifeste « 64 % : vers une alternative citoyenne en France »", "url": "https://docs.google.com/document/d/1G4dUZaI20umZghEgSgRGCQeiWDJ2fiwhLZvtUK7hofc/edit", "date": null, "type": "programme", "consulte": "2026-12-03" }
       }
     ],
     "travail": [

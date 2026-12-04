@@ -7,7 +7,7 @@ Statut : Déclaré. Candidat pour la quatrième fois ; son site affiche « Candi
 À vérifier : non
 Site de campagne : https://www.dupontaignan.fr
 Programme officiel (lien et date) : pas encore publié
-Mesures retenues par thème : Éducation 0, Écologie 0, Pouvoir d'achat 2, Travail 1, Santé 0, Logement 0, Sécurité 3, Immigration 3, Institutions 1, Europe 2 (détail dans 02_themes et 05_site/data/mesures/dupont_aignan_nicolas.json)
+Mesures retenues par thème : Éducation 1, Écologie 3, Pouvoir d'achat 3, Travail 3, Santé 1, Logement 1, Sécurité 3, Immigration 3, Institutions 3, Europe 3 (détail dans 02_themes et 05_site/data/mesures/dupont_aignan_nicolas.json)
 Niveau de confiance des sources : Moyen
 Sources de cette fiche :
 1. LCP, liste des candidats déjà en lice et des prétendants (14 octobre 2026) https://lcp.fr/actualites/presidentielle-2027-la-liste-des-candidats-deja-en-lice-et-des-pretendants-436373, consulté le 9 novembre 2026
@@ -15,4 +15,4 @@ Sources de cette fiche :
 1. Brut, Dupont-Aignan annonce sa candidature à la présidentielle (17 novembre 2025) https://www.brut.media/fr/articles/dupont-aignan-annonce-sa-candidature-a-la-presidentielle, consulté le 9 novembre 2026
 1. Site de campagne de Nicolas Dupont-Aignan (8 novembre 2026) https://www.dupontaignan.fr, consulté le 9 novembre 2026
 1. Debout la France, page « Notre projet » (actualisation du programme 2027 en cours) https://www.debout-la-france.fr/notre-projet/, consulté le 9 novembre 2026
-Dernière mise à jour : 2026-11-09
+Dernière mise à jour : 2026-12-03

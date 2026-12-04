@@ -1,6 +1,6 @@
 {
   "id": "mikolajczak_antoine",
-  "date_verif": "2026-11-20",
+  "date_verif": "2026-12-03",
   "programme_publie": true,
   "themes": {
     "education": [
@@ -35,10 +35,23 @@
         "sous_theme": "Gouvernance écologique",
         "chiffrage": null,
         "source": { "titre": "Parti Équinoxe, Notre programme 2027", "url": "https://parti-equinoxe.fr/programme-2027/", "date": null, "type": "programme", "consulte": "2026-11-09" }
+      },
+      {
+        "texte": "Respecter les avis de l'Anses (agence de sécurité sanitaire) et les interdictions européennes sur les pesticides.",
+        "sous_theme": "Pesticides",
+        "chiffrage": null,
+        "source": { "titre": "Parti Équinoxe, Notre programme, L'essentiel", "url": "https://parti-equinoxe.fr/programme-2027/", "date": null, "type": "programme", "consulte": "2026-12-03" }
       }
     ],
     "pouvoir_achat": [],
-    "travail": [],
+    "travail": [
+      {
+        "texte": "Valoriser les voies technologiques et professionnelles et renforcer la formation dans chaque secteur vital ou stratégique.",
+        "sous_theme": "Formation et emploi",
+        "chiffrage": null,
+        "source": { "titre": "Parti Équinoxe, Notre programme, L'essentiel", "url": "https://parti-equinoxe.fr/programme-2027/", "date": null, "type": "programme", "consulte": "2026-12-03" }
+      }
+    ],
     "sante": [
       {
         "texte": "Créer un bilan de prévention santé entièrement pris en charge.",
