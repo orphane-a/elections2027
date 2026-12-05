@@ -1,5 +1,20 @@
 // Elections 2027 : petits comportements de la fiche thème (aucun cookie, aucun suivi)
+
+// Mélange de Fisher Yates, non biaisé : renvoie un nouveau tableau, le tableau reçu ne change pas.
+// alea : fonction qui renvoie un nombre dans [0, 1[ (Math.random par défaut). Partagée avec build.mjs et les tests.
+function melanger(t, alea) {
+  var r = alea || Math.random, s = Array.prototype.slice.call(t);
+  for (var i = s.length - 1; i > 0; i--) {
+    var j = Math.floor(r() * (i + 1)), x = s[i];
+    s[i] = s[j];
+    s[j] = x;
+  }
+  return s;
+}
+if (typeof module === 'object' && module.exports) module.exports = { melanger: melanger };
+
 (function () {
+  if (typeof document === 'undefined') return;
   // Copier le lien de la fiche
   var copy = document.getElementById('copier');
   if (copy) copy.addEventListener('click', function () {
@@ -19,34 +34,69 @@
     });
   });
 
+  // Ordre aléatoire (ticket 109) : à chaque chargement, les cartes « Programmes 2027 » sont mélangées,
+  // puis la liste « Pas encore de proposition publiée » par un tirage séparé. Rien n'est mémorisé.
+  // Deux colonnes : choisit la carte qui ouvre la colonne 2 pour équilibrer les hauteurs.
+  // Renvoie cette carte, ou null quand la liste tient sur une seule colonne.
+  var uneColonne = function (ul) { var n = getComputedStyle(ul).columnCount; return n === '1' || n === 'auto'; };
+  var couper = function (ul) {
+    var lis = Array.prototype.slice.call(ul.children);
+    lis.forEach(function (li) { li.classList.remove('col2'); });
+    if (lis.length < 2 || uneColonne(ul)) return null;
+    var h = lis.map(function (li) { return li.offsetHeight; });
+    var total = h.reduce(function (a, b) { return a + b; }, 0), cumul = 0, meilleur = 1, ecart = Infinity;
+    h.forEach(function (x, i) {
+      cumul += x;
+      var e = Math.abs(total - 2 * cumul);
+      if (i < h.length - 1 && e < ecart) { ecart = e; meilleur = i + 1; }
+    });
+    lis[meilleur].classList.add('col2');
+    return lis[meilleur];
+  };
+  var liste = document.querySelector('.qpq-liste');
+  var cartesPc = [];
+  var col2Tous = null;
+  if (liste) {
+    cartesPc = melanger(Array.prototype.slice.call(liste.querySelectorAll('.pc')));
+    cartesPc.forEach(function (c) { liste.appendChild(c); });
+    col2Tous = couper(liste);
+    liste.classList.add('melangee');
+  }
+  var attente = document.querySelector('.att-liste');
+  if (attente) {
+    melanger(Array.prototype.slice.call(attente.children)).forEach(function (li) { attente.appendChild(li); });
+    attente.classList.add('melangee');
+  }
+  // Lien vers une carte (#cand-<id>, depuis une fiche candidat) : la carte a bougé, on la remet en vue,
+  // tout de suite, puis une fois la page chargée (le navigateur peut défiler vers l'ancre après le script).
+  var cible = null;
+  if (location.hash.indexOf('#cand-') === 0) {
+    try { cible = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { /* ancre mal formée : rien à faire */ }
+  }
+  var allerAncre = function () { if (cible) cible.scrollIntoView(); };
+  allerAncre();
+  if (cible) {
+    window.addEventListener('load', function () { allerAncre(); setTimeout(allerAncre, 0); });
+    // L'utilisatrice reprend la main dès qu'elle fait défiler la page
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (t) {
+      window.addEventListener(t, function () { cible = null; }, { once: true, passive: true });
+    });
+  }
+
   // Filtre par sous thème : un candidat sans mesure sur le sous thème n'est pas masqué.
   // Il passe sous le bloc des candidats qui ont une mesure sur ce sous thème, avec la mention
-  // « Aucune mesure clef retenue sur ce sous thème ». Chaque bloc reste dans l'ordre alphabétique.
+  // « Aucune mesure clef retenue sur ce sous thème ». Chaque bloc garde l'ordre aléatoire tiré au chargement.
   var filtres = document.querySelectorAll('.f[data-sub]');
-  var liste = document.querySelector('.qpq-liste');
+  var subCourant = 'tous';
+  var listeSans = null;
   if (liste && filtres.length) {
-    var cartesPc = Array.prototype.slice.call(liste.querySelectorAll('.pc'));
-    var col2Initiale = liste.querySelector('.pc.col2');
-    var listeSans = document.createElement('ul');
-    listeSans.className = 'qpq-liste sans';
+    listeSans = document.createElement('ul');
+    listeSans.className = 'qpq-liste sans melangee';
     listeSans.setAttribute('aria-label', 'Candidats sans mesure clef sur ce sous thème');
     listeSans.hidden = true;
     liste.parentNode.insertBefore(listeSans, liste.nextSibling);
-    // Deux colonnes : choisit la carte qui ouvre la colonne 2 pour équilibrer les hauteurs
-    var couper = function (ul) {
-      var lis = Array.prototype.slice.call(ul.children);
-      lis.forEach(function (li) { li.classList.remove('col2'); });
-      if (lis.length < 2 || getComputedStyle(ul).columnCount === '1') return;
-      var h = lis.map(function (li) { return li.offsetHeight; });
-      var total = h.reduce(function (a, b) { return a + b; }, 0), cumul = 0, meilleur = 1, ecart = Infinity;
-      h.forEach(function (x, i) {
-        cumul += x;
-        var e = Math.abs(total - 2 * cumul);
-        if (i < h.length - 1 && e < ecart) { ecart = e; meilleur = i + 1; }
-      });
-      lis[meilleur].classList.add('col2');
-    };
     var appliquer = function (sub) {
+      subCourant = sub;
       filtres.forEach(function (x) {
         var actif = x.getAttribute('data-sub') === sub;
         x.setAttribute('aria-pressed', actif ? 'true' : 'false');
@@ -69,8 +119,9 @@
       sans.forEach(function (c) { listeSans.appendChild(c); });
       listeSans.hidden = sans.length === 0;
       if (sub === 'tous') {
+        // Retour à « Tous » : l'ordre et la coupure des colonnes tirés au chargement
         cartesPc.forEach(function (c) { c.classList.remove('col2'); });
-        if (col2Initiale) col2Initiale.classList.add('col2');
+        if (col2Tous) col2Tous.classList.add('col2');
       } else {
         couper(liste);
         couper(listeSans);
@@ -82,8 +133,25 @@
     filtres.forEach(function (b) {
       b.addEventListener('click', function () { appliquer(b.getAttribute('data-sub')); });
     });
-    // À l'impression, toutes les mesures sont dépliées dans l'ordre alphabétique : on revient à « Tous »
+    // À l'impression, toutes les mesures sont dépliées, dans l'ordre affiché à l'écran : on revient à « Tous »
     window.addEventListener('beforeprint', function () { appliquer('tous'); });
+  }
+  // Passage d'une à deux colonnes (rotation, fenêtre agrandie) : la coupure est recalculée.
+  // Déplier une mesure ne change pas le nombre de colonnes, donc aucune carte ne change de colonne.
+  if (liste) {
+    var colonnes = uneColonne(liste);
+    var recouper = function () {
+      if (subCourant === 'tous') col2Tous = couper(liste);
+      else { couper(liste); if (listeSans) couper(listeSans); }
+    };
+    window.addEventListener('resize', function () {
+      var c = uneColonne(liste);
+      if (c !== colonnes) { colonnes = c; recouper(); }
+    });
+    // Les polices changent un peu la hauteur des cartes : coupure recalculée une fois chargées, si rien n'est déplié
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {
+      if (!document.querySelector('.mbtn[aria-expanded="true"]')) { recouper(); allerAncre(); }
+    });
   }
 
   // Groupes à l Assemblée : un clic ouvre la bulle (nom complet, raison du vote, candidats rattachés).
@@ -145,6 +213,7 @@
 // Cloche des nouveautés (ticket 90) : ouverture au clic, à Entrée ou Espace, fermeture par Échap, « Fermer » ou clic extérieur.
 // Pastille : nombre de nouveautés pas encore vues, mémorisé dans le navigateur (localStorage), jamais de cookie.
 (function () {
+  if (typeof document === 'undefined') return;
   var cloche = document.querySelector('.cloche');
   if (!cloche) return;
   var btn = cloche.querySelector('.cloche-js');

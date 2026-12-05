@@ -456,6 +456,11 @@ table.liste th,table.liste td{text-align:left;padding:10px 8px;border-bottom:1px
 }
 .vote-tete .titre-ic{align-items:flex-start}
 .qpq-liste .pc.col2{break-before:column}
+/* Ordre aléatoire (ticket 109) : les listes restent cachées le temps du mélange, pour éviter un saut visible.
+   Filet de sécurité : si le script ne tourne pas, elles réapparaissent seules après 1,5 seconde. */
+.js .qpq-liste:not(.melangee),.js .att-liste:not(.melangee){visibility:hidden;animation:montrer-liste 0s 1.5s forwards}
+@keyframes montrer-liste{to{visibility:visible}}
+@media print{.qpq-liste,.att-liste{visibility:visible!important}}
 @container (max-width:640px){.qpq-liste{columns:auto}}
 @media print{.qpq-liste{columns:auto}.ginfo{display:none}.pc-logo.sigle,.vbarre span,.vrow svg,.vic{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 /* Cloche des nouveautés (ticket 90) : contenu écrit à la génération, JavaScript pour ouvrir, fermer et la pastille */
