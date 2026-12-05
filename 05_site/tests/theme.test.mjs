@@ -8,6 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
 
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const THEMES = ['education', 'ecologie', 'pouvoir_achat', 'travail', 'sante', 'logement', 'securite', 'immigration', 'institutions', 'europe'];
@@ -70,11 +71,15 @@ for (const slug of THEMES) {
     assert.deepEqual(ordre, [...ordre].sort((a, b) => a - b), 'ordre des blocs');
   });
 
-  test(`${slug} : cartes dans l'ordre alphabétique, 3 mesures au maximum, chaque mesure se déplie seule`, () => {
+  test(`${slug} : chaque carte une seule fois (ordre aléatoire, non imposé), 3 mesures au maximum, chaque mesure se déplie seule`, () => {
     const html = base.page(slug);
     const ids = cartes(html).map((c) => c.id);
     const attendus = candidats.filter((c) => mesures(c, slug).length).map((c) => c.id);
-    assert.deepEqual(ids, attendus);
+    assert.equal(new Set(ids).size, ids.length, 'carte en double');
+    assert.deepEqual([...ids].sort(), [...attendus].sort());
+    const att = enAttente(html);
+    assert.equal(new Set(att).size, att.length, 'candidat en attente en double');
+    assert.ok((html.match(/class="pc col2"/g) || []).length <= 1, 'une seule carte ouvre la colonne 2');
     for (const c of cartes(html)) {
       const n = (c.html.match(/class="mbtn"/g) || []).length;
       assert.ok(n >= 1 && n <= 3, `${c.id} : ${n} mesures`);
@@ -288,4 +293,50 @@ test('thème actif : sa couleur légèrement foncée et un encadrement épais, j
   assert.ok(css.includes('.chip[aria-current=page],.tsel li a[aria-current=page],.tsel summary{background:var(--bg);background:color-mix(in srgb,var(--bg) 90%,#14202E);color:var(--texte);border:2.5px solid var(--texte);font-weight:700}'));
   assert.equal(/(chip|tsel)[^{]*{[^}]*background:var(--accent)/.test(css), false);
   assert.match(base.page('sante'), /<summary aria-describedby="tsel-lab" style="--bg:#FBDCE5">/);
+});
+
+// Ticket 109 : ordre aléatoire des candidats sur les fiches thème
+test('ordre aléatoire : aucune fiche thème ni la méthode n\'annonce un ordre alphabétique, les nouveaux textes sont là', () => {
+  for (const slug of THEMES) {
+    const html = decoder(base.page(slug));
+    assert.equal(/ordre alphab/i.test(html), false, `${slug} : ordre alphabétique annoncé`);
+    if (cartes(base.page(slug)).length) assert.ok(html.includes('Ordre aléatoire, différent à chaque visite, 3 mesures au maximum chacun.'), `${slug} : compteur`);
+    if (enAttente(base.page(slug)).length) assert.ok(html.includes("dès qu'ils publieront. Ordre aléatoire.</p>"), `${slug} : intro en attente`);
+  }
+  const methode = decoder(base.page('methode'));
+  assert.ok(methode.includes('les candidats sans mesure publiée, dans un ordre aléatoire'));
+  assert.ok(methode.includes('Sur les fiches thème, les candidats sont présentés dans un ordre aléatoire, différent à chaque visite. Sur la liste des candidats, ils sont dans l\'ordre alphabétique.'));
+  assert.ok(methode.includes('Sur les fiches thème, les candidats apparaissent désormais dans un ordre aléatoire, différent à chaque visite.'));
+  assert.equal(/même ton, ordre alphab/i.test(methode), false);
+  const accueil = decoder(base.page('index'));
+  assert.ok(accueil.includes("Les candidats sont présentés dans un ordre aléatoire sur les fiches thème, et dans l'ordre alphabétique sur la liste des candidats."));
+});
+
+test('ordre aléatoire : la fonction de mélange garde les mêmes éléments et produit des ordres variés', () => {
+  const { melanger } = createRequire(import.meta.url)('../src/app.js');
+  const t = Array.from({ length: 12 }, (_, i) => `c${i}`);
+  const copie = [...t];
+  const ordres = new Set();
+  const premiers = {};
+  for (let k = 0; k < 3000; k++) {
+    const m = melanger(t);
+    assert.equal(m.length, t.length);
+    assert.deepEqual([...m].sort(), [...t].sort());
+    ordres.add(m.join(','));
+    premiers[m[0]] = (premiers[m[0]] || 0) + 1;
+  }
+  assert.deepEqual(t, copie, 'le tableau reçu ne change pas');
+  assert.ok(ordres.size > 2900, `ordres différents : ${ordres.size}`);
+  // Non biaisé : chaque élément ouvre la liste environ 250 fois sur 3000
+  for (const x of t) assert.ok(premiers[x] > 150 && premiers[x] < 350, `${x} en tête ${premiers[x]} fois`);
+  assert.deepEqual(melanger([]), []);
+  assert.deepEqual(melanger(['seul']), ['seul']);
+  // Tirage contrôlé : un aléa toujours nul donne une rotation déterministe (Fisher Yates)
+  assert.deepEqual(melanger([1, 2, 3], () => 0), [2, 3, 1]);
+});
+
+test('ordre aléatoire : deux générations du site ne donnent pas toujours le même ordre', () => {
+  const autre = generer();
+  const diff = THEMES.some((slug) => cartes(base.page(slug)).map((c) => c.id).join() !== cartes(autre.page(slug)).map((c) => c.id).join());
+  assert.ok(diff, 'ordre identique sur les 10 fiches entre deux générations');
 });
