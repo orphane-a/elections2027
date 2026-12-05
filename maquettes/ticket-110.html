@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maquette du ticket 110 : choix des sous thèmes</title>
+<style>
+:root{
+  --fond:#F7F6FC; --carte:#FFFFFF; --texte:#14202E; --doux:#3B4656; --doux2:#4A5666;
+  --trait:#D5DBE3; --accent:#3A35C8; --gris:#EEF0F3; --gris-bord:#6B7788;
+  --ambre:#FFF1CC; --ambre-texte:#4A3000; --rouge:#B3261E; --rouge-fond:#FDECEA; --vert:#1E6B3A; --vert-fond:#E6F4EA;
+  --corps:system-ui,-apple-system,"Segoe UI",sans-serif; --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#E4E3EE;color:var(--texte);font-family:var(--corps);font-size:16px;line-height:1.55}
+a{color:inherit}
+.lnk{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+h1,h2,h3{letter-spacing:-.02em}
+code{background:var(--gris);padding:1px 6px;border-radius:6px;font-size:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Cadre de la maquette */
+.doc{max-width:1320px;margin:0 auto;padding:32px 20px 80px}
+.doc>header h1{margin:0 0 6px;font-size:30px}
+.doc>header p{margin:0 0 8px;max-width:84ch;color:var(--doux)}
+.sommaire{margin:14px 0 0;padding:14px 18px 14px 38px;background:#fff;border:1px solid #C9C8D8;border-radius:12px;max-width:84ch;font-size:15px}
+.sommaire li{margin:3px 0}
+.ecran{margin-top:56px}
+.ecran>h2{margin:0 0 4px;font-size:22px}
+.ecran>p.note{margin:0 0 14px;max-width:84ch;color:var(--doux);font-size:15px}
+.cadre{background:var(--fond);border:1px solid #C9C8D8;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(20,32,46,.06)}
+.barre{display:flex;align-items:center;gap:8px;padding:8px 14px;background:#fff;border-bottom:1px solid var(--trait);font-size:13px;color:var(--doux2)}
+.barre i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--trait)}
+.barre span{margin-left:8px;padding:2px 10px;background:var(--gris);border-radius:999px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tel{width:375px;max-width:100%}
+.cote{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.cote>div{flex:1 1 380px;min-width:0}
+.etiq{display:inline-block;margin:0 0 8px;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:600}
+.etiq.avant{background:var(--rouge-fond);color:var(--rouge)}
+.etiq.apres{background:var(--vert-fond);color:var(--vert)}
+.etiq.neutre{background:var(--gris);color:var(--doux)}
+.notes{margin:14px 0 0;padding:0 0 0 20px;max-width:90ch;font-size:15px;color:var(--doux)}
+.notes li{margin:4px 0}
+
+/* Site (repris de 05_site/src/style.css) */
+.wrap{padding:0 clamp(16px,4vw,48px) 28px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--trait)}
+.logo{font-weight:700;font-size:20px}
+.navs{display:flex;gap:20px;font-size:15px}
+.bandeau{margin:20px 0 8px;padding:clamp(20px,4vw,36px);border-radius:24px;background:#FFE6BF}
+.bandeau.bleu{background:#D8E7FA}
+.bandeau .ariane{margin:0 0 8px;font-size:15px;color:var(--doux)}
+.bandeau h1{margin:0;font-size:clamp(28px,5vw,44px);line-height:1.05}
+.sect-t{margin:28px 0 6px;font-size:24px;font-weight:600}
+.compteur{margin:0 0 18px;max-width:72ch;font-size:15px;color:var(--doux)}
+.filtre{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:24px}
+.filtre-t{display:inline-flex;align-items:center;gap:6px;margin:0;font-size:14px;font-weight:600;color:var(--doux)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;max-width:100%;padding:4px;background:#E6E5EF;border-radius:12px}
+.f{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px 0 14px;background:transparent;color:var(--doux);border:0;border-radius:9px;font:600 14px var(--corps);cursor:pointer}
+.f.on{background:#fff;color:var(--texte);box-shadow:0 1px 3px rgba(20,32,46,.18)}
+.f .nb{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:20px;padding:0 6px;background:rgba(255,255,255,.7);border-radius:999px;font-size:12px;color:var(--doux2)}
+.f.on .nb{background:var(--accent);color:#fff}
+.f.retire{background:var(--rouge-fond);color:var(--rouge);text-decoration:line-through}
+.liste{columns:2 380px;column-gap:24px;margin:0;padding:0;list-style:none}
+.pc{display:block;break-inside:avoid;margin:0 0 20px;padding:6px 0 10px;background:#fff;border:1px solid var(--trait);border-left-width:6px;border-radius:14px;box-shadow:0 1px 3px rgba(20,32,46,.06)}
+.pc-tete{display:flex;align-items:center;gap:14px;padding:14px 20px}
+.photo{flex:none;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:var(--gris);border:2px solid var(--trait);font-weight:700;font-size:15px;color:var(--doux)}
+.pc-id h3{margin:0;font-size:17px;font-weight:700;line-height:1.25;letter-spacing:0}
+.pc-id p{margin:3px 0 0;font-size:14px;color:var(--doux2)}
+.pc-mes{list-style:none;margin:0 18px;padding:6px 0 0;border-top:1px solid var(--trait)}
+.pc-mes>li+li{border-top:1px dotted var(--trait)}
+.mbtn{display:flex;gap:10px;align-items:flex-start;width:100%;min-height:44px;padding:10px 0;background:none;border:0;text-align:left;font:inherit;color:inherit}
+.mbtn .plus{flex:none;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin-top:2px;border:1.5px solid var(--gris-bord);border-radius:6px;font-weight:700;font-size:15px;line-height:1;color:var(--doux)}
+.mdet{padding:0 0 14px 32px;font-size:15px}
+.mdet p{margin:0 0 8px}
+.tag{display:inline-block;padding:2px 10px;background:var(--gris);color:var(--doux);border-radius:6px;font-size:13px;font-weight:600}
+.aucun{margin:0 18px;padding:12px 0 4px;border-top:1px solid var(--trait);font-size:15px;color:var(--doux2)}
+.vide{margin:0;padding:20px;background:#fff;border:1px dashed var(--gris-bord);border-radius:14px;color:var(--doux)}
+.marque{outline:3px solid var(--vert);outline-offset:3px;border-radius:6px}
+
+/* Console et fichiers */
+.console{margin:0;padding:18px 20px;background:#14202E;color:#E8ECF2;font:14px/1.6 var(--mono);white-space:pre-wrap;overflow-x:auto}
+.console .ok{color:#8FD6A6}.console .ko{color:#FFB4A9}.console .av{color:#FFD98A}.console .gr{color:#A9B4C2}
+.table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+.table th,.table td{padding:8px 12px;border-bottom:1px solid var(--trait);text-align:left;vertical-align:top}
+.table th{background:var(--gris);font-weight:600}
+.boite{overflow-x:auto}
+.md{padding:20px 24px;background:#fff;font-size:15px}
+.md h3{margin:0 0 8px;font-size:18px}
+.md p{margin:0 0 10px;max-width:72ch}
+
+/* Téléphone */
+.tel .wrap{padding:0 16px 20px}
+.tel .navs{display:none}
+.tel .burger{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid var(--texte);border-radius:10px;font-weight:600;font-size:15px;background:#fff}
+.burger{display:none}
+.tel .bandeau{padding:20px;border-radius:18px}
+.tel .bandeau h1{font-size:28px}
+.tel .seg{display:flex;width:100%}
+.tel .f{flex:1 1 auto;justify-content:center;min-height:44px;padding:0 10px}
+.tel .liste{columns:1}
+.tel .pc{border-left-width:5px;margin-bottom:16px}
+.tel .pc-tete{gap:12px;padding:12px 14px}
+.tel .pc-mes,.tel .aucun{margin:0 12px}
+</style>
+</head>
+<body>
+<div class="doc">
+<header>
+<h1>Ticket 110 : choix des sous thèmes</h1>
+<p>Chaque mesure est rangée dans un sous thème d'une liste fermée, au plus 4 par thème, la même pour tous les candidats. Le bouton « Autres sujets » disparaît. Le design du filtre ne change pas : seuls les libellés et les nombres changent.</p>
+<p>Les nombres affichés pour Pouvoir d'achat sont calculés sur les 61 mesures actuelles avec la table de correspondance proposée. Ils seront confirmés après la relecture d'Anne.</p>
+<ol class="sommaire">
+<li>Avant et après : le filtre de la page Pouvoir d'achat</li>
+<li>Page thème, filtre sur « Tous » (ordinateur)</li>
+<li>Page thème, filtre sur « Salaires et revenus » (ordinateur)</li>
+<li>Page Travail et emploi : même étiquette « Retraites » pour deux candidats</li>
+<li>Page thème sur téléphone (375 pixels) : « Tous », puis un sous thème</li>
+<li>États utiles : thème sans mesure, sous thème vide, sans JavaScript</li>
+<li>Génération du site : succès, puis mesures signalées dans « Points à vérifier »</li>
+<li>Table de correspondance présentée à Anne</li>
+<li>Page Méthode : nouveau paragraphe</li>
+</ol>
+</header>
+
+<section class="ecran">
+<h2>1. Avant et après : le filtre de la page Pouvoir d'achat</h2>
+<p class="note">Aujourd'hui, 55 mesures sur 61 tombent dans « Autres sujets ». Après migration, les 61 mesures se répartissent sur les 4 sous thèmes de la liste, dans l'ordre du fichier du thème.</p>
+<div class="cadre"><div class="wrap" style="padding-top:20px">
+<span class="etiq avant">Avant</span>
+<div class="filtre"><p class="filtre-t">Filtrer par sous thème</p>
+<div class="seg"><button class="f on" type="button" aria-pressed="true">Tous<span class="nb">61</span></button><button class="f" type="button">Énergie<span class="nb">6</span></button><button class="f retire" type="button">Autres sujets<span class="nb">55</span></button></div></div>
+<span class="etiq apres">Après</span>
+<div class="filtre" style="margin-bottom:4px"><p class="filtre-t">Filtrer par sous thème</p>
+<div class="seg"><button class="f on" type="button" aria-pressed="true">Tous<span class="nb">61</span></button><button class="f" type="button">Salaires et revenus<span class="nb">21</span></button><button class="f" type="button">Impôts et taxes<span class="nb">15</span></button><button class="f" type="button">Prix et énergie<span class="nb">20</span></button><button class="f" type="button">Aides et prestations sociales<span class="nb">5</span></button></div></div>
+</div></div>
+<ul class="notes"><li>21 + 15 + 20 + 5 = 61 : la somme des boutons est toujours égale au nombre de « Tous ».</li><li>Au plus 4 boutons en plus de « Tous ». Plus de bouton fourre tout.</li></ul>
+</section>
+
+<section class="ecran">
+<h2>2. Page thème, filtre sur « Tous » (ordinateur)</h2>
+<p class="note">Extrait de la section « Programmes 2027 ». Une mesure dépliée montre l'étiquette du sous thème : c'est le même libellé que le bouton du filtre (encadré vert).</p>
+<div class="cadre">
+<div class="barre"><i></i><i></i><i></i><span>demandez-le-programme.fr/pouvoir_achat.html</span></div>
+<div class="wrap">
+<div class="top"><span class="logo">Demandez le programme</span><nav class="navs"><a href="#">Thèmes</a><a href="#">Candidats</a><a href="#">Méthode</a></nav></div>
+<div class="bandeau"><p class="ariane">Accueil, puis Thèmes</p><h1>Pouvoir d'achat</h1></div>
+<h2 class="sect-t">Programmes 2027</h2>
+<p class="compteur"><strong>24 candidats sur 39</strong> ont publié sur ce thème, soit 61 mesures clefs. Ordre alphabétique, 3 mesures au maximum chacun. Touchez une mesure pour voir son chiffrage et sa source.</p>
+<div class="filtre"><p class="filtre-t">Filtrer par sous thème</p>
+<div class="seg"><button class="f on" type="button" aria-pressed="true">Tous<span class="nb">61</span></button><button class="f" type="button" aria-pressed="false">Salaires et revenus<span class="nb">21</span></button><button class="f" type="button" aria-pressed="false">Impôts et taxes<span class="nb">15</span></button><button class="f" type="button" aria-pressed="false">Prix et énergie<span class="nb">20</span></button><button class="f" type="button" aria-pressed="false">Aides et prestations sociales<span class="nb">5</span></button></div></div>
+<ul class="liste">
+<li class="pc" style="border-left-color:#7B2CBF"><div class="pc-tete"><span class="photo">NA</span><div class="pc-id"><h3>Nathalie Arthaud</h3><p>Lutte ouvrière</p></div></div>
+<ul class="pc-mes">
+<li><button class="mbtn" type="button" aria-expanded="true"><span class="plus">−</span><span>Porter le SMIC à 2 200 euros nets et indexer salaires, retraites et pensions sur l'inflation.</span></button>
+<div class="mdet"><p><span class="tag marque">Salaires et revenus</span></p><p>Source : <a class="lnk" href="#">Dépliant de campagne de Nathalie Arthaud, « Le camp des travailleurs »</a></p></div></li>
+<li><button class="mbtn" type="button" aria-expanded="false"><span class="plus">+</span><span>Obliger TotalEnergies à vendre son carburant à prix coûtant.</span></button></li>
+</ul></li>
+<li class="pc" style="border-left-color:#4A7A1E"><div class="pc-tete"><span class="photo">GA</span><div class="pc-id"><h3>Gabriel Attal</h3><p>Renaissance</p></div></div>
+<ul class="pc-mes">
+<li><button class="mbtn" type="button" aria-expanded="false"><span class="plus">+</span><span>Supprimer des cotisations sur le travail pour augmenter le salaire net, soit environ 250 euros nets de plus par mois au salaire médian.</span></button></li>
+<li><button class="mbtn" type="button" aria-expanded="false"><span class="plus">+</span><span>Garantir la stabilité des prix de l'électricité pendant cinq ans.</span></button></li>
+<li><button class="mbtn" type="button" aria-expanded="true"><span class="plus">−</span><span>Instaurer un bouclier tarifaire pour maintenir bas le prix de l'eau nécessaire au quotidien.</span></button>
+<div class="mdet"><p><span class="tag marque">Prix et énergie</span></p><p>Source : <a class="lnk" href="#">attalpresident.fr, Instaurer un bouclier tarifaire sur le prix de l'eau</a></p></div></li>
+</ul></li>
+<li class="pc" style="border-left-color:#1F3A93"><div class="pc-tete"><span class="photo">ML</span><div class="pc-id"><h3>Marine Le Pen</h3><p>Rassemblement national</p></div></div>
+<ul class="pc-mes">
+<li><button class="mbtn" type="button" aria-expanded="false"><span class="plus">+</span><span>Baisser la TVA sur l'essence, le gazole, l'électricité et le gaz de 20 % à 5,5 %.</span></button></li>
+<li><button class="mbtn" type="button" aria-expanded="false"><span class="plus">+</span><span>Exonérer d'impôt sur le revenu les moins de 30 ans, jusqu'à quatre fois le Smic.</span></button></li>
+<li><button class="mbtn" type="button" aria-expanded="true"><span class="plus">−</span><span>Accorder une part fiscale pleine dès le deuxième enfant, au lieu d'une demi part pour chacun des deux premiers.</span></button>
+<div class="mdet"><p><span class="tag marque">Impôts et taxes</span></p><p>Source : <a class="lnk" href="#">LCP, Permis de conduire gratuit, exonération d'impôt jusqu'à 30 ans</a></p></div></li>
+</ul></li>
+<li class="pc" style="border-left-color:#B3261E"><div class="pc-tete"><span class="photo">JM</span><div class="pc-id"><h3>Jean-Luc Mélenchon</h3><p>La France insoumise</p></div></div>
+<ul class="pc-mes">
+<li><button class="mbtn" type="button" aria-expanded="false"><span class="plus">+</span><span>Porter le Smic à 1 700 euros net par mois dès l'arrivée au pouvoir.</span></button></li>
+<li><button class="mbtn" type="button" aria-expanded="false"><span class="plus">+</span><span>Encadrer le prix des produits alimentaires de première nécessité et interdire la réduflation (moins de produit pour le même prix).</span></button></li>
+<li><button class="mbtn" type="button" aria-expanded="true"><span class="plus">−</span><span>Garantir à chaque personne un revenu au niveau du seuil de pauvreté, soit 1 337 euros par mois pour une personne seule.</span></button>
+<div class="mdet"><p><span class="tag marque">Aides et prestations sociales</span></p><p>Source : <a class="lnk" href="#">L'Avenir en commun 2027, partie 3, chapitre 1</a></p></div></li>
+</ul></li>
+</ul>
+</div></div>
+<ul class="notes"><li>La part fiscale de Marine Le Pen était classée « Familles » : son effet principal est une baisse d'impôt, elle va dans « Impôts et taxes ».</li><li>Le bouclier sur l'eau de Gabriel Attal était classé « Eau » : il va dans « Prix et énergie ».</li></ul>
+</section>
+
+<section class="ecran">
+<h2>3. Page thème, filtre sur « Salaires et revenus » (ordinateur)</h2>
+<p class="note">Seules les mesures du sous thème restent visibles. Une carte sans mesure sur ce sous thème garde son en-tête et affiche une phrase simple, comme aujourd'hui.</p>
+<div class="cadre"><div class="wrap" style="padding-top:20px">
+<div class="filtre"><p class="filtre-t">Filtrer par sous thème</p>
+<div class="seg"><button class="f" type="button" aria-pressed="false">Tous<span class="nb">61</span></button><button class="f on" type="button" aria-pressed="true">Salaires et revenus<span class="nb">21</span></button><button class="f" type="button" aria-pressed="false">Impôts et taxes<span class="nb">15</span></button><button class="f" type="button" aria-pressed="false">Prix et énergie<span class="nb">20</span></button><button class="f" type="button" aria-pressed="false">Aides et prestations sociales<span class="nb">5</span></button></div></div>
+<p class="sr" role="status">21 mesures affichées pour le sous thème Salaires et revenus.</p>
+<ul class="liste">
+<li class="pc" style="border-left-color:#7B2CBF"><div class="pc-tete"><span class="photo">NA</span><div class="pc-id"><h3>Nathalie Arthaud</h3><p>Lutte ouvrière</p></div></div>
+<ul class="pc-mes"><li><button class="mbtn" type="button"><span class="plus">+</span><span>Porter le SMIC à 2 200 euros nets et indexer salaires, retraites et pensions sur l'inflation.</span></button></li></ul></li>
+<li class="pc" style="border-left-color:#4A7A1E"><div class="pc-tete"><span class="photo">GA</span><div class="pc-id"><h3>Gabriel Attal</h3><p>Renaissance</p></div></div>
+<ul class="pc-mes"><li><button class="mbtn" type="button"><span class="plus">+</span><span>Supprimer des cotisations sur le travail pour augmenter le salaire net, soit environ 250 euros nets de plus par mois au salaire médian.</span></button></li></ul></li>
+<li class="pc" style="border-left-color:#1F3A93"><div class="pc-tete"><span class="photo">ML</span><div class="pc-id"><h3>Marine Le Pen</h3><p>Rassemblement national</p></div></div>
+<p class="aucun">Aucune mesure clef retenue sur ce sous thème.</p></li>
+<li class="pc" style="border-left-color:#B3261E"><div class="pc-tete"><span class="photo">JM</span><div class="pc-id"><h3>Jean-Luc Mélenchon</h3><p>La France insoumise</p></div></div>
+<ul class="pc-mes"><li><button class="mbtn" type="button"><span class="plus">+</span><span>Porter le Smic à 1 700 euros net par mois dès l'arrivée au pouvoir.</span></button></li></ul></li>
+</ul>
+</div></div>
+</section>
+
+<section class="ecran">
+<h2>4. Page Travail et emploi : même étiquette pour un même sujet</h2>
+<p class="note">Deux candidats qui proposent une mesure sur les retraites ont la même étiquette « Retraites ». L'ancien libellé « Cumul emploi-retraite » rejoint aussi « Retraites ».</p>
+<div class="cadre"><div class="wrap" style="padding-top:20px">
+<div class="filtre"><p class="filtre-t">Filtrer par sous thème</p>
+<div class="seg"><button class="f" type="button" aria-pressed="false">Tous<span class="nb">80</span></button><button class="f on" type="button" aria-pressed="true">Retraites<span class="nb">25</span></button><button class="f" type="button" aria-pressed="false">Emploi et chômage<span class="nb">19</span></button><button class="f" type="button" aria-pressed="false">Temps et conditions de travail<span class="nb">19</span></button><button class="f" type="button" aria-pressed="false">Entreprises et industrie<span class="nb">17</span></button></div></div>
+<ul class="liste">
+<li class="pc" style="border-left-color:#2E7D32"><div class="pc-tete"><span class="photo">XB</span><div class="pc-id"><h3>Xavier Bertrand</h3><p>Nous France</p></div></div>
+<ul class="pc-mes"><li><button class="mbtn" type="button" aria-expanded="true"><span class="plus">−</span><span>Il défend la retraite par capitalisation.</span></button><div class="mdet"><p><span class="tag marque">Retraites</span></p></div></li></ul></li>
+<li class="pc" style="border-left-color:#C2185B"><div class="pc-tete"><span class="photo">RG</span><div class="pc-id"><h3>Raphaël Glucksmann</h3><p>Place publique</p></div></div>
+<ul class="pc-mes"><li><button class="mbtn" type="button" aria-expanded="true"><span class="plus">−</span><span>Il propose d'abroger la réforme des retraites de 2023 et de revenir à un âge de départ à 62 ans.</span></button><div class="mdet"><p><span class="tag marque">Retraites</span></p></div></li></ul></li>
+</ul>
+</div></div>
+<ul class="notes"><li>Les nombres de Travail et emploi sont une estimation à confirmer avec la table de correspondance (80 mesures au total).</li></ul>
+</section>
+
+<section class="ecran">
+<h2>5. Page thème sur téléphone (375 pixels)</h2>
+<p class="note">Le filtre prend toute la largeur et les boutons passent à la ligne, comme aujourd'hui. Les libellés de 5 mots au plus tiennent sur deux lignes de boutons.</p>
+<div class="cote">
+<div><span class="etiq neutre">Filtre sur « Tous »</span>
+<div class="cadre tel">
+<div class="barre"><i></i><span>pouvoir_achat.html</span></div>
+<div class="wrap">
+<div class="top"><span class="logo" style="font-size:17px">Demandez le programme</span><button class="burger" type="button">Menu</button></div>
+<div class="bandeau"><p class="ariane">Accueil, puis Thèmes</p><h1>Pouvoir d'achat</h1></div>
+<h2 class="sect-t" style="font-size:21px">Programmes 2027</h2>
+<div class="filtre"><p class="filtre-t">Filtrer par sous thème</p>
+<div class="seg"><button class="f on" type="button" aria-pressed="true">Tous<span class="nb">61</span></button><button class="f" type="button">Salaires et revenus<span class="nb">21</span></button><button class="f" type="button">Impôts et taxes<span class="nb">15</span></button><button class="f" type="button">Prix et énergie<span class="nb">20</span></button><button class="f" type="button">Aides et prestations sociales<span class="nb">5</span></button></div></div>
+<ul class="liste">
+<li class="pc" style="border-left-color:#B3261E"><div class="pc-tete"><span class="photo">JM</span><div class="pc-id"><h3>Jean-Luc Mélenchon</h3><p>La France insoumise</p></div></div>
+<ul class="pc-mes">
+<li><button class="mbtn" type="button"><span class="plus">+</span><span>Porter le Smic à 1 700 euros net par mois dès l'arrivée au pouvoir.</span></button></li>
+<li><button class="mbtn" type="button" aria-expanded="true"><span class="plus">−</span><span>Encadrer le prix des produits alimentaires de première nécessité.</span></button><div class="mdet"><p><span class="tag marque">Prix et énergie</span></p></div></li>
+</ul></li>
+</ul>
+</div></div></div>
+<div><span class="etiq neutre">Filtre sur « Aides et prestations sociales »</span>
+<div class="cadre tel">
+<div class="barre"><i></i><span>pouvoir_achat.html</span></div>
+<div class="wrap" style="padding-top:16px">
+<div class="filtre"><p class="filtre-t">Filtrer par sous thème</p>
+<div class="seg"><button class="f" type="button" aria-pressed="false">Tous<span class="nb">61</span></button><button class="f" type="button">Salaires et revenus<span class="nb">21</span></button><button class="f" type="button">Impôts et taxes<span class="nb">15</span></button><button class="f" type="button">Prix et énergie<span class="nb">20</span></button><button class="f on" type="button" aria-pressed="true">Aides et prestations sociales<span class="nb">5</span></button></div></div>
+<ul class="liste">
+<li class="pc" style="border-left-color:#B3261E"><div class="pc-tete"><span class="photo">JM</span><div class="pc-id"><h3>Jean-Luc Mélenchon</h3><p>La France insoumise</p></div></div>
+<ul class="pc-mes"><li><button class="mbtn" type="button"><span class="plus">+</span><span>Garantir à chaque personne un revenu au niveau du seuil de pauvreté, soit 1 337 euros par mois pour une personne seule.</span></button></li></ul></li>
+<li class="pc" style="border-left-color:#4A7A1E"><div class="pc-tete"><span class="photo">GA</span><div class="pc-id"><h3>Gabriel Attal</h3><p>Renaissance</p></div></div>
+<p class="aucun">Aucune mesure clef retenue sur ce sous thème.</p></li>
+</ul>
+</div></div></div>
+</div>
+</section>
+
+<section class="ecran">
+<h2>6. États utiles</h2>
+<p class="note">Ces comportements existent déjà et sont conservés.</p>
+<div class="cote">
+<div><span class="etiq neutre">Vide : aucun candidat n'a publié sur le thème</span>
+<div class="cadre"><div class="wrap" style="padding-top:16px"><h2 class="sect-t" style="margin-top:0">Programmes 2027</h2><p class="vide">Aucun candidat n'a encore publié de proposition sur ce thème.</p><p class="compteur" style="margin-top:10px">Pas de filtre affiché.</p></div></div></div>
+<div><span class="etiq neutre">Sous thème sans mesure : pas de bouton</span>
+<div class="cadre"><div class="wrap" style="padding-top:16px"><div class="filtre"><p class="filtre-t">Filtrer par sous thème</p><div class="seg"><button class="f on" type="button" aria-pressed="true">Tous<span class="nb">9</span></button><button class="f" type="button">Accès aux soins<span class="nb">4</span></button><button class="f" type="button">Hôpital<span class="nb">5</span></button></div></div>
+<p class="compteur">Exemple : « Assurance maladie et médicaments » et « Prévention et santé publique » restent dans la liste du thème Santé, sans bouton tant qu'aucune mesure n'y est rangée.</p></div></div></div>
+<div><span class="etiq neutre">Chargement et sans JavaScript</span>
+<div class="cadre"><div class="wrap" style="padding-top:16px"><p class="compteur">Le site est généré à l'avance : pas d'écran de chargement. Sans JavaScript, le filtre est masqué et toutes les mesures sont visibles. À l'impression, toutes les mesures sont imprimées avec leur étiquette.</p></div></div></div>
+</div>
+</section>
+
+<section class="ecran">
+<h2>7. Génération du site : succès, puis erreur</h2>
+<p class="note">La génération (<code>node build.mjs</code>) et les tests vérifient la liste fermée. Une mesure hors liste ou sans sous thème est signalée avec le candidat, le thème et le texte de la mesure, et un test échoue avant toute mise en ligne.</p>
+<div class="cote">
+<div><span class="etiq apres">Succès</span>
+<div class="cadre"><pre class="console"><span class="gr">$ node build.mjs</span>
+<span class="ok">✅ Site généré : 39 candidats, 10/10 thèmes avec bilan, 39 fichiers de mesures.</span>
+<span class="ok">🗂️  Sous thèmes : 649 mesures rangées, 0 hors liste.</span>
+
+<span class="gr">$ npm test</span>
+<span class="ok">✓ chaque thème a 2 à 4 sous thèmes
+✓ chaque mesure a un sous thème de la liste de son thème
+✓ aucune page ne contient « Autres sujets »
+✓ les compteurs du filtre font la somme de « Tous »</span></pre></div></div>
+<div><span class="etiq avant">Erreur</span>
+<div class="cadre"><pre class="console"><span class="gr">$ node build.mjs</span>
+<span class="ok">✅ Site généré : 39 candidats, 10/10 thèmes avec bilan, 39 fichiers de mesures.</span>
+<span class="av">⚠️  Points à vérifier :
+ - sous thème hors liste : durif_sylvain / pouvoir_achat, « Divers » n'est pas dans la liste du thème (Salaires et revenus, Impôts et taxes, Prix et énergie, Aides et prestations sociales). Mesure : « Effacer les dettes. »
+ - sous thème manquant : egger_clara / travail. Mesure : « Commander une étude sur les régimes spéciaux de retraite… »
+ - sante : 5 sous thèmes déclarés (4 au maximum)</span>
+
+<span class="gr">$ npm test</span>
+<span class="ko">✗ chaque mesure a un sous thème de la liste de son thème
+  Sylvain Durif, Pouvoir d'achat : « Divers » hors liste
+  Clara Egger, Travail et emploi : sous thème manquant
+✗ chaque thème a 2 à 4 sous thèmes
+  Santé : 5 sous thèmes</span></pre></div></div>
+</div>
+<ul class="notes"><li>Les exemples d'erreur sont fictifs : ils montrent le format des messages.</li><li>Un petit script de contrôle affiche aussi le nombre de mesures par sous thème et par thème, pour repérer un sous thème trop chargé.</li></ul>
+</section>
+
+<section class="ecran">
+<h2>8. Table de correspondance présentée à Anne</h2>
+<p class="note">Fichier <code>00_cadrage/sous_themes_correspondance.md</code>, relu par Anne avant la migration. Une ligne par ancien libellé et par thème.</p>
+<div class="cadre"><div class="md">
+<h3>Règle de rangement</h3>
+<p>Une mesure va dans un seul sous thème de la liste de son thème. Si elle peut aller dans deux sous thèmes, on retient celui qui décrit l'effet principal annoncé par le candidat. La règle est la même pour tous les candidats.</p>
+<div class="boite"><table class="table">
+<thead><tr><th>Ancien libellé</th><th>Thème</th><th>Nouveau sous thème</th><th>Mesures</th></tr></thead>
+<tbody>
+<tr><td>Salaires</td><td>Pouvoir d'achat</td><td>Salaires et revenus</td><td>20</td></tr>
+<tr><td>Revenus</td><td>Pouvoir d'achat</td><td>Salaires et revenus</td><td>1</td></tr>
+<tr><td>Fiscalité</td><td>Pouvoir d'achat</td><td>Impôts et taxes</td><td>8</td></tr>
+<tr><td>Familles (part fiscale)</td><td>Pouvoir d'achat</td><td>Impôts et taxes</td><td>1</td></tr>
+<tr><td>Carburants</td><td>Pouvoir d'achat</td><td>Prix et énergie</td><td>3</td></tr>
+<tr><td>Eau</td><td>Pouvoir d'achat</td><td>Prix et énergie</td><td>1</td></tr>
+<tr><td>Minima sociaux</td><td>Pouvoir d'achat</td><td>Aides et prestations sociales</td><td>1</td></tr>
+<tr><td>Cumul emploi-retraite</td><td>Travail et emploi</td><td>Retraites</td><td>1</td></tr>
+<tr><td>Narcotrafic</td><td>Sécurité et justice</td><td>Délinquance et trafics</td><td>à compter</td></tr>
+<tr><td>Expulsions, Éloignement</td><td>Immigration et intégration</td><td>Frontières et éloignements</td><td>à compter</td></tr>
+</tbody></table></div>
+<p style="margin-top:12px">Extrait. La table complète couvre les 649 mesures des 10 thèmes.</p>
+</div></div>
+</section>
+
+<section class="ecran">
+<h2>9. Page Méthode : nouveau paragraphe</h2>
+<p class="note">Ajouté dans les principes, à la suite de « Mêmes règles pour tous les candidats ».</p>
+<div class="cadre"><div class="md">
+<h3>Un rangement par sous thème identique pour tous</h3>
+<p>Chaque thème a au plus 4 sous thèmes, fixés à l'avance. Chaque mesure est rangée dans un seul sous thème, celui qui décrit l'effet principal annoncé par le candidat, avec la même règle pour tous.</p>
+</div></div>
+</section>
+</div>
+</body>
+</html>
