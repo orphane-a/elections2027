@@ -117,21 +117,21 @@ test('page nouveautes.html : historique complet, le plus récent en haut, source
   assert.match(html, /<a class="lnk" href="candidat-riner_teddy\.html">Teddy Riner \(Sans parti\)<\/a> a déclaré sa candidature\. <span class="src">Source : <a class="lnk" href="https:\/\/lcp\.fr\/actualites\/exemple"/);
 });
 
-test('pied de page : date de dernière vérification de toutes les fiches et lien vers les mises à jour', () => {
+test('pied de page : date de la dernière vérification (dernier run réussi) et lien vers les mises à jour', () => {
   ecrire(fj, [{ date: '2026-11-19', nouveautes: [] }]);
   const mesures = path.join(tmp, '05_site/data/mesures');
   const sauvegarde = Object.fromEntries(fs.readdirSync(mesures).map((f) => [f, fs.readFileSync(path.join(mesures, f), 'utf8')]));
   try {
     for (const f of fs.readdirSync(mesures)) { const m = lire(path.join(mesures, f)); m.date_verif = '2026-11-19'; ecrire(path.join(mesures, f), m); }
-    // Une fiche dont la vérification a échoué garde son ancienne date : le pied de page affiche la plus ancienne
+    // Une fiche dont la vérification a échoué garde son ancienne date sur sa fiche ; le pied de page affiche la date du dernier run (ticket 108)
     const r = lire(path.join(mesures, 'riner_teddy.json')); r.date_verif = '2026-11-16'; ecrire(path.join(mesures, 'riner_teddy.json'), r);
     const pages = generer(tmp);
-    assert.match(pages['index.html'], /Dernière vérification de toutes les fiches : 16 novembre 2026\./);
+    assert.match(pages['index.html'], /Dernière vérification : 19 novembre 2026\./);
     assert.match(pages['index.html'], /<a class="lnk" href="nouveautes\.html">Mises à jour<\/a>/);
     assert.equal(pages['index.html'].includes('Dernière mise à jour du site'), false);
     assert.match(pages['candidat-riner_teddy.html'], /Dernière vérification : 16 novembre 2026\./);
     assert.match(pages['candidat-attal_gabriel.html'], /Dernière vérification : 19 novembre 2026\./);
-    assert.match(pages['education.html'], /Propositions vérifiées le 16 novembre 2026\./);
+    assert.match(pages['education.html'], /Propositions vérifiées le 19 novembre 2026\./);
   } finally {
     for (const [f, t] of Object.entries(sauvegarde)) fs.writeFileSync(path.join(mesures, f), t);
   }

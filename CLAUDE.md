@@ -15,6 +15,7 @@ Anne, projet individuel. Elle ne code pas à la main : elle travaille avec Claud
 6. Une mesure floue reçoit la mention « Mesure non chiffrée par le parti », sans commentaire.
 7. Un bilan contesté : source la plus consensuelle, plus une ligne « Source contestée » avec le lien vers l'autre analyse.
 8. Maximum 3 mesures clefs par candidat et par thème. Bilan du mandat : 3 à 5 faits par thème.
+9. Sur les fiches thème, les candidats sont affichés dans un ordre aléatoire, tiré à chaque visite.
 
 ## 📚 Sources
 1. Priorité aux sources primaires : programme officiel, site de campagne, déclarations publiques datées.

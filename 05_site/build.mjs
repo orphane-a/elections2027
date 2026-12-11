@@ -5,7 +5,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
 import { lireJournal, phrase, finPhrase } from './maj/lib.mjs';
+// Mélange de Fisher Yates, le même que celui du navigateur (ticket 109)
+const { melanger } = createRequire(import.meta.url)('./src/app.js');
 
 const ICI = path.dirname(fileURLToPath(import.meta.url));
 const RACINE = path.resolve(ICI, '..');
@@ -79,10 +82,15 @@ const candidats = lireDossier(path.join(DATA, 'candidats'))
 const mesures = Object.fromEntries(lireDossier(path.join(DATA, 'mesures')).map((m) => [m.id, m]));
 const themesData = Object.fromEntries(lireDossier(path.join(DATA, 'themes')).map((t) => [t.slug, t]));
 const explications = Object.fromEntries(lireDossier(path.join(DATA, 'explications')).map((x) => [x.slug, x]));
-// Journal des mises à jour (ticket 90) et date de vérification la plus ancienne parmi toutes les fiches.
+// Journal des mises à jour (ticket 90).
 const JOURNAL = lireJournal(path.join(DATA, 'nouveautes.json'));
+const DATE_ISO = /^\d{4}-\d{2}-\d{2}$/;
 const dateFiche = (c) => mesures[c.id]?.date_verif || c.date_maj;
-const DERNIERE_VERIF = candidats.map(dateFiche).filter(Boolean).sort()[0] || AUJOURDHUI;
+// Date globale de vérification (ticket 108), seule source de vérité pour les dates globales du site :
+// la date du dernier run réussi de la mise à jour (entrée la plus récente du journal, écrite à chaque run même sans nouveauté),
+// sinon la vérification la plus récente parmi les fiches, et la date de génération en tout dernier repli.
+const VERIF_FICHE_MAX = candidats.map(dateFiche).filter((d) => DATE_ISO.test(d || '')).sort().at(-1);
+const DATE_VERIF = JOURNAL.entrees[0]?.date || VERIF_FICHE_MAX || AUJOURDHUI;
 
 // ---------- Viabilité d'une mesure chiffrée (étiquette à quatre niveaux) ----------
 // Spec « Étiquette de mesure chiffrée ». Le niveau juge la solidité d'un chiffre, jamais l'intérêt d'une mesure.
@@ -157,7 +165,11 @@ function etiquette(x, cid, slug) {
 <p class="niv-t"><span class="sr">Niveau du chiffre : </span>${iconeNiveau(v.niveau)}<span>${n.titre}</span></p>
 <p class="def">${n.def}</p>
 <p class="t">Pourquoi ce niveau</p><p class="raison">${esc(v.raison)}</p>
-<details class="srcch"><summary>${CHEVRON}Voir les sources du chiffrage</summary>
+${sourcesChiffrage(v)}
+</div>`;
+}
+// Lien repliable « Voir les sources du chiffrage » : chiffre annoncé, estimations, sources, date de vérification.
+const sourcesChiffrage = (v) => `<details class="srcch"><summary>${CHEVRON}Voir les sources du chiffrage</summary>
 <div class="srcch-c">
 <dl><dt>Chiffre annoncé</dt><dd>${esc(v.chiffre)}</dd><dt>Estimations des sources</dt><dd>${esc(v.estimations)}</dd></dl>
 ${v.sources.length ? `<p class="t">Sources</p><ul>${v.sources.map(ligneSource).join('')}</ul>` : ''}
@@ -165,8 +177,22 @@ ${v.divergentes.length ? `<p class="t">Sources qui ne vont pas dans le même sen
 ${v.autres.length ? `<p class="t">Autres avis</p><p class="m">Think tanks qui assument une orientation : affichés pour information, ils ne comptent pas pour le niveau.</p><ul>${v.autres.map(ligneSource).join('')}</ul>` : ''}
 ${v.brouillon ? '<p><span class="badge-verif" style="margin:0">À relire</span></p>' : ''}<p class="m">Dernière vérification : ${dateFr(v.date)}</p>
 <a class="lnk discret" href="panel-sources.html">Méthode et panel de sources</a>
-</div></details>
-</div>`;
+</div></details>`;
+// Page candidat (ticket 98) : étiquette réduite à une ligne discrète (icône et intitulé), sous la mesure.
+// Tout le détail (définition, « Pourquoi ce niveau », sources) est derrière le même clic, pour tous les niveaux.
+// Élément natif details et summary : clic, Entrée ou Espace, aucun survol, fonctionne sans JavaScript.
+const iconeNiveauDiscret = (k) => `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="niv-ic"><rect x="3" y="5" width="14" height="14" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.6"${NIVEAUX[k].pointille ? ' stroke-dasharray="3 2.5"' : ''}/>${(NIVEAUX[k].svg || '').replace(/#14202E/g, 'currentColor')}</svg>`;
+const CHEVRON_BAS = '<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>';
+function etiquetteDiscrete(x, cid, slug) {
+  const v = viabilite(x, cid, slug);
+  const k = v ? v.niveau : 'non_chiffree';
+  const n = NIVEAUX[k];
+  const contenu = v
+    ? `<p class="def">${n.def}</p><p class="t">Pourquoi ce niveau</p><p class="raison">${esc(v.raison)}</p>
+${sourcesChiffrage(v)}`
+    : `<p class="def">${n.def}</p><a class="lnk discret" href="methode.html#chiffrage">Notre méthode</a>`;
+  return `<details class="niv"><summary><span class="sr">${v ? 'Niveau du chiffre : ' : 'Chiffrage : '}</span>${iconeNiveauDiscret(k)}<span class="niv-lib">${n.titre}</span>${CHEVRON_BAS}</summary>
+<div class="niv-c">${contenu}</div></details>`;
 }
 
 // Couleur et logo fixes par parti : teintes réparties à l'angle d'or, même luminosité pour tous (aucun classement)
@@ -265,7 +291,7 @@ ${cloche()}
 ${corps}
 </main>
 <footer class="pied">
-<p>Ce site ne recommande aucun vote. Aucun cookie, aucun service tiers : les visites sont comptées de façon anonyme par notre serveur. Dernière vérification de toutes les fiches : ${dateFr(DERNIERE_VERIF)}.</p>
+<p>Ce site ne recommande aucun vote. Aucun cookie, aucun service tiers : les visites sont comptées de façon anonyme par notre serveur. Dernière vérification : ${dateFr(DATE_VERIF)}.</p>
 <div class="liens"><a class="lnk" href="methode.html">Méthode complète</a><a class="lnk" href="panel-sources.html">Panel de sources</a><a class="lnk" href="qui-sommes-nous.html">Qui sommes nous ?</a><a class="lnk" href="nouveautes.html">Mises à jour</a><a class="lnk" href="signaler.html">Signaler une erreur</a><a class="lnk" href="historique.html">Historique des corrections</a></div>
 </footer>
 </div>
@@ -290,15 +316,11 @@ function robotsEtSitemap() {
 
 // ---------- Accueil ----------
 function accueil() {
-  const tuiles = THEMES.map((t) => {
-    const e = etatTheme(t.slug);
-    return `<a class="tuile" href="${t.slug}.html" style="background:${t.bg}">
-<span class="emo" aria-hidden="true">${t.emoji}</span><h3>${esc(t.nom)}</h3>
-<span class="etat"><span class="pt ${e.publie ? 'ok' : 'attente'}" aria-hidden="true"></span><span>${e.publie ? `Publiée le ${dateFr(e.date)}` : 'En préparation'}</span></span></a>`;
-  }).join('\n');
+  const tuiles = THEMES.map((t) => `<a class="tuile seule" href="${t.slug}.html" style="background:${t.bg}">
+<span class="emo" aria-hidden="true">${t.emoji}</span><h3>${esc(t.nom)}</h3></a>`).join('\n');
   const cands = candidats.map((c) => `<a class="cand" href="candidat-${esc(c.id)}.html">${photo(c)}<span class="txt"><span class="nm">${esc(nomComplet(c))}</span><span class="pt2">${esc(c.parti || 'Sans parti')}</span></span>${logoParti(c, true)}</a>`).join('\n');
   const regles = [
-    ['Mêmes règles pour tous', "Même gabarit, 3 mesures au maximum par thème, même ton. Les candidats sont présentés dans l'ordre alphabétique."],
+    ['Mêmes règles pour tous', "Même gabarit, 3 mesures au maximum par thème, même ton. Les candidats sont présentés dans un ordre aléatoire sur les fiches thème, et dans l'ordre alphabétique sur la liste des candidats."],
     ["Sources publiques d'abord", 'Programmes officiels, déclarations datées, textes de loi, rapports et statistiques publiques. Chaque information renvoie vers sa source.'],
     ['Des faits, pas de jugements', 'Nous décrivons ce qui est proposé et ce qui a été fait. Pas de note, pas de classement, pas de recommandation de vote.'],
     ['Des corrections publiques', 'Une erreur repérée ? Signalez-la. Réponse sous 72 heures, correction publique et datée.'],
@@ -364,20 +386,15 @@ ${exemple ? `<a class="btn noprint" href="${exemple.slug}.html">Voir un exemple 
 
 // ---------- Page de tous les thèmes ----------
 function pageThemes() {
-  const tuiles = THEMES.map((t) => {
-    const e = etatTheme(t.slug);
-    return `<a class="tuile" href="${t.slug}.html" style="background:${t.bg}">
-<span class="emo" aria-hidden="true">${t.emoji}</span><h2 style="margin:0;font-family:var(--corps);font-size:17px;font-weight:600;line-height:1.25">${esc(t.nom)}</h2>
-<span class="small" style="margin:0">${esc(t.sous)}</span>
-<span class="etat"><span class="pt ${e.publie ? 'ok' : 'attente'}" aria-hidden="true"></span><span>${e.publie ? `Publiée le ${dateFr(e.date)}` : 'En préparation'}</span></span></a>`;
-  }).join('\n');
+  const tuiles = THEMES.map((t) => `<a class="tuile seule" href="${t.slug}.html" style="background:${t.bg}">
+<span class="emo" aria-hidden="true">${t.emoji}</span><h2>${esc(t.nom)}</h2></a>`).join('\n');
   page({
     fichier: 'themes.html', titre: 'Tous les thèmes', courant: 'themes.html',
     description: "Les 10 thèmes du site : pour chacun, le bilan du mandat 2022-2027 et les propositions des candidats à la présidentielle 2027.",
     corps: `<div class="bandeau" style="background:#E3E1FB;margin-top:24px"><p class="ariane"><a class="lnk" href="index.html">Accueil</a> › Thèmes</p>
 <h1>Tous les thèmes <span aria-hidden="true">🗂️</span></h1>
 <p class="sous">${THEMES.length} thèmes. Pour chacun : ce qu'a fait le dernier mandat, ce que propose chaque candidat et la source de chaque information.</p></div>
-<div class="tuiles" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));margin-bottom:40px">${tuiles}</div>`,
+<div class="tuiles" style="margin-bottom:40px">${tuiles}</div>`,
   });
 }
 
@@ -531,10 +548,12 @@ const chipsThemes = (courant) => {
 function ficheTheme(t) {
   const d = themesData[t.slug];
   const e = etatTheme(t.slug);
-  // Ordre alphabétique : ceux qui ont publié sur ce thème, puis les autres en compact
+  // Ordre aléatoire (ticket 109) : ceux qui ont publié sur ce thème, puis les autres en compact.
+  // Un ordre est tiré à chaque génération (lisible sans JavaScript, sans ordre fixe privilégié),
+  // puis app.js tire un nouvel ordre à chaque chargement de la page, pour chaque liste séparément.
   const aPublie = (c) => (mesures[c.id]?.themes?.[t.slug] || []).length > 0;
-  const publies = candidats.filter(aPublie);
-  const enAttente = candidats.filter((c) => !aPublie(c));
+  const publies = melanger(candidats.filter(aPublie));
+  const enAttente = melanger(candidats.filter((c) => !aPublie(c)));
   const toutes = publies.flatMap((c) => mesures[c.id].themes[t.slug].slice(0, 3));
   const compte = {};
   toutes.forEach((x) => { const s = categorie(t.slug, x.sous_theme); compte[s] = (compte[s] || 0) + 1; });
@@ -548,14 +567,13 @@ function ficheTheme(t) {
   const debutCol2 = iCol2 > 0 && iCol2 < publies.length ? publies[iCol2] : null;
   const subs = [...(d?.sous_themes || []), 'Autres sujets'].filter((s) => compte[s]);
   const sansGroupe = candidats.filter((c) => !c.groupe_an || !GROUPES[c.groupe_an]);
-  const datesVerif = candidats.map((c) => mesures[c.id]?.date_verif).filter(Boolean).sort();
-  const verif = datesVerif[0] || d?.date_maj || AUJOURDHUI;
+  const verif = DATE_VERIF;
   const votes = (d?.votes || []).slice(0, NB_VOTES);
   const nbMes = (n) => `${n} mesure${n > 1 ? 's' : ''}`;
   const onglet = (sub, lib, n, actif) => `<button type="button" class="f${actif ? ' on' : ''}" data-sub="${esc(sub)}" aria-pressed="${actif}">${esc(lib)}<span class="nb" aria-hidden="true">${n}</span><span class="sr"> (${nbMes(n)})</span></button>`;
 
   const compteur = publies.length
-    ? `<strong>${publies.length} candidat${publies.length > 1 ? 's' : ''} sur ${candidats.length}</strong> ${publies.length > 1 ? 'ont' : 'a'} publié sur ce thème, soit ${toutes.length} mesure${toutes.length > 1 ? 's' : ''} clef${toutes.length > 1 ? 's' : ''}. Ordre alphabétique, 3 mesures au maximum chacun. Touchez une mesure pour voir son chiffrage et sa source.`
+    ? `<strong>${publies.length} candidat${publies.length > 1 ? 's' : ''} sur ${candidats.length}</strong> ${publies.length > 1 ? 'ont' : 'a'} publié sur ce thème, soit ${toutes.length} mesure${toutes.length > 1 ? 's' : ''} clef${toutes.length > 1 ? 's' : ''}. Ordre aléatoire, différent à chaque visite, 3 mesures au maximum chacun. Touchez une mesure pour voir son chiffrage et sa source.`
     : `<strong>0 candidat sur ${candidats.length}</strong> a publié sur ce thème.`;
   const filtre = publies.length && subs.length > 1
     ? `<div class="filtre noprint"><p id="filtre-t" class="filtre-t">${svg(I.entonnoir, { t: 16, trait: '#3B4656' })}Filtrer par sous thème</p>
@@ -566,8 +584,8 @@ function ficheTheme(t) {
     : '<p class="qpq-vide">Aucun candidat n\'a encore publié de proposition sur ce thème.</p>';
   const attente = enAttente.length ? `<section id="attente" class="sect" aria-labelledby="att-t">
 <h2 id="att-t">${svg(I.horloge, { t: 20, trait: '#4A5666', ep: 1.9 })}Pas encore de proposition publiée sur ce thème <span class="nb">${pluriel(enAttente.length, 'candidat')}</span></h2>
-<p class="att-intro">Non communiqué : aucune proposition publiée et datée trouvée. Ils apparaîtront dans « Programmes 2027 » dès qu'ils publieront. Ordre alphabétique.</p>
-<ul class="att-liste">${enAttente.map((c) => `<li><a href="candidat-${esc(c.id)}.html">${photo(c, 'xs')}<span class="att-txt"><span class="an">${esc(nomComplet(c))}</span><span class="ap">${esc(c.parti || 'Sans parti')}</span><span class="ap">Non communiqué, vérifié le ${dateFr(mesures[c.id]?.date_verif || verif)}</span></span></a></li>`).join('')}</ul>
+<p class="att-intro">Non communiqué : aucune proposition publiée et datée trouvée. Ils apparaîtront dans « Programmes 2027 » dès qu'ils publieront. Ordre aléatoire.</p>
+<ul class="att-liste">${enAttente.map((c) => `<li id="cand-${esc(c.id)}"><a href="candidat-${esc(c.id)}.html">${photo(c, 'xs')}<span class="att-txt"><span class="an">${esc(nomComplet(c))}</span><span class="ap">${esc(c.parti || 'Sans parti')}</span><span class="ap">Non communiqué, vérifié le ${dateFr(mesures[c.id]?.date_verif || verif)}</span></span></a></li>`).join('')}</ul>
 </section>` : '';
   const posPresentes = POSITIONS.filter((p) => votes.some((v) => Object.values(v.positions || {}).some((x) => clePosition(x) === p.cle)));
   const bilan = votes.length
@@ -588,7 +606,7 @@ ${chipsThemes(t.slug)}
 <p class="ariane"><a class="lnk" href="index.html">Accueil</a> › ${esc(t.nom)}</p>
 <h1>${logoTheme(t)}<span>${esc(t.nom)}</span></h1>
 <p class="sous">${esc(t.sous)}</p>
-<p class="meta">${e.publie ? `Version du ${dateFr(d.date_maj)}. Propositions vérifiées le ${dateFr(verif)}.` : `Propositions vérifiées le ${dateFr(verif)}.`} <a class="lnk" href="methode.html">Comment nous travaillons</a></p>
+<p class="meta">Propositions vérifiées le ${dateFr(verif)}. <a class="lnk" href="methode.html">Comment nous travaillons</a></p>
 </div>
 <div class="actions noprint"><button type="button" class="btn" id="copier">${svg(I.lien, { t: 18 })}<span role="status">Copier le lien</span></button><button type="button" class="btn" id="imprimer">${svg(I.imprimante, { t: 18 })}Imprimer ou enregistrer en PDF</button></div>
 <section id="bref" class="bref" aria-labelledby="bref-t">
@@ -615,7 +633,7 @@ ${bilan}
 </section>
 <section id="controle" class="sect deux t-deux" aria-labelledby="ctrl-t">
 <div class="g"><h2 id="ctrl-t">Vérification</h2></div>
-<div class="d"><p style="margin:0 0 12px">Version du ${dateFr(d?.date_maj || AUJOURDHUI)}. Dernière vérification des propositions : ${dateFr(verif)}. Relecture : en attente de relecture humaine (version V0).</p>
+<div class="d"><p style="margin:0 0 12px">Propositions vérifiées le ${dateFr(verif)}.${e.publie && d.date_maj ? ` Bilan du mandat rédigé le ${dateFr(d.date_maj)}.` : ''} Relecture : en attente de relecture humaine (version V0).</p>
 <p class="small" style="margin:0 0 12px;max-width:60ch">Vous repérez une erreur ou une mesure mal présentée ? Signalez-la : nous répondons sous 72 heures et la correction est publique.</p>
 <div class="noprint" style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px"><a class="btn noir" href="signaler.html">Signaler une erreur</a><a class="lnk" href="historique.html">Historique des modifications</a><a class="lnk" href="methode.html">Méthode complète</a></div></div>
 </section>
@@ -633,17 +651,32 @@ function pageCandidats() {
     description: 'Liste des candidats déclarés à la présidentielle 2027, statut de leur candidature et lien vers leur programme.',
     corps: `<div class="bandeau" style="background:#DDE3EE;margin-top:24px"><p class="ariane"><a class="lnk" href="index.html">Accueil</a> › Candidats</p>
 <h1>Les candidats déclarés <span aria-hidden="true">🧑‍🤝‍🧑</span></h1>
-<p class="sous">Ordre alphabétique. Une candidature n'est officielle qu'après la validation des 500 parrainages par le Conseil constitutionnel. Liste vérifiée le ${dateFr(candidats.map((c) => c.date_maj).filter(Boolean).sort()[0] || AUJOURDHUI)}, mise à jour chaque lundi et chaque jeudi.</p></div>
+<p class="sous">Ordre alphabétique. Une candidature n'est officielle qu'après la validation des 500 parrainages par le Conseil constitutionnel. Liste vérifiée le ${dateFr(DATE_VERIF)}, mise à jour chaque lundi et chaque jeudi.</p></div>
 <div style="overflow-x:auto;margin-bottom:40px"><table class="liste empile"><caption class="sr">Candidats, parti, statut et programme</caption>
 <thead><tr><th scope="col">Candidat</th><th scope="col">Parti ou mouvement</th><th scope="col">Statut</th><th scope="col">Programme 2027</th></tr></thead><tbody>${lignes}</tbody></table></div>`,
   });
   for (const c of candidats) {
     const m = mesures[c.id];
+    // Un bloc par thème, dans l'ordre de THEMES, même structure pour tous les candidats (règle de neutralité).
+    const liste = (t) => (m?.themes?.[t.slug] || []).slice(0, 3);
     const blocs = THEMES.map((t) => {
-      const l = m?.themes?.[t.slug] || [];
-      return `<section class="deux"><div class="g"><h2 style="margin:0;font-size:22px;font-weight:600"><span aria-hidden="true">${t.emoji} </span>${esc(t.nom)}</h2><p class="small" style="margin:4px 0 0"><a class="lnk" href="${t.slug}.html#cand-${esc(c.id)}">Comparer sur ce thème</a></p></div>
-<div class="d">${l.length ? l.slice(0, 3).map((x) => `<div class="mesure"><p class="mt">${esc(x.texte)}</p>${x.chiffrage && /\d/.test(x.chiffrage) ? `<p class="chiffre">Chiffrage annoncé : ${esc(x.chiffrage)}</p>` : ''}${etiquette(x, c.id, t.slug)}<a class="lnk" href="${url(x.source?.url)}"${ext} style="font-size:14px">${esc(x.source?.titre)}${x.source?.date ? `, ${dateFr(x.source.date)}` : ''}</a></div>`).join('') : '<p class="vide" style="border:0;padding:0">Non communiqué.</p>'}</div></section>`;
+      const l = liste(t);
+      const mes = l.map((x) => {
+        const s = x.source || {};
+        const quand = s.date ? `, publiée le ${dateFr(s.date)}` : s.consulte ? `, consultée le ${dateFr(s.consulte)}` : '';
+        return `<li class="mes"><p class="mt">${esc(x.texte)}</p>
+${x.chiffrage && /\d/.test(x.chiffrage) ? `<p class="chiffre">Chiffrage annoncé : ${esc(x.chiffrage)}</p>\n` : ''}${etiquetteDiscrete(x, c.id, t.slug)}
+<p class="msrc">Source : <a class="lnk" href="${url(s.url)}"${ext}>${esc(s.titre || 'Source')}</a>${NOUVEL_ONGLET}${quand}</p></li>`;
+      }).join('\n');
+      return `<section class="tb" id="theme-${t.slug}" aria-labelledby="h-${t.slug}">
+<div class="tb-tete" style="background:${t.bg}"><h2 id="h-${t.slug}"><span class="emo" aria-hidden="true">${t.emoji}</span>${esc(t.nom)}</h2><a class="lnk cmp" href="${t.slug}.html#cand-${esc(c.id)}">Comparer sur ce thème</a></div>
+<div class="tb-corps">${l.length ? `<ul class="mes-l">${mes}</ul>` : '<p class="nc">Non communiqué.</p>'}</div>
+</section>`;
     }).join('\n');
+    // Sommaire : un lien par thème, sans compteur de mesures. Thème vide : suffixe neutre, ni grisé ni caché.
+    const lienSomm = (t) => `<a class="chip" href="#theme-${t.slug}" style="--bg:${t.bg}">${emoNav(t)}${esc(t.nom)}${liste(t).length ? '' : '<span class="chip-nc">, non communiqué</span>'}</a>`;
+    const sommaire = `<nav class="somm noprint" aria-labelledby="somm-t"><p class="somm-t" id="somm-t">Ses propositions, thème par thème</p><div class="chips">${THEMES.map(lienSomm).join('')}</div></nav>
+<div class="tsel-bloc noprint"><details class="tsel"><summary style="--bg:#fff">Aller à un thème${CHEVRON_BAS}</summary><nav aria-label="Thèmes de cette fiche (menu mobile)"><ul>${THEMES.map((t) => `<li>${lienSomm(t)}</li>`).join('')}</ul></nav></details></div>`;
     page({
       fichier: `candidat-${c.id}.html`, titre: `${nomComplet(c)} : propositions 2027`, courant: 'candidats.html',
       description: `Propositions de ${nomComplet(c)} (${c.parti || 'sans parti'}) pour la présidentielle 2027, thème par thème, avec les sources.`,
@@ -655,7 +688,12 @@ function pageCandidats() {
 ${c.a_verifier ? '<p><span class="badge-verif">Candidature à confirmer : une seule source ou des sources divergentes</span></p>' : ''}
 <p class="meta">${c.programme?.url ? `Programme : <a class="lnk" href="${url(c.programme.url)}"${ext}>${esc(c.programme.titre)}</a>${c.programme.date ? `, ${dateFr(c.programme.date)}` : ''}` : 'Programme 2027 pas encore publié.'}${c.site_campagne ? ` · <a class="lnk" href="${url(c.site_campagne)}"${ext}>Site de campagne</a>` : ''}</p>
 <p class="meta">Dernière vérification : ${dateFr(m?.date_verif || c.date_maj)}. Niveau de confiance des sources : ${esc(c.confiance || 'non évalué')}.</p></div>
+<div class="page-cand">
+${sommaire}
+<div class="grille-tb">
 ${blocs}
+</div>
+</div>
 <section class="deux"><div class="g"><h2 style="margin:0;font-size:22px;font-weight:600">Sources de cette fiche</h2></div><div class="d"><ul class="plus">${(c.sources || []).map((s) => `<li><a class="lnk" href="${url(s.url)}"${ext}>${esc(s.titre)}</a><span class="m">${s.date ? `Publié le ${dateFr(s.date)}. ` : ''}Consulté le ${dateFr(s.consulte || c.date_maj)}</span></li>`).join('')}</ul>
 <p class="small">${IMAGES.photos[c.id] ? `Photo : ${credit(IMAGES.photos[c.id])}. ` : 'Photo : aucune photo sous licence libre trouvée à ce jour. '}${logoDe(c) ? `Logo : ${credit(IMAGES.logos[logoDe(c)])}.` : 'Logo : aucun logo sous licence libre trouvé à ce jour, le repère du site (sigle et couleur) est affiché.'}</p></div></section>`,
     });
@@ -675,15 +713,15 @@ function pagesTexte() {
     'Comment nous travaillons <span aria-hidden="true">⚖️</span>',
     "La confiance est la condition de survie du site. Ces règles sont des exigences, pas des intentions : elles s'appliquent de la même façon à chaque candidat.", [
       ['candidats', 'Quels candidats', `<p>Tous les candidats qui ont déclaré leur candidature, quel que soit leur score dans les sondages. Quand une candidature n'est confirmée que par une seule source, ou que les sources divergent, nous l'indiquons avec l'étiquette « Candidature à confirmer ». La liste est revérifiée régulièrement jusqu'à la publication officielle de la liste du Conseil constitutionnel.</p>`],
-      ['principes', 'Nos principes', `<p><strong>Mêmes règles pour tous.</strong> Même gabarit, même nombre de mesures, même ton, ordre alphabétique.</p><p><strong>Sources primaires d'abord.</strong> Programme officiel, site de campagne, puis déclarations publiques datées (interview, discours, tribune) rapportées par un média identifié. Pour le bilan : textes de loi, rapports officiels et statistiques publiques (INSEE, Cour des comptes, ministères, Assemblée nationale).</p><p><strong>Des faits, pas de jugements.</strong> Aucun adjectif qui juge, aucun classement, aucune recommandation de vote.</p><p><strong>Pas de source, pas d'affirmation.</strong> Si une position n'est pas publiée, nous écrivons « Non communiqué ». Nous ne devinons jamais.</p>`],
+      ['principes', 'Nos principes', `<p><strong>Mêmes règles pour tous.</strong> Même gabarit, même nombre de mesures, même ton. Sur les fiches thème, les candidats sont présentés dans un ordre aléatoire, différent à chaque visite. Sur la liste des candidats, ils sont dans l'ordre alphabétique.</p><p><strong>Sources primaires d'abord.</strong> Programme officiel, site de campagne, puis déclarations publiques datées (interview, discours, tribune) rapportées par un média identifié. Pour le bilan : textes de loi, rapports officiels et statistiques publiques (INSEE, Cour des comptes, ministères, Assemblée nationale).</p><p><strong>Des faits, pas de jugements.</strong> Aucun adjectif qui juge, aucun classement, aucune recommandation de vote.</p><p><strong>Pas de source, pas d'affirmation.</strong> Si une position n'est pas publiée, nous écrivons « Non communiqué ». Nous ne devinons jamais.</p>`],
       ['mesures', 'Choix des mesures clefs', `<p>Une mesure est retenue si le candidat la présente comme prioritaire, ou si elle a un impact concret sur la vie quotidienne. Le même critère s'applique à tous : 3 mesures au maximum par candidat et par thème. Chaque mesure renvoie vers sa source et sa date.</p><p>Si le candidat ne donne pas le coût d'une mesure, l'étiquette « Mesure non chiffrée par le parti » l'indique, sans commentaire. Nous ne produisons pas nos propres estimations : quand une mesure est chiffrée, nous comparons le chiffre aux travaux publics d'institutions indépendantes (voir le bloc suivant).</p>`],
       ['chiffrage', 'Les chiffres des mesures', `<p>Quand un candidat chiffre une mesure, une étiquette indique si ce chiffre est cohérent avec les estimations publiques d'institutions indépendantes. Elle juge la solidité du chiffre, jamais l'intérêt de la mesure. Aucune note globale, aucun classement des candidats.</p><ul class="plus">${['non_chiffree', ...ORDRE_NIVEAUX].map((k) => `<li><span class="niv-chip">${iconeNiveau(k)}${NIVEAUX[k].titre}</span><span class="m" style="margin-top:6px">${NIVEAUX[k].def}</span></li>`).join('')}</ul><p>Un niveau est attribué seulement si au moins deux institutions différentes du panel se prononcent, dont au moins une du premier cercle hors Cour des comptes et Haut Conseil des finances publiques (qui ne se cumulent pas). Sinon, la mesure reste « Mesure chiffrée non évaluable ». Deux notes d'une même institution comptent pour une seule. La même grille et le même seuil s'appliquent à tous les candidats.</p><p>Quand on déplie une mesure avec le bouton « + », on voit tout de suite si elle est chiffrée par le parti, son niveau, ce qu'il veut dire et pourquoi il a été attribué. Le lien « Voir les sources du chiffrage » donne ensuite le chiffre annoncé, les estimations, les sources (y compris celles qui ne vont pas dans le même sens) et la date de vérification. Chaque niveau est relu par une personne avant publication. Une mesure sans chiffre reçoit l'étiquette « Mesure non chiffrée par le parti », qui a la même forme mais n'est pas un niveau : il n'y a rien à comparer.</p><p><a class="lnk" href="panel-sources.html">Voir le panel de sources</a></p>`],
       ['bilan', 'Bilan du mandat et votes', `<p>Le bilan présente, pour chaque thème, 3 à 5 faits du mandat 2022-2027 : lois votées, budgets, résultats mesurés par des organismes publics, avec leur date, leur source et leur origine (gouvernement, Parlement ou facteur extérieur). Il ne désigne ni coupable ni gagnant.</p><p>Pour les votes, nous retenons 2 ou 3 grandes lois du thème et affichons, pour les mêmes lois et pour tous les groupes, la position majoritaire de chaque groupe à l'Assemblée nationale lors du scrutin public, avec le lien vers ce scrutin. Le mandat couvre deux législatures (2022-2024 puis depuis 2024) : un groupe qui n'existait pas encore apparaît « Non représenté ». Chaque candidat est rattaché au groupe où siègent les députés de son parti, ou indiqué « Sans groupe à l'Assemblée ».</p><p>Pour chaque groupe, une phrase de 160 caractères au plus résume la raison que le groupe a lui-même donnée pour son vote, en priorité lors des explications de vote en séance (compte rendu de l'Assemblée nationale), avec le lien vers cette source. Chaque phrase est relue avant publication. Sans source trouvée, nous écrivons « Explication non disponible ».</p><p>Quand des sources sérieuses se contredisent, nous retenons la plus consensuelle et nous signalons la contestation, avec l'objet du désaccord et le lien vers l'autre analyse.</p>`],
       ['etiquettes', 'Comprendre les étiquettes', `<dl class="glo" style="padding:0">${GLOSSAIRE.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`],
       ['logos', 'Repères et couleurs des partis', `<p>Chaque parti a un repère (son sigle) et une couleur, identiques sur toutes les pages. Les couleurs sont réparties automatiquement, avec la même intensité pour tous : elles servent à repérer un parti d'un coup d'œil, jamais à le classer. Le nom du parti est toujours écrit à côté.</p><p><strong>Photos et logos.</strong> Nous utilisons uniquement des images publiées sous licence libre ou dans le domaine public sur Wikimedia Commons, avec le nom de l'auteur et la licence. Les photos sont recadrées sur le visage, au même format pour tous. Quand aucune photo libre n'existe, nous affichons les initiales du candidat ; quand aucun logo libre n'existe, le repère du site (sigle et couleur). Un candidat ou son équipe peut nous proposer une photo libre de droits.</p><details><summary class="lnk" style="cursor:pointer">Crédits des images</summary><ul class="plus">${candidats.map((c) => `<li>${esc(nomComplet(c))}<span class="m">${IMAGES.photos[c.id] ? `Photo : ${credit(IMAGES.photos[c.id])}` : 'Photo : non disponible'}. ${logoDe(c) ? `Logo : ${credit(IMAGES.logos[logoDe(c)])}` : 'Logo : repère du site'}.</span></li>`).join('')}${Object.entries(IMAGES.logos).filter(([, v]) => !v.candidats.length).map(([k, v]) => `<li>Logo ${esc(k === 'MODEM' ? 'du MoDem' : k === 'UDR' ? "de l'UDR" : k)} (votes à l'Assemblée)<span class="m">${credit(v)}.</span></li>`).join('')}</ul><p>Dans les votes à l'Assemblée, chaque groupe est repéré par le logo du parti dont il est issu (par exemple le logo du Parti socialiste pour le groupe Socialistes et apparentés). Le groupe LIOT, qui ne correspond à aucun parti, garde son sigle.</p></details>`],
-      ['gabarit', "Le gabarit d'une fiche", `<p style="margin:0 0 10px">Chaque fiche thème suit le même ordre, pour tous les candidats.</p><ol class="gabarit"><li><strong>En bref</strong> : l'enjeu du thème en quelques phrases.</li><li><strong>Programmes 2027</strong> : une carte par candidat, jusqu'à 3 mesures clefs à déplier, avec la source et ses dates. Un filtre par sous thème.</li><li><strong>Pas encore de proposition publiée sur ce thème</strong> : les candidats sans mesure publiée, dans l'ordre alphabétique.</li><li><strong>Bilan du mandat : deux votes</strong> : la position majoritaire de chaque groupe à l'Assemblée nationale sur deux lois du mandat 2022-2027, la raison donnée par le groupe, ses candidats et le lien vers le scrutin public.</li><li><strong>Pour aller plus loin</strong> : 5 à 10 liens.</li><li><strong>Vérification</strong> : dates, relecture, signalement d'erreur et historique.</li></ol>`],
+      ['gabarit', "Le gabarit d'une fiche", `<p style="margin:0 0 10px">Chaque fiche thème suit le même ordre, pour tous les candidats.</p><ol class="gabarit"><li><strong>En bref</strong> : l'enjeu du thème en quelques phrases.</li><li><strong>Programmes 2027</strong> : une carte par candidat, jusqu'à 3 mesures clefs à déplier, avec la source et ses dates. Un filtre par sous thème.</li><li><strong>Pas encore de proposition publiée sur ce thème</strong> : les candidats sans mesure publiée, dans un ordre aléatoire.</li><li><strong>Bilan du mandat : deux votes</strong> : la position majoritaire de chaque groupe à l'Assemblée nationale sur deux lois du mandat 2022-2027, la raison donnée par le groupe, ses candidats et le lien vers le scrutin public.</li><li><strong>Pour aller plus loin</strong> : 5 à 10 liens.</li><li><strong>Vérification</strong> : dates, relecture, signalement d'erreur et historique.</li></ol>`],
       ['production', 'Comment les fiches sont produites', `<p>Cette version (V0) a été préparée avec l'aide d'un assistant d'intelligence artificielle, chargé de rechercher et de résumer les sources publiques selon les règles ci-dessus. Chaque information renvoie vers sa source pour pouvoir être vérifiée. Les fiches sont en cours de relecture humaine.</p>`],
-      ['corrections', 'Mises à jour et corrections', `<p>Les programmes évoluent pendant la campagne. Chaque fiche porte sa date de version et de vérification. Une erreur repérée ? <a class="lnk" href="signaler.html">Signalez-la</a> : réponse sous 72 heures, correction publique dans l'<a class="lnk" href="historique.html">historique des corrections</a>. Un candidat ou son équipe peut aussi demander la correction d'une erreur factuelle.</p>`],
+      ['corrections', 'Mises à jour et corrections', `<p>Les programmes évoluent pendant la campagne. Les fiches sont vérifiées chaque lundi et chaque jeudi matin. La date « Dernière vérification » affichée en bas de chaque page est celle de la dernière vérification faite. Chaque fiche candidat porte en plus sa propre date de vérification. Une erreur repérée ? <a class="lnk" href="signaler.html">Signalez-la</a> : réponse sous 72 heures, correction publique dans l'<a class="lnk" href="historique.html">historique des corrections</a>. Un candidat ou son équipe peut aussi demander la correction d'une erreur factuelle.</p><p><strong>Nouveauté.</strong> Sur les fiches thème, les candidats apparaissent désormais dans un ordre aléatoire, différent à chaque visite.</p>`],
     ]);
   pageTexte('qui-sommes-nous.html', 'Qui sommes nous ?', 'Qui porte le site Programmes 2027, comment il est financé et comment le contacter.', '#D3EDF1',
     'Qui est derrière ce site <span aria-hidden="true">🙋</span>', 'Voici qui porte le projet, comment il est financé et comment nous contacter.', [
@@ -726,7 +764,7 @@ function pageNouveautes() {
     fichier: 'nouveautes.html', titre: 'Mises à jour', courant: 'nouveautes.html',
     description: 'Les nouveaux candidats déclarés et les nouveaux programmes publiés, mise à jour par mise à jour.',
     corps: `<div class="bandeau" style="background:#E6E4F8;margin-top:24px"><p class="ariane"><a class="lnk" href="index.html">Accueil</a> › Mises à jour</p><h1>Mises à jour <span aria-hidden="true">🔔</span></h1><p class="sous">Chaque lundi et chaque jeudi à 9h, toutes les fiches sont vérifiées. Ici, les nouveaux candidats et les nouveaux programmes, du plus récent au plus ancien.</p></div>
-<div class="page-texte"><section class="deux sect" id="journal"><div class="g"><h2>Journal</h2><p class="small">Les petites évolutions de mesures sont visibles dans chaque fiche, avec sa date de version.</p><p class="small">Dernière vérification de toutes les fiches : ${dateFr(DERNIERE_VERIF)}.</p></div><div class="d">${liste}</div></section></div><div style="height:24px"></div>`,
+<div class="page-texte"><section class="deux sect" id="journal"><div class="g"><h2>Journal</h2><p class="small">Les petites évolutions de mesures sont visibles dans chaque fiche, avec sa date de version.</p><p class="small">Fiches vérifiées chaque lundi et chaque jeudi. Dernière vérification : ${dateFr(DATE_VERIF)}.</p></div><div class="d">${liste}</div></section></div><div style="height:24px"></div>`,
   });
 }
 
@@ -828,6 +866,8 @@ function controles() {
   }
   pb.push(...pbViabilite);
   // Journal des nouveautés : fichier lisible, phrases conformes au gabarit unique
+  if (!JOURNAL.entrees.length) pb.push(`date globale de vérification : journal des mises à jour vide ou illisible, repli sur ${VERIF_FICHE_MAX ? 'la vérification la plus récente des fiches' : 'la date du jour'} (${DATE_VERIF})`);
+  for (const c of candidats) { const df = dateFiche(c); if (!df || df < DATE_VERIF) pb.push(`fiche ${c.id} : dernière vérification ${df || 'absente'}, antérieure à la date globale ${DATE_VERIF} (vérification en échec ?)`); }
   if (!JOURNAL.ok) pb.push(`data/nouveautes.json : ${JOURNAL.erreur} (la cloche affiche un message d'erreur)`);
   for (const e of JOURNAL.entrees) for (const n of e.nouveautes) {
     const c = parId(n.candidat);
