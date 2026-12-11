@@ -14,19 +14,19 @@
     "ecologie": [
       {
         "texte": "Retirer immédiatement les pesticides cancérigènes et perturbateurs endocriniens, et réserver les aides agricoles au bio et à l'agroécologie d'ici 2032.",
-        "sous_theme": "Agriculture",
+        "sous_theme": "Agriculture et alimentation",
         "chiffrage": null,
         "source": { "titre": "Site de campagne, priorité « La pleine santé »", "url": "https://www.delphinebatho.fr/priorites/la-pleine-sante/", "date": "2026-11-03", "type": "site", "consulte": "2026-11-09" }
       },
       {
         "texte": "Lancer un plan d'urgence pour l'eau et créer des conseils citoyens de l'eau dans les territoires.",
-        "sous_theme": "Eau",
+        "sous_theme": "Climat et biodiversité",
         "chiffrage": null,
         "source": { "titre": "Site de campagne, priorité « La pleine santé »", "url": "https://www.delphinebatho.fr/priorites/la-pleine-sante/", "date": "2026-11-03", "type": "site", "consulte": "2026-11-09" }
       },
       {
         "texte": "Créer une sécurité sociale climatique pour couvrir les dommages des catastrophes, et développer la géothermie.",
-        "sous_theme": "Adaptation",
+        "sous_theme": "Climat et biodiversité",
         "chiffrage": null,
         "source": { "titre": "Site de campagne, priorité « La sécurité climatique et la paix »", "url": "https://www.delphinebatho.fr/priorites/la-securite-climatique-et-la-paix/", "date": "2026-11-03", "type": "site", "consulte": "2026-11-09" }
       }
@@ -34,7 +34,7 @@
     "pouvoir_achat": [
       {
         "texte": "Interdire le Black Friday, présenté comme une pratique commerciale agressive et trompeuse, et revenir aux seules soldes légales.",
-        "sous_theme": "Consommation",
+        "sous_theme": "Prix et énergie",
         "chiffrage": null,
         "source": { "titre": "delphinebatho.fr, « Interdire le Black Friday et ses arnaques »", "url": "https://www.delphinebatho.fr/interdire-le-black-friday-et-ses-arnaques/", "date": "2026-11-22", "type": "site", "consulte": "2026-11-26" }
       }
@@ -42,7 +42,7 @@
     "travail": [
       {
         "texte": "Développer l'économie circulaire, avec un objectif annoncé d'un million d'emplois non délocalisables.",
-        "sous_theme": "Emploi et industrie",
+        "sous_theme": "Emploi et chômage",
         "chiffrage": null,
         "source": { "titre": "Delphine Batho, priorité « La sécurité climatique et la paix »", "url": "https://www.delphinebatho.fr/priorites/la-securite-climatique-et-la-paix/", "date": "2026-11-03", "type": "programme", "consulte": "2026-12-03" }
       }
@@ -50,19 +50,19 @@
     "sante": [
       {
         "texte": "Réguler l'installation des médecins et créer des centres de santé pour mettre fin aux déserts médicaux.",
-        "sous_theme": "Déserts médicaux",
+        "sous_theme": "Accès aux soins",
         "chiffrage": null,
         "source": { "titre": "Site de campagne, priorité « La pleine santé »", "url": "https://www.delphinebatho.fr/priorites/la-pleine-sante/", "date": "2026-11-03", "type": "site", "consulte": "2026-11-09" }
       },
       {
         "texte": "Rendre le Nutri-Score obligatoire et interdire la publicité pour les produits alimentaires nocifs.",
-        "sous_theme": "Alimentation",
+        "sous_theme": "Prévention et santé publique",
         "chiffrage": null,
         "source": { "titre": "Site de campagne, priorité « La pleine santé »", "url": "https://www.delphinebatho.fr/priorites/la-pleine-sante/", "date": "2026-11-03", "type": "site", "consulte": "2026-11-09" }
       },
       {
         "texte": "Créer un Défenseur de la santé humaine et animale, doté de pouvoirs d'enquête et saisissable par les citoyens.",
-        "sous_theme": "Santé environnementale",
+        "sous_theme": "Prévention et santé publique",
         "chiffrage": null,
         "source": { "titre": "Site de campagne, priorité « La pleine santé »", "url": "https://www.delphinebatho.fr/priorites/la-pleine-sante/", "date": "2026-11-03", "type": "site", "consulte": "2026-11-09" }
       }
@@ -70,7 +70,7 @@
     "logement": [
       {
         "texte": "Investir dans la rénovation des logements pour réduire la consommation d'énergie et le coût de la vie.",
-        "sous_theme": "Rénovation énergétique",
+        "sous_theme": "Rénovation et mal logement",
         "chiffrage": null,
         "source": { "titre": "Delphine Batho, priorité « La sécurité climatique et la paix »", "url": "https://www.delphinebatho.fr/priorites/la-securite-climatique-et-la-paix/", "date": "2026-11-03", "type": "programme", "consulte": "2026-12-03" }
       }
@@ -78,7 +78,7 @@
     "securite": [
       {
         "texte": "Créer un ministère de la sécurité civile et voter une loi de programmation budgétaire pour les pompiers.",
-        "sous_theme": "Sécurité civile",
+        "sous_theme": "Police et gendarmerie",
         "chiffrage": null,
         "source": { "titre": "Site de campagne, priorité « La sécurité climatique et la paix »", "url": "https://www.delphinebatho.fr/priorites/la-securite-climatique-et-la-paix/", "date": "2026-11-03", "type": "site", "consulte": "2026-11-09" }
       }
@@ -87,19 +87,19 @@
     "institutions": [
       {
         "texte": "Soumettre au Parlement une loi de séparation des lobbies et de l'État.",
-        "sous_theme": "Éthique",
+        "sous_theme": "Éthique et transparence",
         "chiffrage": null,
         "source": { "titre": "Site de campagne, priorité « La République terrestre »", "url": "https://www.delphinebatho.fr/priorites/la-republique-terrestre/", "date": "2026-11-03", "type": "site", "consulte": "2026-11-09" }
       },
       {
         "texte": "Inscrire la pleine santé et le principe d'habitabilité de la planète dans la Constitution.",
-        "sous_theme": "Constitution",
+        "sous_theme": "Constitution et élections",
         "chiffrage": null,
         "source": { "titre": "Site de campagne, priorité « La pleine santé »", "url": "https://www.delphinebatho.fr/priorites/la-pleine-sante/", "date": "2026-11-03", "type": "site", "consulte": "2026-11-09" }
       },
       {
         "texte": "Voter des budgets sur plusieurs années pour la sortie des énergies fossiles et l'adaptation au changement climatique.",
-        "sous_theme": "Budget",
+        "sous_theme": "État et collectivités",
         "chiffrage": null,
         "source": { "titre": "Site de campagne, priorité « La République terrestre »", "url": "https://www.delphinebatho.fr/priorites/la-republique-terrestre/", "date": "2026-11-03", "type": "site", "consulte": "2026-11-09" }
       }

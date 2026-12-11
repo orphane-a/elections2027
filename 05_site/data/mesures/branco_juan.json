@@ -6,19 +6,19 @@
     "education": [
       {
         "texte": "Rendre les études universitaires réellement gratuites pour tout résident français.",
-        "sous_theme": "Enseignement supérieur",
+        "sous_theme": "Enseignement supérieur et recherche",
         "chiffrage": null,
         "source": { "titre": "Les Ruches, Le Projet 2027 (« La Voie »), mesure par mesure", "url": "https://ruches.org/le-projet", "date": null, "type": "programme", "consulte": "2026-11-09" }
       },
       {
         "texte": "Supprimer Parcoursup.",
-        "sous_theme": "Orientation",
+        "sous_theme": "Orientation et formation professionnelle",
         "chiffrage": null,
         "source": { "titre": "Les Ruches, Le Projet 2027 (« La Voie »), mesure par mesure", "url": "https://ruches.org/le-projet", "date": null, "type": "programme", "consulte": "2026-11-09" }
       },
       {
         "texte": "Augmenter de 30 % les budgets de l'université et de la recherche publique, financés par la suppression du crédit d'impôt recherche (CIR).",
-        "sous_theme": "Recherche",
+        "sous_theme": "Enseignement supérieur et recherche",
         "chiffrage": null,
         "source": { "titre": "Les Ruches, Le Projet 2027 (« La Voie »), mesure par mesure", "url": "https://ruches.org/le-projet", "date": null, "type": "programme", "consulte": "2026-11-09" }
       }
@@ -46,19 +46,19 @@
     "pouvoir_achat": [
       {
         "texte": "Porter le salaire minimum national à 1 500 euros net.",
-        "sous_theme": "Salaires",
+        "sous_theme": "Salaires et revenus",
         "chiffrage": null,
         "source": { "titre": "Les Ruches, Le Projet 2027 (« La Voie »), mesure par mesure", "url": "https://ruches.org/le-projet", "date": null, "type": "programme", "consulte": "2026-11-09" }
       },
       {
         "texte": "Rétablir l'impôt sur la fortune (ISF).",
-        "sous_theme": "Impôts",
+        "sous_theme": "Impôts et taxes",
         "chiffrage": null,
         "source": { "titre": "Les Ruches, Le Projet 2027 (« La Voie »), mesure par mesure", "url": "https://ruches.org/le-projet", "date": null, "type": "programme", "consulte": "2026-11-09" }
       },
       {
         "texte": "Supprimer les droits de succession et de donation pour 90 % des foyers fiscaux.",
-        "sous_theme": "Impôts",
+        "sous_theme": "Impôts et taxes",
         "chiffrage": null,
         "source": { "titre": "Les Ruches, Le Projet 2027 (« La Voie »), mesure par mesure", "url": "https://ruches.org/le-projet", "date": null, "type": "programme", "consulte": "2026-11-09" }
       }
@@ -66,13 +66,13 @@
     "travail": [
       {
         "texte": "Rendre les allocations chômage dégressives dès la première année.",
-        "sous_theme": "Chômage",
+        "sous_theme": "Emploi et chômage",
         "chiffrage": null,
         "source": { "titre": "Les Ruches, Le Projet 2027 (« La Voie »), mesure par mesure", "url": "https://ruches.org/le-projet", "date": null, "type": "programme", "consulte": "2026-11-09" }
       },
       {
         "texte": "Rendre l'adhésion à un syndicat obligatoire pour tout travailleur.",
-        "sous_theme": "Dialogue social",
+        "sous_theme": "Temps et conditions de travail",
         "chiffrage": null,
         "source": { "titre": "Les Ruches, Le Projet 2027 (« La Voie »), mesure par mesure", "url": "https://ruches.org/le-projet", "date": null, "type": "programme", "consulte": "2026-11-09" }
       },
@@ -86,7 +86,7 @@
     "sante": [
       {
         "texte": "Supprimer les complémentaires santé et mutuelles, publiques et privées.",
-        "sous_theme": "Assurance maladie",
+        "sous_theme": "Assurance maladie et médicaments",
         "chiffrage": null,
         "source": { "titre": "Les Ruches, Le Projet 2027 (« La Voie »), mesure par mesure", "url": "https://ruches.org/le-projet", "date": null, "type": "programme", "consulte": "2026-11-09" }
       },
@@ -98,7 +98,7 @@
       },
       {
         "texte": "Lancer un plan d'urgence pour supprimer les déserts médicaux.",
-        "sous_theme": "Déserts médicaux",
+        "sous_theme": "Accès aux soins",
         "chiffrage": null,
         "source": { "titre": "Les Ruches, Le Projet 2027 (« La Voie »), mesure par mesure", "url": "https://ruches.org/le-projet", "date": null, "type": "programme", "consulte": "2026-11-09" }
       }
@@ -106,19 +106,19 @@
     "logement": [
       {
         "texte": "Créer une surtaxe visant les 3 % de Français qui possèdent plusieurs logements.",
-        "sous_theme": "Fiscalité du logement",
+        "sous_theme": "Location et loyers",
         "chiffrage": null,
         "source": { "titre": "Les Ruches, Le Projet 2027 (« La Voie »), mesure par mesure", "url": "https://ruches.org/le-projet", "date": null, "type": "programme", "consulte": "2026-11-09" }
       },
       {
         "texte": "Obliger les propriétaires à déclarer les logements inoccupés depuis plus de douze mois.",
-        "sous_theme": "Logements vacants",
+        "sous_theme": "Location et loyers",
         "chiffrage": null,
         "source": { "titre": "Les Ruches, Le Projet 2027 (« La Voie »), mesure par mesure", "url": "https://ruches.org/le-projet", "date": null, "type": "programme", "consulte": "2026-11-09" }
       },
       {
         "texte": "Créer une garantie universelle des loyers.",
-        "sous_theme": "Location",
+        "sous_theme": "Location et loyers",
         "chiffrage": null,
         "source": { "titre": "Les Ruches, Le Projet 2027 (« La Voie »), mesure par mesure", "url": "https://ruches.org/le-projet", "date": null, "type": "programme", "consulte": "2026-11-09" }
       }
@@ -126,7 +126,7 @@
     "securite": [
       {
         "texte": "Confier la police nationale aux communes, sauf la police judiciaire et les unités de maintien de l'ordre.",
-        "sous_theme": "Police",
+        "sous_theme": "Police et gendarmerie",
         "chiffrage": null,
         "source": { "titre": "Les Ruches, Le Projet 2027 (« La Voie »), mesure par mesure", "url": "https://ruches.org/le-projet", "date": null, "type": "programme", "consulte": "2026-11-09" }
       },
@@ -138,7 +138,7 @@
       },
       {
         "texte": "Dissoudre les brigades motorisées BRAV-M.",
-        "sous_theme": "Police",
+        "sous_theme": "Police et gendarmerie",
         "chiffrage": null,
         "source": { "titre": "Les Ruches, Le Projet 2027 (« La Voie »), mesure par mesure", "url": "https://ruches.org/le-projet", "date": null, "type": "programme", "consulte": "2026-11-09" }
       }
@@ -146,7 +146,7 @@
     "immigration": [
       {
         "texte": "Mettre des conditions au regroupement familial.",
-        "sous_theme": "Regroupement familial",
+        "sous_theme": "Séjour et nationalité",
         "chiffrage": null,
         "source": { "titre": "Les Ruches, Le Projet 2027 (« La Voie »), mesure par mesure", "url": "https://ruches.org/le-projet", "date": null, "type": "programme", "consulte": "2026-11-09" }
       },
@@ -158,7 +158,7 @@
       },
       {
         "texte": "Réduire la durée de la rétention administrative et appliquer des travaux d'intérêt général pour les infractions au séjour.",
-        "sous_theme": "Séjour",
+        "sous_theme": "Frontières et éloignements",
         "chiffrage": null,
         "source": { "titre": "Les Ruches, Le Projet 2027 (« La Voie »), mesure par mesure", "url": "https://ruches.org/le-projet", "date": null, "type": "programme", "consulte": "2026-11-20" }
       }
@@ -166,19 +166,19 @@
     "institutions": [
       {
         "texte": "Créer un référendum d'initiative citoyenne (RIC) en toutes matières.",
-        "sous_theme": "Démocratie directe",
+        "sous_theme": "Référendum et participation",
         "chiffrage": null,
         "source": { "titre": "Les Ruches, Le Projet 2027 (« La Voie »), mesure par mesure", "url": "https://ruches.org/le-projet", "date": null, "type": "programme", "consulte": "2026-11-09" }
       },
       {
         "texte": "Instaurer le principe du mandat révocable des élus.",
-        "sous_theme": "Démocratie directe",
+        "sous_theme": "Référendum et participation",
         "chiffrage": null,
         "source": { "titre": "Les Ruches, Le Projet 2027 (« La Voie »), mesure par mesure", "url": "https://ruches.org/le-projet", "date": null, "type": "programme", "consulte": "2026-11-09" }
       },
       {
         "texte": "Convoquer une assemblée constituante avec un mandat de douze mois et supprimer l'article 49.3.",
-        "sous_theme": "Constitution",
+        "sous_theme": "Constitution et élections",
         "chiffrage": null,
         "source": { "titre": "Les Ruches, Le Projet 2027 (« La Voie »), mesure par mesure", "url": "https://ruches.org/le-projet", "date": null, "type": "programme", "consulte": "2026-11-09" }
       }
@@ -186,19 +186,19 @@
     "europe": [
       {
         "texte": "Organiser des référendums sur l'appartenance à l'Union européenne et à l'euro, et sur la sortie de l'OTAN.",
-        "sous_theme": "Souveraineté",
+        "sous_theme": "Union européenne",
         "chiffrage": null,
         "source": { "titre": "Les Ruches, Le Projet 2027 (« La Voie »), mesure par mesure", "url": "https://ruches.org/le-projet", "date": null, "type": "programme", "consulte": "2026-11-09" }
       },
       {
         "texte": "Arrêter les livraisons d'armes à l'Ukraine.",
-        "sous_theme": "Ukraine",
+        "sous_theme": "Diplomatie",
         "chiffrage": null,
         "source": { "titre": "Les Ruches, Le Projet 2027 (« La Voie »), mesure par mesure", "url": "https://ruches.org/le-projet", "date": null, "type": "programme", "consulte": "2026-11-09" }
       },
       {
         "texte": "Faire entrer la France dans les BRICS.",
-        "sous_theme": "Relations internationales",
+        "sous_theme": "Diplomatie",
         "chiffrage": null,
         "source": { "titre": "Les Ruches, Le Projet 2027 (« La Voie »), mesure par mesure", "url": "https://ruches.org/le-projet", "date": null, "type": "programme", "consulte": "2026-11-09" }
       }

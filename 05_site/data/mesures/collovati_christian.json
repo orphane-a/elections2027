@@ -6,19 +6,19 @@
     "education": [
       {
         "texte": "Interdire le téléphone portable dans tout l'établissement scolaire, avec des contrôles des sacs au hasard.",
-        "sous_theme": "Discipline",
+        "sous_theme": "École",
         "chiffrage": null,
         "source": { "titre": "Christian Collovati, site « Le Peuple français 2027 »", "url": "https://www.xn--lepeuplefranais2027-hyb.fr/", "date": null, "type": "site", "consulte": "2026-11-16" }
       },
       {
         "texte": "Exclure 10 jours en cas de mauvais comportement et instaurer des retenues le samedi.",
-        "sous_theme": "Discipline",
+        "sous_theme": "École",
         "chiffrage": null,
         "source": { "titre": "Christian Collovati, site « Le Peuple français 2027 »", "url": "https://www.xn--lepeuplefranais2027-hyb.fr/", "date": null, "type": "site", "consulte": "2026-11-16" }
       },
       {
         "texte": "En primaire, faire une dictée et 30 minutes de sport chaque jour.",
-        "sous_theme": "Programmes",
+        "sous_theme": "École",
         "chiffrage": null,
         "source": { "titre": "Christian Collovati, site « Le Peuple français 2027 »", "url": "https://www.xn--lepeuplefranais2027-hyb.fr/", "date": null, "type": "site", "consulte": "2026-11-16" }
       }
@@ -38,7 +38,7 @@
       },
       {
         "texte": "Dessaler l'eau de mer, réutiliser les eaux usées et utiliser l'eau de pluie dans les constructions neuves.",
-        "sous_theme": "Eau",
+        "sous_theme": "Climat et biodiversité",
         "chiffrage": null,
         "source": { "titre": "Christian Collovati, site « Le Peuple français 2027 »", "url": "https://www.xn--lepeuplefranais2027-hyb.fr/", "date": null, "type": "site", "consulte": "2026-11-16" }
       }
@@ -46,19 +46,19 @@
     "pouvoir_achat": [
       {
         "texte": "Baisser les impôts.",
-        "sous_theme": "Fiscalité",
+        "sous_theme": "Impôts et taxes",
         "chiffrage": null,
         "source": { "titre": "Christian Collovati, site « Le Peuple français 2027 »", "url": "https://www.xn--lepeuplefranais2027-hyb.fr/", "date": null, "type": "site", "consulte": "2026-11-16" }
       },
       {
         "texte": "Taxer à 100 % les commandes passées hors du territoire.",
-        "sous_theme": "Commerce",
+        "sous_theme": "Prix et énergie",
         "chiffrage": null,
         "source": { "titre": "Christian Collovati, site « Le Peuple français 2027 »", "url": "https://www.xn--lepeuplefranais2027-hyb.fr/", "date": null, "type": "site", "consulte": "2026-11-16" }
       },
       {
         "texte": "Relever le seuil des droits de succession et réduire ces droits.",
-        "sous_theme": "Succession",
+        "sous_theme": "Impôts et taxes",
         "chiffrage": null,
         "source": { "titre": "Christian Collovati, site « Le Peuple français 2027 »", "url": "https://www.xn--lepeuplefranais2027-hyb.fr/", "date": null, "type": "site", "consulte": "2026-11-16" }
       }
@@ -66,7 +66,7 @@
     "travail": [
       {
         "texte": "Revenir à 39 heures de travail par semaine.",
-        "sous_theme": "Temps de travail",
+        "sous_theme": "Temps et conditions de travail",
         "chiffrage": null,
         "source": { "titre": "Christian Collovati, site « Le Peuple français 2027 »", "url": "https://www.xn--lepeuplefranais2027-hyb.fr/", "date": null, "type": "site", "consulte": "2026-11-16" }
       },
@@ -78,7 +78,7 @@
       },
       {
         "texte": "Exonérer de cotisations les retraités qui continuent de travailler.",
-        "sous_theme": "Cumul emploi-retraite",
+        "sous_theme": "Retraites",
         "chiffrage": null,
         "source": { "titre": "Christian Collovati, site « Le Peuple français 2027 »", "url": "https://www.xn--lepeuplefranais2027-hyb.fr/", "date": null, "type": "site", "consulte": "2026-11-16" }
       }
@@ -92,7 +92,7 @@
       },
       {
         "texte": "Facturer au prix réel l'accouchement et l'hospitalisation aux personnes sans nationalité française.",
-        "sous_theme": "Financement",
+        "sous_theme": "Assurance maladie et médicaments",
         "chiffrage": null,
         "source": { "titre": "Christian Collovati, site « Le Peuple français 2027 »", "url": "https://www.xn--lepeuplefranais2027-hyb.fr/", "date": null, "type": "site", "consulte": "2026-11-16" }
       },
@@ -106,19 +106,19 @@
     "logement": [
       {
         "texte": "Baisser les loyers de 30 %.",
-        "sous_theme": "Loyers",
+        "sous_theme": "Location et loyers",
         "chiffrage": null,
         "source": { "titre": "Christian Collovati, site « Le Peuple français 2027 »", "url": "https://www.xn--lepeuplefranais2027-hyb.fr/", "date": null, "type": "site", "consulte": "2026-11-16" }
       },
       {
         "texte": "Supprimer la loi SRU (quota de logements sociaux par commune) et privilégier la rénovation aux constructions neuves.",
-        "sous_theme": "Construction",
+        "sous_theme": "Construction et logement social",
         "chiffrage": null,
         "source": { "titre": "Christian Collovati, site « Le Peuple français 2027 »", "url": "https://www.xn--lepeuplefranais2027-hyb.fr/", "date": null, "type": "site", "consulte": "2026-11-16" }
       },
       {
         "texte": "Supprimer l'ANAH (agence qui finance la rénovation des logements).",
-        "sous_theme": "Aides",
+        "sous_theme": "Rénovation et mal logement",
         "chiffrage": "Économie annoncée : 6 Md€ (tableau « Budget » du site du candidat)",
         "source": { "titre": "Christian Collovati, site « Le Peuple français 2027 »", "url": "https://www.xn--lepeuplefranais2027-hyb.fr/", "date": null, "type": "site", "consulte": "2026-11-16" }
       }
@@ -126,7 +126,7 @@
     "securite": [
       {
         "texte": "Décréter un état d'urgence de 6 mois avec un couvre-feu de 22 h à 6 h.",
-        "sous_theme": "Ordre public",
+        "sous_theme": "Police et gendarmerie",
         "chiffrage": null,
         "source": { "titre": "Christian Collovati, site « Le Peuple français 2027 »", "url": "https://www.xn--lepeuplefranais2027-hyb.fr/", "date": null, "type": "site", "consulte": "2026-11-16" }
       },
@@ -152,13 +152,13 @@
       },
       {
         "texte": "Suspendre pendant 6 mois les visas pour les pays hors Union européenne, sauf pour les étudiants.",
-        "sous_theme": "Visas",
+        "sous_theme": "Frontières et éloignements",
         "chiffrage": null,
         "source": { "titre": "Christian Collovati, site « Le Peuple français 2027 »", "url": "https://www.xn--lepeuplefranais2027-hyb.fr/", "date": null, "type": "site", "consulte": "2026-11-16" }
       },
       {
         "texte": "Expulser les étrangers en situation irrégulière et les détenus étrangers.",
-        "sous_theme": "Éloignement",
+        "sous_theme": "Frontières et éloignements",
         "chiffrage": "Économie annoncée : 40 Md€ liés à l'immigration illégale (tableau « Budget » du site du candidat)",
         "source": { "titre": "Christian Collovati, site « Le Peuple français 2027 »", "url": "https://www.xn--lepeuplefranais2027-hyb.fr/", "date": null, "type": "site", "consulte": "2026-11-16" }
       }
@@ -166,19 +166,19 @@
     "institutions": [
       {
         "texte": "Élire un député et un sénateur par département.",
-        "sous_theme": "Parlement",
+        "sous_theme": "Constitution et élections",
         "chiffrage": null,
         "source": { "titre": "Christian Collovati, site « Le Peuple français 2027 »", "url": "https://www.xn--lepeuplefranais2027-hyb.fr/", "date": null, "type": "site", "consulte": "2026-11-16" }
       },
       {
         "texte": "Supprimer les avantages de retraite des parlementaires.",
-        "sous_theme": "Élus",
+        "sous_theme": "Éthique et transparence",
         "chiffrage": null,
         "source": { "titre": "Christian Collovati, site « Le Peuple français 2027 »", "url": "https://www.xn--lepeuplefranais2027-hyb.fr/", "date": null, "type": "site", "consulte": "2026-11-16" }
       },
       {
         "texte": "Supprimer ou réduire les agences de l'État.",
-        "sous_theme": "Administration",
+        "sous_theme": "État et collectivités",
         "chiffrage": null,
         "source": { "titre": "Christian Collovati, site « Le Peuple français 2027 »", "url": "https://www.xn--lepeuplefranais2027-hyb.fr/", "date": null, "type": "site", "consulte": "2026-11-16" }
       }
@@ -186,19 +186,19 @@
     "europe": [
       {
         "texte": "Suspendre les traités et décisions de l'Union européenne jusqu'à fin 2027.",
-        "sous_theme": "Traités",
+        "sous_theme": "Union européenne",
         "chiffrage": null,
         "source": { "titre": "Christian Collovati, site « Le Peuple français 2027 »", "url": "https://www.xn--lepeuplefranais2027-hyb.fr/", "date": null, "type": "site", "consulte": "2026-11-16" }
       },
       {
         "texte": "Sortir du marché européen de l'électricité.",
-        "sous_theme": "Énergie",
+        "sous_theme": "Commerce et économie",
         "chiffrage": null,
         "source": { "titre": "Christian Collovati, site « Le Peuple français 2027 »", "url": "https://www.xn--lepeuplefranais2027-hyb.fr/", "date": null, "type": "site", "consulte": "2026-11-16" }
       },
       {
         "texte": "Suspendre l'accord commercial avec le Mercosur.",
-        "sous_theme": "Commerce",
+        "sous_theme": "Commerce et économie",
         "chiffrage": null,
         "source": { "titre": "Christian Collovati, site « Le Peuple français 2027 »", "url": "https://www.xn--lepeuplefranais2027-hyb.fr/", "date": null, "type": "site", "consulte": "2026-11-16" }
       }

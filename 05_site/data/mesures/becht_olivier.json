@@ -6,7 +6,7 @@
     "education": [
       {
         "texte": "Supprimer et remplacer Parcoursup, en tenant mieux compte des épreuves du bac et avec une épreuve de spécialité pour l'orientation.",
-        "sous_theme": "Orientation",
+        "sous_theme": "Orientation et formation professionnelle",
         "chiffrage": null,
         "source": {
           "titre": "Sud Radio, Olivier Becht : « Je suis candidat à l'élection présidentielle et j'irai jusqu'au bout »",
@@ -18,7 +18,7 @@
       },
       {
         "texte": "Décentraliser la gestion des enseignants et donner plus d'autonomie aux établissements, sans régionaliser les programmes.",
-        "sous_theme": "Organisation de l'école",
+        "sous_theme": "École",
         "chiffrage": null,
         "source": {
           "titre": "Sud Radio, Olivier Becht : « Je suis candidat à l'élection présidentielle et j'irai jusqu'au bout »",
@@ -47,7 +47,7 @@
     "travail": [
       {
         "texte": "Créer un contrat de travail unique, portable d'un employeur à l'autre, couvrant aussi le chômage, avec un « salaire socle ».",
-        "sous_theme": "Contrat de travail",
+        "sous_theme": "Emploi et chômage",
         "chiffrage": null,
         "source": {
           "titre": "Sud Radio, Olivier Becht : « Je suis candidat à l'élection présidentielle et j'irai jusqu'au bout »",
@@ -59,7 +59,7 @@
       },
       {
         "texte": "Conditionner ce contrat à un emploi adapté, une formation ou, sans emploi, 25 heures de bénévolat.",
-        "sous_theme": "Droits et devoirs",
+        "sous_theme": "Emploi et chômage",
         "chiffrage": null,
         "source": {
           "titre": "Sud Radio, Olivier Becht : « Je suis candidat à l'élection présidentielle et j'irai jusqu'au bout »",
@@ -75,7 +75,7 @@
     "securite": [
       {
         "texte": "Créer des « centres de redressement » encadrés par d'anciens militaires, où les délinquants travaillent et apprennent un métier.",
-        "sous_theme": "Délinquance",
+        "sous_theme": "Délinquance et trafics",
         "chiffrage": null,
         "source": {
           "titre": "Sud Radio, Qui est Olivier Becht, cet ancien ministre qui se lance dans la course à l'Élysée",
@@ -90,7 +90,7 @@
     "institutions": [
       {
         "texte": "Donner davantage de pouvoir aux acteurs locaux, avec plus de fédéralisme.",
-        "sous_theme": "Décentralisation",
+        "sous_theme": "État et collectivités",
         "chiffrage": null,
         "source": {
           "titre": "Sud Radio, Olivier Becht : « Je suis candidat à l'élection présidentielle et j'irai jusqu'au bout »",
@@ -104,7 +104,7 @@
     "europe": [
       {
         "texte": "Former un « noyau dur » de six à huit États européens capables de peser face aux États-Unis et à la Chine.",
-        "sous_theme": "Construction européenne",
+        "sous_theme": "Union européenne",
         "chiffrage": null,
         "source": {
           "titre": "Sud Radio, Olivier Becht : « Je suis candidat à l'élection présidentielle et j'irai jusqu'au bout »",

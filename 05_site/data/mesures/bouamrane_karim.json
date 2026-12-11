@@ -6,7 +6,7 @@
     "education": [
       {
         "texte": "Permettre à chaque jeune d'accéder à une formation menant à un emploi « choisi et non subi ».",
-        "sous_theme": "Formation",
+        "sous_theme": "Orientation et formation professionnelle",
         "chiffrage": null,
         "source": { "titre": "Le manifeste de Karim Bouamrane", "url": "https://www.karimbouamrane2027.org/manifeste.html", "date": null, "type": "site", "consulte": "2026-11-09" }
       }
@@ -14,13 +14,13 @@
     "ecologie": [
       {
         "texte": "Rénover les logements des ménages modestes dans le cadre d'une transition écologique « juste ».",
-        "sous_theme": "Rénovation",
+        "sous_theme": "Énergie",
         "chiffrage": null,
         "source": { "titre": "Le manifeste de Karim Bouamrane", "url": "https://www.karimbouamrane2027.org/manifeste.html", "date": null, "type": "site", "consulte": "2026-11-09" }
       },
       {
         "texte": "Garantir la sécurité alimentaire pour tous.",
-        "sous_theme": "Alimentation",
+        "sous_theme": "Agriculture et alimentation",
         "chiffrage": null,
         "source": { "titre": "Le manifeste de Karim Bouamrane", "url": "https://www.karimbouamrane2027.org/manifeste.html", "date": null, "type": "site", "consulte": "2026-11-09" }
       }
@@ -28,7 +28,7 @@
     "pouvoir_achat": [
       {
         "texte": "Baisser la CSG pour permettre des hausses de salaires.",
-        "sous_theme": "Salaires",
+        "sous_theme": "Salaires et revenus",
         "chiffrage": null,
         "source": { "titre": "Sud Radio, Karim Bouamrane : « Il faut arrêter de regarder Mélenchon comme le Superman de la gauche »", "url": "https://www.sudradio.fr/linvite-politique/karim-bouamrane-il-faut-arreter-de-regarder-melenchon-comme-le-superman-de-la-gauche", "date": "2026-11-09", "type": "declaration", "consulte": "2026-11-20" }
       }
@@ -36,7 +36,7 @@
     "travail": [
       {
         "texte": "Faire en sorte que travailler « paye ».",
-        "sous_theme": "Revenus du travail",
+        "sous_theme": "Temps et conditions de travail",
         "chiffrage": null,
         "source": { "titre": "Le manifeste de Karim Bouamrane", "url": "https://www.karimbouamrane2027.org/manifeste.html", "date": null, "type": "site", "consulte": "2026-11-09" }
       }
@@ -50,7 +50,7 @@
       },
       {
         "texte": "Préparer le système de santé aux maladies chroniques et au vieillissement de la population.",
-        "sous_theme": "Système de santé",
+        "sous_theme": "Prévention et santé publique",
         "chiffrage": null,
         "source": { "titre": "Le manifeste de Karim Bouamrane", "url": "https://www.karimbouamrane2027.org/manifeste.html", "date": null, "type": "site", "consulte": "2026-11-09" }
       }
@@ -58,7 +58,7 @@
     "logement": [
       {
         "texte": "Construire et rénover des logements, et accompagner les familles, les jeunes actifs et les personnes âgées.",
-        "sous_theme": "Construction",
+        "sous_theme": "Construction et logement social",
         "chiffrage": null,
         "source": { "titre": "Karim Bouamrane 2027, La France humaine et forte (page d'accueil)", "url": "https://www.karimbouamrane2027.org/", "date": null, "type": "site", "consulte": "2026-11-09" }
       }
@@ -66,13 +66,13 @@
     "securite": [
       {
         "texte": "Faire de la protection des enfants et des femmes contre les violences une grande cause nationale.",
-        "sous_theme": "Violences",
+        "sous_theme": "Justice",
         "chiffrage": null,
         "source": { "titre": "Le manifeste de Karim Bouamrane", "url": "https://www.karimbouamrane2027.org/manifeste.html", "date": null, "type": "site", "consulte": "2026-11-09" }
       },
       {
         "texte": "Éradiquer le narcotrafic et faire respecter l'autorité de la République.",
-        "sous_theme": "Narcotrafic",
+        "sous_theme": "Délinquance et trafics",
         "chiffrage": null,
         "source": { "titre": "Karim Bouamrane 2027, La France humaine et forte (page d'accueil)", "url": "https://www.karimbouamrane2027.org/", "date": null, "type": "site", "consulte": "2026-11-09" }
       }
@@ -80,19 +80,19 @@
     "immigration": [
       {
         "texte": "Accueillir dignement les personnes migrantes.",
-        "sous_theme": "Accueil",
+        "sous_theme": "Intégration et droits",
         "chiffrage": null,
         "source": { "titre": "Le manifeste de Karim Bouamrane", "url": "https://www.karimbouamrane2027.org/manifeste.html", "date": null, "type": "site", "consulte": "2026-11-09" }
       },
       {
         "texte": "Agir sur les causes des migrations dans les pays de départ.",
-        "sous_theme": "Coopération",
+        "sous_theme": "Frontières et éloignements",
         "chiffrage": null,
         "source": { "titre": "Le manifeste de Karim Bouamrane", "url": "https://www.karimbouamrane2027.org/manifeste.html", "date": null, "type": "site", "consulte": "2026-11-09" }
       },
       {
         "texte": "Reconduire hors de France les personnes en situation irrégulière.",
-        "sous_theme": "Éloignements",
+        "sous_theme": "Frontières et éloignements",
         "chiffrage": null,
         "source": { "titre": "Le manifeste de Karim Bouamrane", "url": "https://www.karimbouamrane2027.org/manifeste.html", "date": null, "type": "site", "consulte": "2026-11-09" }
       }
@@ -100,7 +100,7 @@
     "institutions": [
       {
         "texte": "Réduire les doublons administratifs et alléger les normes.",
-        "sous_theme": "Simplification",
+        "sous_theme": "État et collectivités",
         "chiffrage": null,
         "source": { "titre": "Le manifeste de Karim Bouamrane", "url": "https://www.karimbouamrane2027.org/manifeste.html", "date": null, "type": "site", "consulte": "2026-11-09" }
       }

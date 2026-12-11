@@ -12,7 +12,7 @@
       },
       {
         "texte": "Il propose de mettre fin au collège unique, avec des parcours différenciés dès 14 ans, y compris vers l'apprentissage.",
-        "sous_theme": "Collège",
+        "sous_theme": "École",
         "chiffrage": null,
         "source": { "titre": "Les Patriotes, projet patriote édition 2026-2027, page 12", "url": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf", "date": null, "type": "programme", "consulte": "2026-11-09" }
       },
@@ -46,19 +46,19 @@
     "pouvoir_achat": [
       {
         "texte": "Il propose de quitter le marché européen de l'électricité pour revenir à des règles nationales et baisser les tarifs.",
-        "sous_theme": "Électricité",
+        "sous_theme": "Prix et énergie",
         "chiffrage": null,
         "source": { "titre": "Les Patriotes, projet patriote édition 2026-2027, page 3", "url": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf", "date": null, "type": "programme", "consulte": "2026-11-09" }
       },
       {
         "texte": "Il propose de moins taxer les petits héritages et d'alléger les impôts des classes moyennes et des indépendants.",
-        "sous_theme": "Fiscalité",
+        "sous_theme": "Impôts et taxes",
         "chiffrage": null,
         "source": { "titre": "Les Patriotes, projet patriote édition 2026-2027, page 15", "url": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf", "date": null, "type": "programme", "consulte": "2026-11-09" }
       },
       {
         "texte": "Encadrer plus strictement les prix des produits de première nécessité dans les Outre-mer.",
-        "sous_theme": "Vie chère outre-mer",
+        "sous_theme": "Prix et énergie",
         "chiffrage": null,
         "source": { "titre": "Les Patriotes, projet patriote édition 2026-2027, section Outre-mer", "url": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf", "date": null, "type": "programme", "consulte": "2026-11-26" }
       }
@@ -72,13 +72,13 @@
       },
       {
         "texte": "Il propose un « protectionnisme intelligent » et la sortie des accords de libre-échange signés par l'UE.",
-        "sous_theme": "Industrie",
+        "sous_theme": "Entreprises et industrie",
         "chiffrage": null,
         "source": { "titre": "Les Patriotes, projet patriote édition 2026-2027, page 4", "url": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf", "date": null, "type": "programme", "consulte": "2026-11-09" }
       },
       {
         "texte": "Il propose de mettre fin à l'immigration de travail et à la directive européenne sur les travailleurs détachés.",
-        "sous_theme": "Emploi",
+        "sous_theme": "Emploi et chômage",
         "chiffrage": null,
         "source": { "titre": "Les Patriotes, projet patriote édition 2026-2027, page 18", "url": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf", "date": null, "type": "programme", "consulte": "2026-11-09" }
       }
@@ -86,7 +86,7 @@
     "sante": [
       {
         "texte": "Il propose de supprimer les agences régionales de santé (ARS) et de simplifier la gestion des hôpitaux.",
-        "sous_theme": "Organisation des soins",
+        "sous_theme": "Hôpital",
         "chiffrage": null,
         "source": { "titre": "Les Patriotes, projet patriote édition 2026-2027, page 8", "url": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf", "date": null, "type": "programme", "consulte": "2026-11-09" }
       },
@@ -98,7 +98,7 @@
       },
       {
         "texte": "Il propose de sortir de l'Organisation mondiale de la santé (OMS) et de dénoncer le traité mondial sur les pandémies.",
-        "sous_theme": "Santé publique",
+        "sous_theme": "Prévention et santé publique",
         "chiffrage": null,
         "source": { "titre": "Les Patriotes, projet patriote édition 2026-2027, page 8", "url": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf", "date": null, "type": "programme", "consulte": "2026-11-09" }
       }
@@ -107,13 +107,13 @@
     "securite": [
       {
         "texte": "Il propose de recréer une police de proximité implantée dans les quartiers.",
-        "sous_theme": "Police",
+        "sous_theme": "Police et gendarmerie",
         "chiffrage": null,
         "source": { "titre": "Les Patriotes, projet patriote édition 2026-2027, page 19", "url": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf", "date": null, "type": "programme", "consulte": "2026-11-09" }
       },
       {
         "texte": "Il propose de rétablir les peines planchers et de mettre fin aux réductions automatiques de peine.",
-        "sous_theme": "Justice pénale",
+        "sous_theme": "Justice",
         "chiffrage": null,
         "source": { "titre": "Les Patriotes, projet patriote édition 2026-2027, page 19", "url": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf", "date": null, "type": "programme", "consulte": "2026-11-09" }
       },
@@ -127,19 +127,19 @@
     "immigration": [
       {
         "texte": "Il propose de quitter l'espace Schengen pour rétablir des frontières nationales.",
-        "sous_theme": "Frontières",
+        "sous_theme": "Frontières et éloignements",
         "chiffrage": null,
         "source": { "titre": "Les Patriotes, projet patriote édition 2026-2027, page 18", "url": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf", "date": null, "type": "programme", "consulte": "2026-11-09" }
       },
       {
         "texte": "Il propose de dénoncer la Convention européenne des droits de l'homme (CEDH).",
-        "sous_theme": "Droit applicable",
+        "sous_theme": "Frontières et éloignements",
         "chiffrage": null,
         "source": { "titre": "Les Patriotes, projet patriote édition 2026-2027, page 18", "url": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf", "date": null, "type": "programme", "consulte": "2026-11-09" }
       },
       {
         "texte": "Il propose de renvoyer les étrangers en situation irrégulière sans délai et d'appliquer les obligations de quitter le territoire (OQTF).",
-        "sous_theme": "Éloignements",
+        "sous_theme": "Frontières et éloignements",
         "chiffrage": null,
         "source": { "titre": "Les Patriotes, projet patriote édition 2026-2027, page 18", "url": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf", "date": null, "type": "programme", "consulte": "2026-11-09" }
       }
@@ -147,19 +147,19 @@
     "institutions": [
       {
         "texte": "Il propose de créer le référendum d'initiative citoyenne (RIC) sur tout sujet et de l'inscrire dans la Constitution.",
-        "sous_theme": "Référendum",
+        "sous_theme": "Référendum et participation",
         "chiffrage": null,
         "source": { "titre": "Les Patriotes, projet patriote édition 2026-2027, page 2", "url": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf", "date": null, "type": "programme", "consulte": "2026-11-09" }
       },
       {
         "texte": "Il propose de ne réviser la Constitution que par référendum, en supprimant la révision par le Congrès.",
-        "sous_theme": "Constitution",
+        "sous_theme": "Constitution et élections",
         "chiffrage": null,
         "source": { "titre": "Les Patriotes, projet patriote édition 2026-2027, page 2", "url": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf", "date": null, "type": "programme", "consulte": "2026-11-09" }
       },
       {
         "texte": "Il propose l'inéligibilité à vie des élus condamnés définitivement pour corruption.",
-        "sous_theme": "Probité",
+        "sous_theme": "Éthique et transparence",
         "chiffrage": null,
         "source": { "titre": "Les Patriotes, projet patriote édition 2026-2027, page 2", "url": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf", "date": null, "type": "programme", "consulte": "2026-11-09" }
       }
@@ -167,13 +167,13 @@
     "europe": [
       {
         "texte": "Il propose que la France sorte de l'Union européenne (Frexit) en activant l'article 50 du traité sur l'Union européenne.",
-        "sous_theme": "Place dans l'UE",
+        "sous_theme": "Union européenne",
         "chiffrage": "Gain annoncé par le parti : environ 15 Md€ par an de contribution nette à l'UE, jusqu'à 20 Md€ après 2028.",
         "source": { "titre": "Les Patriotes, projet patriote édition 2026-2027, pages 27 et 29", "url": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf", "date": null, "type": "programme", "consulte": "2026-11-09" }
       },
       {
         "texte": "Il propose de sortir de l'euro et de revenir au franc, avec au départ 1 nouveau franc pour 1 euro.",
-        "sous_theme": "Monnaie",
+        "sous_theme": "Commerce et économie",
         "chiffrage": null,
         "source": { "titre": "Les Patriotes, projet patriote édition 2026-2027, pages 14 et 28", "url": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf", "date": null, "type": "programme", "consulte": "2026-11-09" }
       },

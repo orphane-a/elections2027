@@ -6,7 +6,7 @@
     "education": [
       {
         "texte": "Faire lutter l'école contre la reproduction des inégalités sociales.",
-        "sous_theme": "Égalité des chances",
+        "sous_theme": "École",
         "chiffrage": null,
         "source": { "titre": "MEI, Projet politique du MEI pour 2027", "url": "https://les-ecologistes-mei.org/projet-politique-du-mei-pour-2027/", "date": null, "type": "programme", "consulte": "2026-12-03" }
       }
@@ -35,13 +35,13 @@
     "travail": [
       {
         "texte": "Valoriser les métiers manuels et techniques : artisanat, production, réparation et entretien.",
-        "sous_theme": "Métiers manuels",
+        "sous_theme": "Emploi et chômage",
         "chiffrage": null,
         "source": { "titre": "MEI, Projet politique pour 2027, chapitre 06", "url": "https://les-ecologistes-mei.org/projet-politique-du-mei-pour-2027/", "date": null, "type": "site", "consulte": "2026-11-26" }
       },
       {
         "texte": "Développer la formation tout au long de la vie pour permettre les reconversions.",
-        "sous_theme": "Formation",
+        "sous_theme": "Emploi et chômage",
         "chiffrage": null,
         "source": { "titre": "MEI, Projet politique pour 2027, chapitre 06", "url": "https://les-ecologistes-mei.org/projet-politique-du-mei-pour-2027/", "date": null, "type": "site", "consulte": "2026-11-26" }
       },
@@ -63,13 +63,13 @@
     "logement": [
       {
         "texte": "Orienter la construction en priorité vers les zones déjà urbanisées, pour limiter l'artificialisation des sols.",
-        "sous_theme": "Urbanisme",
+        "sous_theme": "Construction et logement social",
         "chiffrage": null,
         "source": { "titre": "MEI, Projet politique du MEI pour 2027", "url": "https://les-ecologistes-mei.org/projet-politique-du-mei-pour-2027/", "date": null, "type": "programme", "consulte": "2026-12-03" }
       },
       {
         "texte": "Imposer un haut niveau de performance énergétique aux constructions neuves.",
-        "sous_theme": "Construction",
+        "sous_theme": "Construction et logement social",
         "chiffrage": null,
         "source": { "titre": "MEI, Projet politique du MEI pour 2027", "url": "https://les-ecologistes-mei.org/projet-politique-du-mei-pour-2027/", "date": null, "type": "programme", "consulte": "2026-12-03" }
       }
@@ -79,19 +79,19 @@
     "institutions": [
       {
         "texte": "Créer un Défenseur de l'environnement doté d'un pouvoir d'alerte, de médiation et de veto suspensif.",
-        "sous_theme": "Gouvernance environnementale",
+        "sous_theme": "État et collectivités",
         "chiffrage": null,
         "source": { "titre": "MEI, Livre blanc pour la protection de l'environnement, signé Erwan Rohou (3 octobre, année non affichée)", "url": "https://www.les-ecologistes-mei.org/post/le-livre-blanc-du-mouvement-ecologiste-ind%C3%A9pendant", "date": null, "type": "programme", "consulte": "2026-11-16" }
       },
       {
         "texte": "Instaurer une représentation plus proportionnelle pour refléter les différentes sensibilités politiques.",
-        "sous_theme": "Mode de scrutin",
+        "sous_theme": "Constitution et élections",
         "chiffrage": null,
         "source": { "titre": "MEI, Projet politique pour 2027, chapitre 10", "url": "https://les-ecologistes-mei.org/projet-politique-du-mei-pour-2027/", "date": null, "type": "programme", "consulte": "2026-11-20" }
       },
       {
         "texte": "Créer un référendum d'initiative citoyenne (RIC), avec débat contradictoire et règles claires.",
-        "sous_theme": "Référendum",
+        "sous_theme": "Référendum et participation",
         "chiffrage": null,
         "source": { "titre": "MEI, Projet politique pour 2027, chapitre 10", "url": "https://les-ecologistes-mei.org/projet-politique-du-mei-pour-2027/", "date": null, "type": "programme", "consulte": "2026-11-20" }
       }
