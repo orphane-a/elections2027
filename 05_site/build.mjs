@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
-import { lireJournal, phrase, finPhrase } from './maj/lib.mjs';
+import { lireJournal, phrase, finPhrase, problemesSousThemes } from './maj/lib.mjs';
 // Mélange de Fisher Yates, le même que celui du navigateur (ticket 109)
 const { melanger } = createRequire(import.meta.url)('./src/app.js');
 
@@ -493,11 +493,10 @@ ${parPos.map((p) => `<div class="vrow vrow-${p.cle || 'nr'}"><p class="vpos">${i
 <p class="vscrutin"><a class="lnk" href="${url(v.scrutin?.url)}"${ext}>${esc(v.scrutin?.titre || 'Scrutin public')}, Assemblée nationale${ICONE_EXT}</a>${NOUVEL_ONGLET}</p>
 </article>`;
 }
-// Filtre : liste fermée des sous-thèmes du thème, le reste va dans « Autres sujets »
-const norm = (x) => normaliser(x || '').replace(/s/g, '').trim();
+// Filtre (ticket 110) : liste fermée des sous thèmes du thème, comparaison exacte (accents compris).
+// Une mesure hors liste ou sans sous thème n'a pas de catégorie : elle est signalée dans « Points à vérifier ».
 function categorie(slug, sub) {
-  const ref = themesData[slug]?.sous_themes || [];
-  return ref.find((r) => norm(r) === norm(sub) || norm(sub).includes(norm(r))) || 'Autres sujets';
+  return (themesData[slug]?.sous_themes || []).includes(sub) ? sub : null;
 }
 // Repère du parti sur la carte : logo officiel, sinon pastille couleur avec le sigle officiel, sinon un drapeau.
 // Jamais de sigle fabriqué à partir du nom du parti.
@@ -515,10 +514,11 @@ function carteCandidat(c, slug, col2 = false) {
     const id = `m-${esc(c.id)}-${k + 1}`;
     const s = x.source || {};
     const dates = [s.date ? `Publiée le ${dateFr(s.date)}.` : '', s.consulte ? `Consultée le ${dateFr(s.consulte)}.` : ''].filter(Boolean).join(' ');
-    return `<li class="mes" data-sub="${esc(categorie(slug, x.sous_theme))}">
+    const sub = categorie(slug, x.sous_theme);
+    return `<li class="mes" data-sub="${esc(sub || '')}">
 <button type="button" class="mbtn" aria-expanded="false" aria-controls="${id}">${PLUS}<span class="mt">${esc(x.texte)}</span></button>
 <div class="mdet" id="${id}">
-${x.sous_theme ? `<p><span class="tag">${esc(x.sous_theme)}</span></p>` : ''}
+${sub ? `<p><span class="tag">${esc(sub)}</span></p>` : ''}
 ${x.chiffrage && /\d/.test(x.chiffrage) ? `<p class="chiffre">Chiffrage annoncé : ${esc(x.chiffrage)}</p>` : ''}${etiquette(x, c.id, slug)}
 <p class="msource">Source : <a class="lnk" href="${url(s.url)}"${ext}>${esc(s.titre)}${ICONE_EXT}</a>${NOUVEL_ONGLET}${dates ? `<span class="mdates">${dates}</span>` : ''}</p>
 </div></li>`;
@@ -556,7 +556,7 @@ function ficheTheme(t) {
   const enAttente = melanger(candidats.filter((c) => !aPublie(c)));
   const toutes = publies.flatMap((c) => mesures[c.id].themes[t.slug].slice(0, 3));
   const compte = {};
-  toutes.forEach((x) => { const s = categorie(t.slug, x.sous_theme); compte[s] = (compte[s] || 0) + 1; });
+  toutes.forEach((x) => { const s = categorie(t.slug, x.sous_theme); if (s) compte[s] = (compte[s] || 0) + 1; });
   // Deux colonnes : la coupure est fixée à la génération (hauteur estimée, mesures repliées),
   // pour qu'une carte ne change jamais de colonne quand on déplie une mesure.
   // Estimation : en-tête de carte 108 px (marge comprise), puis 24 px de padding et 22,5 px par ligne d'environ 60 caractères par mesure.
@@ -565,7 +565,8 @@ function ficheTheme(t) {
   let cumul = 0, iCol2 = -1, ecart = Infinity;
   poids.forEach((p, i) => { cumul += p; const e = Math.abs(totalPoids - 2 * cumul); if (i < poids.length - 1 && e < ecart) { ecart = e; iCol2 = i + 1; } });
   const debutCol2 = iCol2 > 0 && iCol2 < publies.length ? publies[iCol2] : null;
-  const subs = [...(d?.sous_themes || []), 'Autres sujets'].filter((s) => compte[s]);
+  // Ordre des boutons = ordre de la liste du thème ; un sous thème sans mesure n'a pas de bouton.
+  const subs = (d?.sous_themes || []).filter((s) => compte[s]);
   const sansGroupe = candidats.filter((c) => !c.groupe_an || !GROUPES[c.groupe_an]);
   const verif = DATE_VERIF;
   const votes = (d?.votes || []).slice(0, NB_VOTES);
@@ -715,6 +716,7 @@ function pagesTexte() {
       ['candidats', 'Quels candidats', `<p>Tous les candidats qui ont déclaré leur candidature, quel que soit leur score dans les sondages. Quand une candidature n'est confirmée que par une seule source, ou que les sources divergent, nous l'indiquons avec l'étiquette « Candidature à confirmer ». La liste est revérifiée régulièrement jusqu'à la publication officielle de la liste du Conseil constitutionnel.</p>`],
       ['principes', 'Nos principes', `<p><strong>Mêmes règles pour tous.</strong> Même gabarit, même nombre de mesures, même ton. Sur les fiches thème, les candidats sont présentés dans un ordre aléatoire, différent à chaque visite. Sur la liste des candidats, ils sont dans l'ordre alphabétique.</p><p><strong>Sources primaires d'abord.</strong> Programme officiel, site de campagne, puis déclarations publiques datées (interview, discours, tribune) rapportées par un média identifié. Pour le bilan : textes de loi, rapports officiels et statistiques publiques (INSEE, Cour des comptes, ministères, Assemblée nationale).</p><p><strong>Des faits, pas de jugements.</strong> Aucun adjectif qui juge, aucun classement, aucune recommandation de vote.</p><p><strong>Pas de source, pas d'affirmation.</strong> Si une position n'est pas publiée, nous écrivons « Non communiqué ». Nous ne devinons jamais.</p>`],
       ['mesures', 'Choix des mesures clefs', `<p>Une mesure est retenue si le candidat la présente comme prioritaire, ou si elle a un impact concret sur la vie quotidienne. Le même critère s'applique à tous : 3 mesures au maximum par candidat et par thème. Chaque mesure renvoie vers sa source et sa date.</p><p>Si le candidat ne donne pas le coût d'une mesure, l'étiquette « Mesure non chiffrée par le parti » l'indique, sans commentaire. Nous ne produisons pas nos propres estimations : quand une mesure est chiffrée, nous comparons le chiffre aux travaux publics d'institutions indépendantes (voir le bloc suivant).</p>`],
+      ['sous-themes', 'Un rangement par sous thème identique pour tous', `<p>Chaque thème a au plus 4 sous thèmes, fixés à l'avance. Chaque mesure est rangée dans un seul sous thème, celui qui décrit l'effet principal annoncé par le candidat, avec la même règle pour tous.</p><p>Le filtre de chaque fiche thème affiche ces sous thèmes dans le même ordre sur toutes les pages, avec le nombre de mesures de chacun. Un sous thème sans mesure n'a pas de bouton.</p>`],
       ['chiffrage', 'Les chiffres des mesures', `<p>Quand un candidat chiffre une mesure, une étiquette indique si ce chiffre est cohérent avec les estimations publiques d'institutions indépendantes. Elle juge la solidité du chiffre, jamais l'intérêt de la mesure. Aucune note globale, aucun classement des candidats.</p><ul class="plus">${['non_chiffree', ...ORDRE_NIVEAUX].map((k) => `<li><span class="niv-chip">${iconeNiveau(k)}${NIVEAUX[k].titre}</span><span class="m" style="margin-top:6px">${NIVEAUX[k].def}</span></li>`).join('')}</ul><p>Un niveau est attribué seulement si au moins deux institutions différentes du panel se prononcent, dont au moins une du premier cercle hors Cour des comptes et Haut Conseil des finances publiques (qui ne se cumulent pas). Sinon, la mesure reste « Mesure chiffrée non évaluable ». Deux notes d'une même institution comptent pour une seule. La même grille et le même seuil s'appliquent à tous les candidats.</p><p>Quand on déplie une mesure avec le bouton « + », on voit tout de suite si elle est chiffrée par le parti, son niveau, ce qu'il veut dire et pourquoi il a été attribué. Le lien « Voir les sources du chiffrage » donne ensuite le chiffre annoncé, les estimations, les sources (y compris celles qui ne vont pas dans le même sens) et la date de vérification. Chaque niveau est relu par une personne avant publication. Une mesure sans chiffre reçoit l'étiquette « Mesure non chiffrée par le parti », qui a la même forme mais n'est pas un niveau : il n'y a rien à comparer.</p><p><a class="lnk" href="panel-sources.html">Voir le panel de sources</a></p>`],
       ['bilan', 'Bilan du mandat et votes', `<p>Le bilan présente, pour chaque thème, 3 à 5 faits du mandat 2022-2027 : lois votées, budgets, résultats mesurés par des organismes publics, avec leur date, leur source et leur origine (gouvernement, Parlement ou facteur extérieur). Il ne désigne ni coupable ni gagnant.</p><p>Pour les votes, nous retenons 2 ou 3 grandes lois du thème et affichons, pour les mêmes lois et pour tous les groupes, la position majoritaire de chaque groupe à l'Assemblée nationale lors du scrutin public, avec le lien vers ce scrutin. Le mandat couvre deux législatures (2022-2024 puis depuis 2024) : un groupe qui n'existait pas encore apparaît « Non représenté ». Chaque candidat est rattaché au groupe où siègent les députés de son parti, ou indiqué « Sans groupe à l'Assemblée ».</p><p>Pour chaque groupe, une phrase de 160 caractères au plus résume la raison que le groupe a lui-même donnée pour son vote, en priorité lors des explications de vote en séance (compte rendu de l'Assemblée nationale), avec le lien vers cette source. Chaque phrase est relue avant publication. Sans source trouvée, nous écrivons « Explication non disponible ».</p><p>Quand des sources sérieuses se contredisent, nous retenons la plus consensuelle et nous signalons la contestation, avec l'objet du désaccord et le lien vers l'autre analyse.</p>`],
       ['etiquettes', 'Comprendre les étiquettes', `<dl class="glo" style="padding:0">${GLOSSAIRE.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`],
@@ -834,6 +836,13 @@ function controles() {
       else { if (l.length > 3) pb.push(`${c.id}/${t.slug} : plus de 3 mesures`); l.forEach((x) => { if (!/^https?:/.test(x.source?.url || '')) pb.push(`${c.id}/${t.slug} : mesure sans URL`); }); }
     }
   }
+  // Sous thèmes (ticket 110) : liste de 2 à 4 par thème, chaque mesure dans la liste de son thème.
+  const NOMS_THEMES = Object.fromEntries(THEMES.map((t) => [t.slug, t.nom]));
+  const pbSous = problemesSousThemes(themesData, Object.values(mesures), NOMS_THEMES);
+  const nbMesures = Object.values(mesures).reduce((n, m) => n + Object.values(m.themes || {}).reduce((a, l) => a + (l?.length || 0), 0), 0);
+  const nbHors = pbSous.filter((p) => p.startsWith('sous thème ')).length;
+  console.log(`🗂️  Sous thèmes : ${nbMesures - nbHors} mesures rangées, ${nbHors} hors liste`);
+  pb.push(...pbSous);
   for (const t of Object.values(themesData)) {
     if (t.faits?.length < 3 || t.faits?.length > 5) pb.push(`${t.slug} : ${t.faits?.length} faits (attendu 3 à 5)`);
     t.faits?.forEach((f) => { if (!/^https?:/.test(f.source?.url || '')) pb.push(`${t.slug} : fait sans URL`); });
