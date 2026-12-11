@@ -1,6 +1,6 @@
 {
   "id": "lisnard_david",
-  "date_verif": "2026-12-03",
+  "date_verif": "2026-12-11",
   "programme_publie": true,
   "themes": {
     "education": [
@@ -35,6 +35,12 @@
         "sous_theme": "Climat et biodiversité",
         "chiffrage": null,
         "source": { "titre": "Nouvelle Énergie, programme, axe 3 « Générer un renouveau civique »", "url": "https://www.unenouvelleenergie.fr/notre-programme/generer-un-renouveau-civique/", "date": null, "type": "programme", "consulte": "2026-11-09" }
+      },
+      {
+        "texte": "Supprimer l'ADEME (agence de la transition écologique) et les DREAL (services régionaux de l'environnement, de l'aménagement et du logement).",
+        "sous_theme": "Climat et biodiversité",
+        "chiffrage": null,
+        "source": { "titre": "Nouvelle Énergie, Face à France Industrie, David Lisnard présente ses propositions pour refaire de la France une grande puissance industrielle", "url": "https://www.unenouvelleenergie.fr/face-a-france-industrie-david-lisnard-presente-ses-propositions-pour-refaire-de-la-france-une-grande-puissance-industrielle/", "date": "2026-12-04", "type": "site", "consulte": "2026-12-11" }
       }
     ],
     "pouvoir_achat": [
@@ -49,6 +55,12 @@
         "sous_theme": "Salaires et revenus",
         "chiffrage": "Financement annoncé : 80 Md€ d'économies dès la première année, 200 Md€ d'ici 2032",
         "source": { "titre": "Interview de David Lisnard sur BFMTV, compte rendu sur le site du parti", "url": "https://www.unenouvelleenergie.fr/toc-toc-on-arrive-david-lisnard-annonce-plus-de-100-000-adherents-a-nouvelle-energie-sur-bfmtv/", "date": "2026-11-03", "type": "declaration", "consulte": "2026-11-09" }
+      },
+      {
+        "texte": "Désindexer de façon partielle et provisoire les pensions de retraite supérieures à 2 200 euros (ne plus les augmenter au rythme des prix).",
+        "sous_theme": "Salaires et revenus",
+        "chiffrage": null,
+        "source": { "titre": "Nouvelle Énergie, L'Heure de vérité : sortir des impasses, retrouver la maîtrise de notre destin (France 2, 10/12/2026)", "url": "https://www.unenouvelleenergie.fr/lheure-de-verite-sortir-des-impasses-retrouver-la-maitrise-de-notre-destin/", "date": "2026-12-11", "type": "site", "consulte": "2026-12-11" }
       }
     ],
     "travail": [

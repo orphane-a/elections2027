@@ -28,7 +28,7 @@ export const LISTES = {
 // Ancien libellé -> nouveau sous thème, thème par thème.
 export const CORRESPONDANCE = {
   education: {
-    'École': 'École', 'Discipline': 'École', 'Programmes': 'École', "Organisation de l'école": 'École', 'Organisation': 'École',
+    'École en milieu rural': 'École', 'École': 'École', 'Discipline': 'École', 'Programmes': 'École', "Organisation de l'école": 'École', 'Organisation': 'École',
     'Pédagogie': 'École', 'Évaluation': 'École', 'Jeunesse': 'École', 'Violences sexistes et sexuelles': 'École', 'Baccalauréat': 'École',
     'Durée de la scolarité': 'École', 'Contenus': 'École', 'Examens': 'École', 'Rythmes scolaires': 'École', 'Bâtiments scolaires': 'École',
     'Collège': 'École', 'Égalité des chances': 'École',
@@ -40,7 +40,7 @@ export const CORRESPONDANCE = {
     'Enseignement supérieur': 'Enseignement supérieur et recherche', 'Recherche': 'Enseignement supérieur et recherche',
   },
   ecologie: {
-    'Énergie': 'Énergie', 'Énergies renouvelables': 'Énergie', 'Nucléaire': 'Énergie', 'Rénovation': 'Énergie', 'Rénovation énergétique': 'Énergie',
+    'Normes environnementales': 'Climat et biodiversité', 'Énergie': 'Énergie', 'Énergies renouvelables': 'Énergie', 'Nucléaire': 'Énergie', 'Rénovation': 'Énergie', 'Rénovation énergétique': 'Énergie',
     'Transports': 'Transports',
     'Agriculture': 'Agriculture et alimentation', 'Agriculture et élevage': 'Agriculture et alimentation', 'Alimentation': 'Agriculture et alimentation',
     'Pesticides': 'Agriculture et alimentation',
@@ -52,7 +52,7 @@ export const CORRESPONDANCE = {
     'Condition animale': 'Climat et biodiversité', 'Gouvernance écologique': 'Climat et biodiversité',
   },
   pouvoir_achat: {
-    'Salaires': 'Salaires et revenus', 'Revenus': 'Salaires et revenus',
+    'Retraités': 'Salaires et revenus', 'Salaires': 'Salaires et revenus', 'Revenus': 'Salaires et revenus',
     'Fiscalité': 'Impôts et taxes', 'Impôts': 'Impôts et taxes', 'Succession': 'Impôts et taxes',
     'Énergie': 'Prix et énergie', 'Carburants': 'Prix et énergie', 'Prix': 'Prix et énergie', 'Eau': 'Prix et énergie', 'Consommation': 'Prix et énergie',
     'Commerce': 'Prix et énergie', 'Transports': 'Prix et énergie', 'Énergie et carburants': 'Prix et énergie', 'Banques': 'Prix et énergie',
@@ -61,7 +61,7 @@ export const CORRESPONDANCE = {
     'Pauvreté': 'Aides et prestations sociales', 'Endettement': 'Aides et prestations sociales',
   },
   travail: {
-    'Retraites': 'Retraites', 'Cumul emploi-retraite': 'Retraites', 'Démographie': 'Retraites',
+    'Assurance chômage': 'Emploi et chômage', 'Retraites': 'Retraites', 'Cumul emploi-retraite': 'Retraites', 'Démographie': 'Retraites',
     'Emploi': 'Emploi et chômage', 'Chômage': 'Emploi et chômage', 'Contrat de travail': 'Emploi et chômage', 'Contrats de travail': 'Emploi et chômage',
     'Droits et devoirs': 'Emploi et chômage', 'Emploi et industrie': 'Emploi et chômage', 'Emploi des jeunes': 'Emploi et chômage',
     'Emploi des seniors': 'Emploi et chômage', 'Formation et emploi': 'Emploi et chômage', 'Formation': 'Emploi et chômage',
@@ -74,7 +74,7 @@ export const CORRESPONDANCE = {
     'Statut des entreprises': 'Entreprises et industrie', 'Coût du travail': 'Entreprises et industrie', 'Agriculture': 'Entreprises et industrie',
   },
   sante: {
-    'Accès aux soins': 'Accès aux soins', 'Déserts médicaux': 'Accès aux soins', 'Formation': 'Accès aux soins', 'Santé reproductive': 'Accès aux soins',
+    "Accès à l'hôpital": 'Hôpital', 'Accès aux soins': 'Accès aux soins', 'Déserts médicaux': 'Accès aux soins', 'Formation': 'Accès aux soins', 'Santé reproductive': 'Accès aux soins',
     'Médecines alternatives': 'Accès aux soins', 'Grand âge et petite enfance': 'Accès aux soins',
     'Hôpital': 'Hôpital', 'Hôpital et cliniques': 'Hôpital', 'Organisation': 'Hôpital', 'Organisation des soins': 'Hôpital',
     'Assurance maladie': 'Assurance maladie et médicaments', 'Financement': 'Assurance maladie et médicaments', 'Arrêts maladie': 'Assurance maladie et médicaments',
@@ -86,7 +86,7 @@ export const CORRESPONDANCE = {
     'Transparence': 'Prévention et santé publique', 'Démocratie sanitaire': 'Prévention et santé publique',
   },
   logement: {
-    'Construction': 'Construction et logement social', 'Logement social': 'Construction et logement social', 'Financement': 'Construction et logement social',
+    'Construction et accession à la propriété': 'Accession à la propriété', 'Fiscalité immobilière': 'Location et loyers', 'Rénovation': 'Rénovation et mal logement', 'Construction': 'Construction et logement social', 'Logement social': 'Construction et logement social', 'Financement': 'Construction et logement social',
     'Logement rural': 'Construction et logement social', 'Normes': 'Construction et logement social', 'Urbanisme': 'Construction et logement social',
     'Jeunes': 'Construction et logement social',
     'Location': 'Location et loyers', 'Loyers': 'Location et loyers', 'Location et DPE': 'Location et loyers', 'Logements vacants': 'Location et loyers',
@@ -95,7 +95,7 @@ export const CORRESPONDANCE = {
     'Rénovation énergétique': 'Rénovation et mal logement', 'Sans-abrisme': 'Rénovation et mal logement', 'Aides': 'Rénovation et mal logement',
   },
   securite: {
-    'Police': 'Police et gendarmerie', "Forces de l'ordre": 'Police et gendarmerie', 'Contrôle de la police': 'Police et gendarmerie',
+    'Contrôle de la force publique': 'Police et gendarmerie', 'Peines': 'Justice', "Protection de l'enfance": 'Justice', 'Police': 'Police et gendarmerie', "Forces de l'ordre": 'Police et gendarmerie', 'Contrôle de la police': 'Police et gendarmerie',
     'Police de proximité': 'Police et gendarmerie', 'Enquêtes': 'Police et gendarmerie', 'Ordre public': 'Police et gendarmerie',
     'Sécurité civile': 'Police et gendarmerie', 'Défense': 'Police et gendarmerie', 'Gestion de crise': 'Police et gendarmerie',
     'Justice': 'Justice', 'Justice pénale': 'Justice', 'Justice des mineurs': 'Justice', 'Mineurs': 'Justice', 'Violences': 'Justice',
@@ -104,7 +104,7 @@ export const CORRESPONDANCE = {
     'Narcotrafic': 'Délinquance et trafics', 'Délinquance': 'Délinquance et trafics', 'Drogues': 'Délinquance et trafics', 'Addictions': 'Délinquance et trafics',
   },
   immigration: {
-    'Asile': 'Asile',
+    'Séjour irrégulier': 'Séjour et nationalité', 'Asile': 'Asile',
     'Nationalité': 'Séjour et nationalité', 'Immigration légale': 'Séjour et nationalité', 'Regroupement familial': 'Séjour et nationalité',
     'Régularisation': 'Séjour et nationalité', 'Régularisations': 'Séjour et nationalité', 'Immigration de travail': 'Séjour et nationalité',
     'Accords bilatéraux': 'Séjour et nationalité', 'Accords internationaux': 'Séjour et nationalité', 'Flux migratoires': 'Séjour et nationalité',
@@ -135,7 +135,7 @@ export const CORRESPONDANCE = {
     'Probité': 'Éthique et transparence', 'Élus': 'Éthique et transparence',
   },
   europe: {
-    'Union européenne': 'Union européenne', "Appartenance à l'UE": 'Union européenne', "Place dans l'UE": 'Union européenne', 'Souveraineté': 'Union européenne',
+    'Schengen': 'Union européenne', 'Normes européennes': 'Union européenne', 'PAC': 'Commerce et économie', 'Union européenne': 'Union européenne', "Appartenance à l'UE": 'Union européenne', "Place dans l'UE": 'Union européenne', 'Souveraineté': 'Union européenne',
     'Traités': 'Union européenne', 'Traités européens': 'Union européenne', "Fonctionnement de l'UE": 'Union européenne', 'Gouvernance européenne': 'Union européenne',
     'Institutions européennes': 'Union européenne', 'Construction européenne': 'Union européenne', 'Élargissement': 'Union européenne',
     'Droit européen': 'Union européenne', 'Normes': 'Union européenne', 'Budget européen': 'Union européenne', 'Budget': 'Union européenne',
@@ -156,6 +156,7 @@ export const EXCEPTIONS = [
   { id: 'durif_sylvain', theme: 'securite', debut: 'Supprimer les prisons', vers: 'Prisons', raison: 'effet principal : les prisons' },
   { id: 'philippe_edouard', theme: 'institutions', debut: 'Inscrire dans la Constitution, par référendum, une règle d\'or', vers: 'État et collectivités', raison: 'toutes les « règles d\'or » des déficits vont dans État et collectivités' },
   { id: 'melenchon_jean_luc', theme: 'sante', debut: 'Rembourser les séances de psychothérapie', vers: 'Assurance maladie et médicaments', raison: 'effet principal : un remboursement' },
+  { id: 'mikolajczak_antoine', theme: 'logement', debut: 'Adapter le bâti des logements sociaux', vers: 'Rénovation et mal logement', raison: 'effet principal : des travaux sur des logements existants' },
   { id: 'cheve_joel', theme: 'europe', debut: 'Faire ratifier les traités internationaux', vers: 'Diplomatie', raison: 'traités internationaux, pas seulement européens' },
 ];
 

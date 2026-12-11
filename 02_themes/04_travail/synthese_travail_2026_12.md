@@ -1,7 +1,7 @@
 # 💼 Travail et emploi : synthèse comparée
 
 Thème : Travail et emploi
-Date de mise à jour : 2026-12-03
+Date de mise à jour : 2026-12-11
 Fichier généré par 05_site/build.mjs à partir de 05_site/data. Ne pas modifier à la main : modifier les JSON.
 
 ## Nathalie Arthaud (Lutte ouvrière)
@@ -146,6 +146,8 @@ Non communiqué.
 ## Antoine Mikolajczak (Équinoxe)
 
 1. Valoriser les voies technologiques et professionnelles et renforcer la formation dans chaque secteur vital ou stratégique. (Mesure non chiffrée par le parti) Source : Parti Équinoxe, Notre programme, L'essentiel, s.d., https://parti-equinoxe.fr/programme-2027/ (consulté le 2026-12-03)
+2. Baisser progressivement les pensions de retraite au-delà de 1 650 euros nets par mois, en indexant les petites pensions sur l'inflation. (Économie annoncée : 25 Md€) Source : Parti Équinoxe, Contre-budget 2027, 2026-11-18, https://parti-equinoxe.fr/contre-budget-2027/ (consulté le 2026-12-11)
+3. Ramener l'allocation chômage maximale de 8 000 à 5 600 euros par mois. (Économie annoncée : 0,3 Md€) Source : Parti Équinoxe, Contre-budget 2027, 2026-11-18, https://parti-equinoxe.fr/contre-budget-2027/ (consulté le 2026-12-11)
 
 ## Manolo Mlekuz (Trajectoire)
 
@@ -167,6 +169,7 @@ Non communiqué.
 
 1. Donner la priorité à la production française dans la commande publique. (Mesure non chiffrée par le parti) Source : LCP, Natacha Polony annonce sa candidature (entretien sur France Inter), 2026-10-14, https://lcp.fr/actualites/natacha-polony-annonce-sa-candidature-a-l-election-presidentielle-443808 (consulté le 2026-11-09)
 2. Supprimer les aides publiques aux entreprises qui ne sont pas conditionnées à une production en France. (Mesure non chiffrée par le parti) Source : LCP, Natacha Polony annonce sa candidature (entretien sur France Inter), 2026-10-14, https://lcp.fr/actualites/natacha-polony-annonce-sa-candidature-a-l-election-presidentielle-443808 (consulté le 2026-11-09)
+3. Créer un million d'emplois industriels d'ici 2040 grâce à un fonds souverain alimenté en partie par l'épargne des Français. (Fonds d'au moins 400 Md€, soit 27 Md€ injectés par an pendant 15 ans.) Source : Natacha Polony 2027, « Le projet : les 15 mesures », mesure 2, s.d., https://www.npolony.fr/projet/mesures (consulté le 2026-12-11)
 
 ## Bruno Retailleau (Les Républicains)
 

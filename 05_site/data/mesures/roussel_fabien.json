@@ -1,6 +1,6 @@
 {
   "id": "roussel_fabien",
-  "date_verif": "2026-12-03",
+  "date_verif": "2026-12-11",
   "programme_publie": false,
   "themes": {
     "education": [
@@ -140,6 +140,18 @@
         "sous_theme": "Défense",
         "chiffrage": null,
         "source": { "titre": "Fabien Roussel 2027, Nos propositions", "url": "https://www.fabienroussel2027.fr/pages/1rwsiNi7SAI0XvTGq0MO4N/nos-propositions", "date": null, "type": "site", "consulte": "2026-12-03" }
+      },
+      {
+        "texte": "Sortir du marché européen de l'électricité pour faire baisser les prix.",
+        "sous_theme": "Commerce et économie",
+        "chiffrage": null,
+        "source": { "titre": "Fabien Roussel 2027, « Nos propositions »", "url": "https://www.fabienroussel2027.fr/pages/1rwsiNi7SAI0XvTGq0MO4N/nos-propositions", "date": null, "type": "site", "consulte": "2026-12-11" }
+      },
+      {
+        "texte": "Geler les budgets militaires, contre l'objectif de 5 % du PIB fixé par l'OTAN.",
+        "sous_theme": "Défense",
+        "chiffrage": null,
+        "source": { "titre": "Fabien Roussel 2027, « Nos propositions »", "url": "https://www.fabienroussel2027.fr/pages/1rwsiNi7SAI0XvTGq0MO4N/nos-propositions", "date": null, "type": "site", "consulte": "2026-12-11" }
       }
     ]
   }

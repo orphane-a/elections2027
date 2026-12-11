@@ -1,6 +1,6 @@
 {
   "id": "tondelier_marine",
-  "date_verif": "2026-12-03",
+  "date_verif": "2026-12-11",
   "programme_publie": true,
   "themes": {
     "education": [
@@ -195,6 +195,12 @@
         "sous_theme": "Diplomatie",
         "chiffrage": null,
         "source": { "titre": "Programme des Écologistes (juillet 2026), chapitre 62 « Soutenir l'Ukraine face à la Russie »", "url": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf", "date": "2026-07-01", "type": "programme", "consulte": "2026-11-09" }
+      },
+      {
+        "texte": "Porter le budget de l'Union européenne à 2 % du PIB européen en 2035, puis 5 % en 2050.",
+        "sous_theme": "Union européenne",
+        "chiffrage": null,
+        "source": { "titre": "Le Grand Continent, « L'Europe qu'il nous faut », tribune de Marine Tondelier", "url": "https://legrandcontinent.eu/fr/2026/11/09/tondelier-europe-quil-nous-faut/", "date": "2026-11-09", "type": "declaration", "consulte": "2026-12-11" }
       }
     ]
   }

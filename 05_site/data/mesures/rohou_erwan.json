@@ -1,6 +1,6 @@
 {
   "id": "rohou_erwan",
-  "date_verif": "2026-12-03",
+  "date_verif": "2026-12-11",
   "programme_publie": false,
   "themes": {
     "education": [
@@ -58,6 +58,12 @@
         "sous_theme": "Accès aux soins",
         "chiffrage": null,
         "source": { "titre": "MEI, Projet politique du MEI pour 2027", "url": "https://les-ecologistes-mei.org/projet-politique-du-mei-pour-2027/", "date": null, "type": "programme", "consulte": "2026-12-03" }
+      },
+      {
+        "texte": "Permettre à chacun de bien se nourrir, en traitant l'alimentation comme un enjeu de santé publique.",
+        "sous_theme": "Prévention et santé publique",
+        "chiffrage": null,
+        "source": { "titre": "MEI, Projet politique du MEI pour 2027, chapitre 07 « Santé, société et solidarités »", "url": "https://les-ecologistes-mei.org/projet-politique-du-mei-pour-2027/", "date": null, "type": "programme", "consulte": "2026-12-11" }
       }
     ],
     "logement": [
@@ -72,6 +78,12 @@
         "sous_theme": "Construction et logement social",
         "chiffrage": null,
         "source": { "titre": "MEI, Projet politique du MEI pour 2027", "url": "https://les-ecologistes-mei.org/projet-politique-du-mei-pour-2027/", "date": null, "type": "programme", "consulte": "2026-12-03" }
+      },
+      {
+        "texte": "Rénover le parc immobilier existant.",
+        "sous_theme": "Rénovation et mal logement",
+        "chiffrage": null,
+        "source": { "titre": "MEI, Projet politique du MEI pour 2027, chapitre 05 « Territoires, habitat et ruralités »", "url": "https://les-ecologistes-mei.org/projet-politique-du-mei-pour-2027/", "date": null, "type": "programme", "consulte": "2026-12-11" }
       }
     ],
     "securite": [],

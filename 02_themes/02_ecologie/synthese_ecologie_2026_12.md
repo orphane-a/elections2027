@@ -1,7 +1,7 @@
 # 🌿 Écologie et énergie : synthèse comparée
 
 Thème : Écologie et énergie
-Date de mise à jour : 2026-12-03
+Date de mise à jour : 2026-12-11
 Fichier généré par 05_site/build.mjs à partir de 05_site/data. Ne pas modifier à la main : modifier les JSON.
 
 ## Nathalie Arthaud (Lutte ouvrière)
@@ -121,6 +121,7 @@ Non communiqué.
 
 1. Miser sur le nucléaire, soumettre les projets d'énergies renouvelables au droit commun et réinvestir dans les nouvelles technologies nucléaires. (Mesure non chiffrée par le parti) Source : Nouvelle Énergie, programme, axe 3 « Générer un renouveau civique », s.d., https://www.unenouvelleenergie.fr/notre-programme/generer-un-renouveau-civique/ (consulté le 2026-11-09)
 2. Faire payer la pollution par un prix du carbone et une fiscalité verte. (Mesure non chiffrée par le parti) Source : Nouvelle Énergie, programme, axe 3 « Générer un renouveau civique », s.d., https://www.unenouvelleenergie.fr/notre-programme/generer-un-renouveau-civique/ (consulté le 2026-11-09)
+3. Supprimer l'ADEME (agence de la transition écologique) et les DREAL (services régionaux de l'environnement, de l'aménagement et du logement). (Mesure non chiffrée par le parti) Source : Nouvelle Énergie, Face à France Industrie, David Lisnard présente ses propositions pour refaire de la France une grande puissance industrielle, 2026-12-04, https://www.unenouvelleenergie.fr/face-a-france-industrie-david-lisnard-presente-ses-propositions-pour-refaire-de-la-france-une-grande-puissance-industrielle/ (consulté le 2026-12-11)
 
 ## Mira Markovic (Parti animaliste)
 
@@ -165,7 +166,8 @@ Non communiqué.
 
 ## Natacha Polony (Sans parti (campagne « Natacha Polony 2027 », démarche « Nous sommes la France »))
 
-Non communiqué.
+1. Lancer un Grand Plan Eau : rénover les réseaux, réduire les fuites, multiplier par dix la réutilisation des eaux usées traitées d'ici 2030. (Mesure non chiffrée par le parti) Source : Natacha Polony 2027, « Le projet : les 15 mesures », mesure 14, s.d., https://www.npolony.fr/projet/mesures (consulté le 2026-12-11)
+2. Relancer le soutien public à l'agroécologie pour préserver le revenu des agriculteurs. (Mesure non chiffrée par le parti) Source : Pleinchamp, Natacha Polony candidate à l'Élysée avec l'agriculture comme champ de bataille, 2026-10-14, https://www.pleinchamp.com/actualite/natacha-polony-candidate-a-l-elysee-avec-l-agriculture-comme-champ-de-bataille (consulté le 2026-12-11)
 
 ## Bruno Retailleau (Les Républicains)
 

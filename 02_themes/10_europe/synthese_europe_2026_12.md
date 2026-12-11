@@ -1,7 +1,7 @@
 # ⭐ Europe et international : synthèse comparée
 
 Thème : Europe et international
-Date de mise à jour : 2026-12-03
+Date de mise à jour : 2026-12-11
 Fichier généré par 05_site/build.mjs à partir de 05_site/data. Ne pas modifier à la main : modifier les JSON.
 
 ## Nathalie Arthaud (Lutte ouvrière)
@@ -162,11 +162,14 @@ Non communiqué.
 
 ## Natacha Polony (Sans parti (campagne « Natacha Polony 2027 », démarche « Nous sommes la France »))
 
-Non communiqué.
+1. Renégocier les accords de Schengen. (Mesure non chiffrée par le parti) Source : Natacha Polony 2027, « Le projet : les 15 mesures », mesure 11, s.d., https://www.npolony.fr/projet/mesures (consulté le 2026-12-11)
+2. Refuser la renationalisation de la politique agricole commune (PAC). (Mesure non chiffrée par le parti) Source : Pleinchamp, Natacha Polony candidate à l'Élysée avec l'agriculture comme champ de bataille, 2026-10-14, https://www.pleinchamp.com/actualite/natacha-polony-candidate-a-l-elysee-avec-l-agriculture-comme-champ-de-bataille (consulté le 2026-12-11)
 
 ## Bruno Retailleau (Les Républicains)
 
 1. Il propose que la France puisse, dans certains cas, déroger à la primauté du droit européen, notamment en matière d'immigration et de sécurité. (Mesure non chiffrée par le parti) Source : Public Sénat, entretien de Bruno Retailleau au Figaro sur la réforme constitutionnelle, 2026-09-03, https://www.publicsenat.fr/actualites/politique/presidentielle-2027-bruno-retailleau-propose-une-revolution-copernicienne-dans-laquelle-la-constitution-ne-serait-plus-le-bouclier-qui-prote (consulté le 2026-11-09)
+2. Interdire par une loi organique la surtransposition des directives européennes, sauf nécessité justifiée devant le Parlement. (Mesure non chiffrée par le parti) Source : Avec Retailleau, Le projet, mesure 51 « Aligner les règles agricoles sur l'Europe », 2026-09-11, https://www.avecretailleau.fr/projet/mesure/aligner-les-regles-agricoles-sur-l-europe (consulté le 2026-12-11)
+3. Maintenir une politique agricole commune européenne avec des plafonds nationaux garantis sur sept ans. (Mesure non chiffrée par le parti) Source : Avec Retailleau, Le projet, mesure 57 « Garantir le budget agricole européen sur sept ans », 2026-09-12, https://www.avecretailleau.fr/projet/mesure/garantir-le-budget-agricole-europeen-sur-sept-ans (consulté le 2026-12-11)
 
 ## Teddy Riner (Sans parti)
 
@@ -180,6 +183,8 @@ Non communiqué.
 ## Fabien Roussel (Parti communiste français)
 
 1. Faire sortir la France de l'OTAN et arrêter l'alignement sur les États-Unis. (Mesure non chiffrée par le parti) Source : Fabien Roussel 2027, Nos propositions, s.d., https://www.fabienroussel2027.fr/pages/1rwsiNi7SAI0XvTGq0MO4N/nos-propositions (consulté le 2026-12-03)
+2. Sortir du marché européen de l'électricité pour faire baisser les prix. (Mesure non chiffrée par le parti) Source : Fabien Roussel 2027, « Nos propositions », s.d., https://www.fabienroussel2027.fr/pages/1rwsiNi7SAI0XvTGq0MO4N/nos-propositions (consulté le 2026-12-11)
+3. Geler les budgets militaires, contre l'objectif de 5 % du PIB fixé par l'OTAN. (Mesure non chiffrée par le parti) Source : Fabien Roussel 2027, « Nos propositions », s.d., https://www.fabienroussel2027.fr/pages/1rwsiNi7SAI0XvTGq0MO4N/nos-propositions (consulté le 2026-12-11)
 
 ## François Ruffin (Debout !)
 
@@ -191,6 +196,7 @@ Non communiqué.
 
 1. Remplacer le droit de veto national par la majorité qualifiée sur les droits fondamentaux, la fiscalité, la protection sociale et la politique étrangère. (Mesure non chiffrée par le parti) Source : Programme des Écologistes (juillet 2026), chapitre 60 « Avancer vers une Europe fédérale », 2026-07-01, https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf (consulté le 2026-11-09)
 2. Arrêter immédiatement les importations de gaz, d'uranium et d'engrais russes et biélorusses. (Mesure non chiffrée par le parti) Source : Programme des Écologistes (juillet 2026), chapitre 62 « Soutenir l'Ukraine face à la Russie », 2026-07-01, https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf (consulté le 2026-11-09)
+3. Porter le budget de l'Union européenne à 2 % du PIB européen en 2035, puis 5 % en 2050. (Mesure non chiffrée par le parti) Source : Le Grand Continent, « L'Europe qu'il nous faut », tribune de Marine Tondelier, 2026-11-09, https://legrandcontinent.eu/fr/2026/11/09/tondelier-europe-quil-nous-faut/ (consulté le 2026-12-11)
 
 ## Éric Zemmour (Reconquête)
 

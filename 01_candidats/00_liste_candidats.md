@@ -1,6 +1,6 @@
 # 👥 Candidats déclarés à la présidentielle 2027
 
-Ordre alphabétique, aucun classement. Vérifié le 2026-12-03 (recherche web, détail et sources dans chaque fiche).
+Ordre alphabétique, aucun classement. Vérifié le 2026-12-11 (recherche web, détail et sources dans chaque fiche).
 
 ⚠️ Une candidature n'est officielle qu'après validation des 500 parrainages par le Conseil constitutionnel (échéance 12 mars 2027). La liste évolue : à revérifier avant chaque publication.
 

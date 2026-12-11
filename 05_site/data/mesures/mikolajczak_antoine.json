@@ -1,6 +1,6 @@
 {
   "id": "mikolajczak_antoine",
-  "date_verif": "2026-12-03",
+  "date_verif": "2026-12-11",
   "programme_publie": true,
   "themes": {
     "education": [
@@ -43,13 +43,44 @@
         "source": { "titre": "Parti Équinoxe, Notre programme, L'essentiel", "url": "https://parti-equinoxe.fr/programme-2027/", "date": null, "type": "programme", "consulte": "2026-12-03" }
       }
     ],
-    "pouvoir_achat": [],
+    "pouvoir_achat": [
+      {
+        "texte": "Baisser l'accise sur l'électricité de 18 euros par MWh pour les ménages, soit environ 108 euros par an pour 5 MWh.",
+        "sous_theme": "Prix et énergie",
+        "chiffrage": "Coût annoncé : 4,6 Md€",
+        "source": { "titre": "Parti Équinoxe, Contre-budget 2027", "url": "https://parti-equinoxe.fr/contre-budget-2027/", "date": "2026-11-18", "type": "site", "consulte": "2026-12-11" }
+      },
+      {
+        "texte": "Étendre le chèque énergie à environ sept millions de ménages et porter son montant moyen de 153 à environ 285 euros.",
+        "sous_theme": "Prix et énergie",
+        "chiffrage": "Coût annoncé : 1,4 Md€",
+        "source": { "titre": "Parti Équinoxe, Contre-budget 2027", "url": "https://parti-equinoxe.fr/contre-budget-2027/", "date": "2026-11-18", "type": "site", "consulte": "2026-12-11" }
+      },
+      {
+        "texte": "Rétablir la taxe d'habitation uniquement pour les 20 % de ménages les plus aisés.",
+        "sous_theme": "Impôts et taxes",
+        "chiffrage": "Recette annoncée : 9,3 Md€",
+        "source": { "titre": "Parti Équinoxe, Contre-budget 2027", "url": "https://parti-equinoxe.fr/contre-budget-2027/", "date": "2026-11-18", "type": "site", "consulte": "2026-12-11" }
+      }
+    ],
     "travail": [
       {
         "texte": "Valoriser les voies technologiques et professionnelles et renforcer la formation dans chaque secteur vital ou stratégique.",
         "sous_theme": "Emploi et chômage",
         "chiffrage": null,
         "source": { "titre": "Parti Équinoxe, Notre programme, L'essentiel", "url": "https://parti-equinoxe.fr/programme-2027/", "date": null, "type": "programme", "consulte": "2026-12-03" }
+      },
+      {
+        "texte": "Baisser progressivement les pensions de retraite au-delà de 1 650 euros nets par mois, en indexant les petites pensions sur l'inflation.",
+        "sous_theme": "Retraites",
+        "chiffrage": "Économie annoncée : 25 Md€",
+        "source": { "titre": "Parti Équinoxe, Contre-budget 2027", "url": "https://parti-equinoxe.fr/contre-budget-2027/", "date": "2026-11-18", "type": "site", "consulte": "2026-12-11" }
+      },
+      {
+        "texte": "Ramener l'allocation chômage maximale de 8 000 à 5 600 euros par mois.",
+        "sous_theme": "Emploi et chômage",
+        "chiffrage": "Économie annoncée : 0,3 Md€",
+        "source": { "titre": "Parti Équinoxe, Contre-budget 2027", "url": "https://parti-equinoxe.fr/contre-budget-2027/", "date": "2026-11-18", "type": "site", "consulte": "2026-12-11" }
       }
     ],
     "sante": [
@@ -72,7 +103,26 @@
         "source": { "titre": "Parti Équinoxe, Notre programme 2027", "url": "https://parti-equinoxe.fr/programme-2027/", "date": null, "type": "programme", "consulte": "2026-11-09" }
       }
     ],
-    "logement": [],
+    "logement": [
+      {
+        "texte": "Renforcer MaPrimeRénov', l'aide publique à la rénovation énergétique des logements.",
+        "sous_theme": "Rénovation et mal logement",
+        "chiffrage": "Coût annoncé : 0,6 Md€",
+        "source": { "titre": "Parti Équinoxe, Contre-budget 2027", "url": "https://parti-equinoxe.fr/contre-budget-2027/", "date": "2026-11-18", "type": "site", "consulte": "2026-12-11" }
+      },
+      {
+        "texte": "Adapter le bâti des logements sociaux aux fortes chaleurs.",
+        "sous_theme": "Rénovation et mal logement",
+        "chiffrage": "Coût annoncé : 0,2 Md€",
+        "source": { "titre": "Parti Équinoxe, Contre-budget 2027", "url": "https://parti-equinoxe.fr/contre-budget-2027/", "date": "2026-11-18", "type": "site", "consulte": "2026-12-11" }
+      },
+      {
+        "texte": "Supprimer l'amortissement fiscal des locations meublées non professionnelles (LMNP).",
+        "sous_theme": "Location et loyers",
+        "chiffrage": null,
+        "source": { "titre": "Parti Équinoxe, Contre-budget 2027", "url": "https://parti-equinoxe.fr/contre-budget-2027/", "date": "2026-11-18", "type": "site", "consulte": "2026-12-11" }
+      }
+    ],
     "securite": [
       {
         "texte": "Rendre l'IGPN (inspection de la police) indépendante et enquêter sur chaque cas signalé de violence policière.",

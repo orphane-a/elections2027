@@ -368,3 +368,40 @@ Colonne « Mesures » : nombre de mesures concernées. Une ligne avec une préci
 | Relations internationales | Europe et international | Diplomatie | 1 |
 | Traités (cheve_joel : traités internationaux, pas seulement européens) | Europe et international | Diplomatie | 1 |
 | Ukraine | Europe et international | Diplomatie | 5 |
+
+## Mesures ajoutées par la mise à jour du 11 décembre 2026
+
+Nouvelles mesures arrivées sur la branche principale pendant le développement du ticket, rangées avec la même règle.
+
+| Ancien libellé | Thème | Nouveau sous thème | Mesures |
+| --- | --- | --- | --- |
+| École en milieu rural | Éducation | École | 1 |
+| Évaluation | Éducation | École | 1 |
+| Orientation | Éducation | Orientation et formation professionnelle | 1 |
+| Eau | Écologie et énergie | Climat et biodiversité | 1 |
+| Normes environnementales | Écologie et énergie | Climat et biodiversité | 1 |
+| Retraités | Pouvoir d'achat | Salaires et revenus | 1 |
+| Salaires | Pouvoir d'achat | Salaires et revenus | 1 |
+| Impôts | Pouvoir d'achat | Impôts et taxes | 1 |
+| Énergie | Pouvoir d'achat | Prix et énergie | 2 |
+| Salaires | Travail et emploi | Temps et conditions de travail | 1 |
+| Temps de travail | Travail et emploi | Temps et conditions de travail | 1 |
+| Industrie | Travail et emploi | Entreprises et industrie | 1 |
+| Déserts médicaux | Santé | Accès aux soins | 2 |
+| Fiscalité immobilière | Logement | Location et loyers | 1 |
+| Loyers | Logement | Location et loyers | 1 |
+| Construction et accession à la propriété | Logement | Accession à la propriété | 1 |
+| Logement social (mikolajczak_antoine : effet principal : des travaux sur des logements existants) | Logement | Rénovation et mal logement | 1 |
+| Rénovation | Logement | Rénovation et mal logement | 2 |
+| Contrôle de la force publique | Sécurité et justice | Police et gendarmerie | 1 |
+| Peines | Sécurité et justice | Justice | 1 |
+| Protection de l'enfance | Sécurité et justice | Justice | 1 |
+| Regroupement familial | Immigration et intégration | Séjour et nationalité | 1 |
+| Séjour irrégulier | Immigration et intégration | Séjour et nationalité | 1 |
+| Référendum | Institutions et démocratie | Référendum et participation | 1 |
+| Mode de scrutin | Institutions et démocratie | Constitution et élections | 1 |
+| Budget européen | Europe et international | Union européenne | 1 |
+| Normes européennes | Europe et international | Union européenne | 1 |
+| Schengen | Europe et international | Union européenne | 1 |
+| Énergie | Europe et international | Commerce et économie | 1 |
+| PAC | Europe et international | Commerce et économie | 2 |

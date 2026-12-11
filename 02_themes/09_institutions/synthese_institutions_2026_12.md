@@ -1,7 +1,7 @@
 # 🏛️ Institutions et démocratie : synthèse comparée
 
 Thème : Institutions et démocratie
-Date de mise à jour : 2026-12-03
+Date de mise à jour : 2026-12-11
 Fichier généré par 05_site/build.mjs à partir de 05_site/data. Ne pas modifier à la main : modifier les JSON.
 
 ## Nathalie Arthaud (Lutte ouvrière)
@@ -86,6 +86,7 @@ Non communiqué.
 
 1. Inscrire dans l'article 1 de la Constitution que la République est écologique, et déclarer l'état d'urgence écologique. (Mesure non chiffrée par le parti) Source : Révolution écologique : les premiers 100 jours (livret de campagne, première partie), 2026-11-09, https://glucks2027.fr/wp-content/uploads/2026/11/livret_100_jours_revolution_ecologique_accessible.pdf (consulté le 2026-11-20)
 2. Adopter une loi de programmation écologique, sur le modèle de la loi de programmation militaire, qui s'impose chaque année aux lois de finances. (Mesure non chiffrée par le parti) Source : Glucksmann 2027, livret « Révolution pour sortir des énergies fossiles : les premiers 100 jours », p. 14, 2026-11-09, https://glucks2027.fr/wp-content/uploads/2026/11/livret_100_jours_revolution_ecologique_accessible.pdf (consulté le 2026-12-03)
+3. Instaurer la proportionnelle aux élections législatives dès son élection, avant de dissoudre l'Assemblée nationale. (Mesure non chiffrée par le parti) Source : LCP, Présidentielle 2027 : Raphaël Glucksmann promet la proportionnelle avant de dissoudre l'Assemblée, 2026-12-07, https://lcp.fr/actualites/presidentielle-2027-raphael-glucksmann-promet-la-proportionnelle-avant-de-dissoudre-l (consulté le 2026-12-11)
 
 ## Anasse Kazib (Révolution permanente)
 
@@ -173,6 +174,7 @@ Non communiqué.
 
 1. Consulter régulièrement le peuple par référendum et respecter le résultat. (Mesure non chiffrée par le parti) Source : natachapolony2027.fr, Mes principes, s.d., https://natachapolony2027.fr/natacha-polony/mes-principes (consulté le 2026-11-09)
 2. Protéger les lanceurs d'alerte et lutter contre les conflits d'intérêts entre hauts postes publics et intérêts privés. (Mesure non chiffrée par le parti) Source : natachapolony2027.fr, Ma vision pour la France, s.d., https://natachapolony2027.fr/natacha-polony/ma-vision (consulté le 2026-11-09)
+3. Instaurer un référendum d'initiative citoyenne pour réviser la Constitution, proposer ou abroger une loi, hors lois budgétaires. (Mesure non chiffrée par le parti) Source : Natacha Polony 2027, « Le projet : les 15 mesures », mesure 9, s.d., https://www.npolony.fr/projet/mesures (consulté le 2026-12-11)
 
 ## Bruno Retailleau (Les Républicains)
 

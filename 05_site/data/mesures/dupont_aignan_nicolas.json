@@ -1,6 +1,6 @@
 {
   "id": "dupont_aignan_nicolas",
-  "date_verif": "2026-12-03",
+  "date_verif": "2026-12-11",
   "programme_publie": false,
   "themes": {
     "education": [
@@ -9,6 +9,12 @@
         "sous_theme": "Orientation et formation professionnelle",
         "chiffrage": null,
         "source": { "titre": "Debout la France, livret Économie « Produire en France et récompenser le travail », mesure 19", "url": "https://www.dupontaignan.fr/wp-content/uploads/2026/11/Economie-2026_11-12_Livret.pdf", "date": "2026-11-12", "type": "programme", "consulte": "2026-12-03" }
+      },
+      {
+        "texte": "Mettre fin aux regroupements pédagogiques qui entraînent la fermeture de classes dans les petites communes.",
+        "sous_theme": "École",
+        "chiffrage": null,
+        "source": { "titre": "Debout la France, Projet : Équilibre du territoire et monde rural (« les 25 mesures de mon projet présidentiel », 27/11/2026)", "url": "https://www.debout-la-france.fr/projet/equilibre-territoire-monde-rural/", "date": "2026-11-27", "type": "programme", "consulte": "2026-12-11" }
       }
     ],
     "ecologie": [
@@ -77,6 +83,18 @@
         "sous_theme": "Accès aux soins",
         "chiffrage": null,
         "source": { "titre": "Debout la France, livret Économie « Produire en France et récompenser le travail », mesure 24", "url": "https://www.dupontaignan.fr/wp-content/uploads/2026/11/Economie-2026_11-12_Livret.pdf", "date": "2026-11-12", "type": "programme", "consulte": "2026-12-03" }
+      },
+      {
+        "texte": "Garantir à chaque Français un hôpital à moins de 45 minutes en voiture, avec un service d'urgence, un scanner et une IRM.",
+        "sous_theme": "Hôpital",
+        "chiffrage": null,
+        "source": { "titre": "Debout la France, Projet : Équilibre du territoire et monde rural (« les 25 mesures de mon projet présidentiel », 27/11/2026)", "url": "https://www.debout-la-france.fr/projet/equilibre-territoire-monde-rural/", "date": "2026-11-27", "type": "programme", "consulte": "2026-12-11" }
+      },
+      {
+        "texte": "Créer une bourse pour les étudiants en médecine qui s'engagent à exercer trois ans dans une zone qui manque de médecins.",
+        "sous_theme": "Accès aux soins",
+        "chiffrage": null,
+        "source": { "titre": "Debout la France, Projet : Équilibre du territoire et monde rural (« les 25 mesures de mon projet présidentiel », 27/11/2026)", "url": "https://www.debout-la-france.fr/projet/equilibre-territoire-monde-rural/", "date": "2026-11-27", "type": "programme", "consulte": "2026-12-11" }
       }
     ],
     "logement": [
@@ -85,6 +103,12 @@
         "sous_theme": "Location et loyers",
         "chiffrage": null,
         "source": { "titre": "Debout la France, livret Économie « Produire en France et récompenser le travail », mesure 2", "url": "https://www.dupontaignan.fr/wp-content/uploads/2026/11/Economie-2026_11-12_Livret.pdf", "date": "2026-11-12", "type": "programme", "consulte": "2026-12-03" }
+      },
+      {
+        "texte": "Construire 400 000 logements supplémentaires par an pour passer de 57 % à 75 % de propriétaires en vingt ans.",
+        "sous_theme": "Accession à la propriété",
+        "chiffrage": null,
+        "source": { "titre": "Debout la France, brochure Logement (30/09/2026), présentée par le candidat comme son programme logement", "url": "https://www.debout-la-france.fr/wp-content/uploads/2026/09/Logement-2026_09-30_brochure.pdf", "date": "2026-09-30", "type": "programme", "consulte": "2026-12-11" }
       }
     ],
     "securite": [
