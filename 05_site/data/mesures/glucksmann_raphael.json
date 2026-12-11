@@ -1,6 +1,6 @@
 {
   "id": "glucksmann_raphael",
-  "date_verif": "2026-12-03",
+  "date_verif": "2026-12-11",
   "programme_publie": false,
   "themes": {
     "education": [
@@ -151,6 +151,12 @@
         "sous_theme": "Lois de programmation",
         "chiffrage": null,
         "source": { "titre": "Glucksmann 2027, livret « Révolution pour sortir des énergies fossiles : les premiers 100 jours », p. 14", "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_100_jours_revolution_ecologique_accessible.pdf", "date": "2026-11-09", "type": "programme", "consulte": "2026-12-03" }
+      },
+      {
+        "texte": "Instaurer la proportionnelle aux élections législatives dès son élection, avant de dissoudre l'Assemblée nationale.",
+        "sous_theme": "Mode de scrutin",
+        "chiffrage": null,
+        "source": { "titre": "LCP, Présidentielle 2027 : Raphaël Glucksmann promet la proportionnelle avant de dissoudre l'Assemblée", "url": "https://lcp.fr/actualites/presidentielle-2027-raphael-glucksmann-promet-la-proportionnelle-avant-de-dissoudre-l", "date": "2026-12-07", "type": "presse", "consulte": "2026-12-11" }
       }
     ],
     "europe": [

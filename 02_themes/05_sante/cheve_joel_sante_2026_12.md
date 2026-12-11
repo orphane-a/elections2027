@@ -2,7 +2,7 @@
 
 Thème : Santé
 Candidat : Joël Chevé (La France adulte)
-Date de mise à jour : 2026-12-03
+Date de mise à jour : 2026-12-11
 Niveau de confiance des sources : Faible
 Fichier généré par 05_site/build.mjs.
 

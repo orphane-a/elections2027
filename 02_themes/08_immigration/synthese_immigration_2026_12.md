@@ -1,7 +1,7 @@
 # 🌍 Immigration et intégration : synthèse comparée
 
 Thème : Immigration et intégration
-Date de mise à jour : 2026-12-03
+Date de mise à jour : 2026-12-11
 Fichier généré par 05_site/build.mjs à partir de 05_site/data. Ne pas modifier à la main : modifier les JSON.
 
 ## Nathalie Arthaud (Lutte ouvrière)
@@ -158,7 +158,9 @@ Non communiqué.
 
 ## Natacha Polony (Sans parti (campagne « Natacha Polony 2027 », démarche « Nous sommes la France »))
 
-Non communiqué.
+1. Conditionner le regroupement familial à cinq ans de résidence et à des revenus professionnels équivalents à deux SMIC bruts. (Mesure non chiffrée par le parti) Source : Natacha Polony 2027, « Le projet : les 15 mesures », mesure 11, s.d., https://www.npolony.fr/projet/mesures (consulté le 2026-12-11)
+2. Externaliser l'examen des demandes d'asile. (Mesure non chiffrée par le parti) Source : Natacha Polony 2027, « Le projet : les 15 mesures », mesure 11, s.d., https://www.npolony.fr/projet/mesures (consulté le 2026-12-11)
+3. Rétablir le délit de séjour irrégulier. (Mesure non chiffrée par le parti) Source : Natacha Polony 2027, « Le projet : les 15 mesures », mesure 11, s.d., https://www.npolony.fr/projet/mesures (consulté le 2026-12-11)
 
 ## Bruno Retailleau (Les Républicains)
 

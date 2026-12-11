@@ -1,6 +1,6 @@
 {
   "id": "retailleau_bruno",
-  "date_verif": "2026-12-03",
+  "date_verif": "2026-12-11",
   "programme_publie": false,
   "themes": {
     "education": [
@@ -189,6 +189,18 @@
         "sous_theme": "Droit européen",
         "chiffrage": null,
         "source": { "titre": "Public Sénat, entretien de Bruno Retailleau au Figaro sur la réforme constitutionnelle", "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-bruno-retailleau-propose-une-revolution-copernicienne-dans-laquelle-la-constitution-ne-serait-plus-le-bouclier-qui-prote", "date": "2026-09-03", "type": "presse", "consulte": "2026-11-09" }
+      },
+      {
+        "texte": "Interdire par une loi organique la surtransposition des directives européennes, sauf nécessité justifiée devant le Parlement.",
+        "sous_theme": "Normes européennes",
+        "chiffrage": null,
+        "source": { "titre": "Avec Retailleau, Le projet, mesure 51 « Aligner les règles agricoles sur l'Europe »", "url": "https://www.avecretailleau.fr/projet/mesure/aligner-les-regles-agricoles-sur-l-europe", "date": "2026-09-11", "type": "site", "consulte": "2026-12-11" }
+      },
+      {
+        "texte": "Maintenir une politique agricole commune européenne avec des plafonds nationaux garantis sur sept ans.",
+        "sous_theme": "PAC",
+        "chiffrage": null,
+        "source": { "titre": "Avec Retailleau, Le projet, mesure 57 « Garantir le budget agricole européen sur sept ans »", "url": "https://www.avecretailleau.fr/projet/mesure/garantir-le-budget-agricole-europeen-sur-sept-ans", "date": "2026-09-12", "type": "site", "consulte": "2026-12-11" }
       }
     ]
   }

@@ -1,16 +1,54 @@
 {
   "id": "polony_natacha",
-  "date_verif": "2026-12-03",
+  "date_verif": "2026-12-11",
   "programme_publie": false,
   "themes": {
-    "education": [],
-    "ecologie": [],
+    "education": [
+      {
+        "texte": "Recréer les Écoles normales pour former les professeurs et augmenter leur rémunération d'au moins 20 %.",
+        "sous_theme": "Enseignants",
+        "chiffrage": null,
+        "source": { "titre": "Natacha Polony 2027, « Le projet : les 15 mesures », mesure 6", "url": "https://www.npolony.fr/projet/mesures", "date": null, "type": "site", "consulte": "2026-12-11" }
+      },
+      {
+        "texte": "Instaurer des certifications nationales anonymes pour mesurer le niveau de chaque élève, de la sixième à la terminale.",
+        "sous_theme": "Évaluation",
+        "chiffrage": null,
+        "source": { "titre": "Natacha Polony 2027, « Le projet : les 15 mesures », mesure 7", "url": "https://www.npolony.fr/projet/mesures", "date": null, "type": "site", "consulte": "2026-12-11" }
+      },
+      {
+        "texte": "Adapter le nombre de places dans les filières de formation aux besoins du pays, par une loi de programmation sur 15 ans.",
+        "sous_theme": "Orientation",
+        "chiffrage": null,
+        "source": { "titre": "Natacha Polony 2027, « Le projet : les 15 mesures », mesure 8", "url": "https://www.npolony.fr/projet/mesures", "date": null, "type": "site", "consulte": "2026-12-11" }
+      }
+    ],
+    "ecologie": [
+      {
+        "texte": "Lancer un Grand Plan Eau : rénover les réseaux, réduire les fuites, multiplier par dix la réutilisation des eaux usées traitées d'ici 2030.",
+        "sous_theme": "Eau",
+        "chiffrage": null,
+        "source": { "titre": "Natacha Polony 2027, « Le projet : les 15 mesures », mesure 14", "url": "https://www.npolony.fr/projet/mesures", "date": null, "type": "site", "consulte": "2026-12-11" }
+      },
+      {
+        "texte": "Relancer le soutien public à l'agroécologie pour préserver le revenu des agriculteurs.",
+        "sous_theme": "Agriculture",
+        "chiffrage": null,
+        "source": { "titre": "Pleinchamp, Natacha Polony candidate à l'Élysée avec l'agriculture comme champ de bataille", "url": "https://www.pleinchamp.com/actualite/natacha-polony-candidate-a-l-elysee-avec-l-agriculture-comme-champ-de-bataille", "date": "2026-10-14", "type": "presse", "consulte": "2026-12-11" }
+      }
+    ],
     "pouvoir_achat": [
       {
         "texte": "Augmenter les salaires de 20 à 30 %.",
         "sous_theme": "Salaires",
         "chiffrage": null,
         "source": { "titre": "LCP, Natacha Polony annonce sa candidature (entretien sur France Inter)", "url": "https://lcp.fr/actualites/natacha-polony-annonce-sa-candidature-a-l-election-presidentielle-443808", "date": "2026-10-14", "type": "declaration", "consulte": "2026-11-09" }
+      },
+      {
+        "texte": "Augmenter les salaires nets de 250 € par mois jusqu'à 4 500 € brut, en transférant des cotisations vers une CSG élargie.",
+        "sous_theme": "Salaires",
+        "chiffrage": null,
+        "source": { "titre": "Natacha Polony 2027, « Le projet : les 15 mesures », mesure 1", "url": "https://www.npolony.fr/projet/mesures", "date": null, "type": "site", "consulte": "2026-12-11" }
       }
     ],
     "travail": [
@@ -25,6 +63,12 @@
         "sous_theme": "Industrie",
         "chiffrage": null,
         "source": { "titre": "LCP, Natacha Polony annonce sa candidature (entretien sur France Inter)", "url": "https://lcp.fr/actualites/natacha-polony-annonce-sa-candidature-a-l-election-presidentielle-443808", "date": "2026-10-14", "type": "declaration", "consulte": "2026-11-09" }
+      },
+      {
+        "texte": "Créer un million d'emplois industriels d'ici 2040 grâce à un fonds souverain alimenté en partie par l'épargne des Français.",
+        "sous_theme": "Industrie",
+        "chiffrage": "Fonds d'au moins 400 Md€, soit 27 Md€ injectés par an pendant 15 ans.",
+        "source": { "titre": "Natacha Polony 2027, « Le projet : les 15 mesures », mesure 2", "url": "https://www.npolony.fr/projet/mesures", "date": null, "type": "site", "consulte": "2026-12-11" }
       }
     ],
     "sante": [
@@ -33,11 +77,56 @@
         "sous_theme": "Handicap",
         "chiffrage": null,
         "source": { "titre": "Concours pluripro, Natacha Polony dévoile son « plan handicap » pour 2027", "url": "https://www.concourspluripro.fr/exercice-pluriprofessionnel/coordination/formation-au-reperage-precoce-referent-de-parcours-conges", "date": "2026-12-02", "type": "presse", "consulte": "2026-12-03" }
+      },
+      {
+        "texte": "Déployer 20 000 médecins dans les déserts médicaux grâce à un service territorial obligatoire de trois ans pour les nouveaux médecins.",
+        "sous_theme": "Déserts médicaux",
+        "chiffrage": null,
+        "source": { "titre": "Natacha Polony 2027, « Le projet : les 15 mesures », mesure 12", "url": "https://www.npolony.fr/projet/mesures", "date": null, "type": "site", "consulte": "2026-12-11" }
       }
     ],
-    "logement": [],
-    "securite": [],
-    "immigration": [],
+    "logement": [
+      {
+        "texte": "Encadrer les loyers selon un système national de points et geler les loyers plafonnés pendant cinq ans.",
+        "sous_theme": "Loyers",
+        "chiffrage": null,
+        "source": { "titre": "Natacha Polony 2027, « Le projet : les 15 mesures », mesure 4", "url": "https://www.npolony.fr/projet/mesures", "date": null, "type": "site", "consulte": "2026-12-11" }
+      }
+    ],
+    "securite": [
+      {
+        "texte": "Instaurer des peines de prison immédiates dès la première condamnation pour violence ou narcotrafic.",
+        "sous_theme": "Peines",
+        "chiffrage": null,
+        "source": { "titre": "Natacha Polony 2027, « Le projet : les 15 mesures », mesure 10", "url": "https://www.npolony.fr/projet/mesures", "date": null, "type": "site", "consulte": "2026-12-11" }
+      },
+      {
+        "texte": "Rendre imprescriptibles les viols et agressions sexuelles commis sur des mineurs.",
+        "sous_theme": "Protection de l'enfance",
+        "chiffrage": null,
+        "source": { "titre": "Natacha Polony 2027, « Le projet : les 15 mesures », mesure 15", "url": "https://www.npolony.fr/projet/mesures", "date": null, "type": "site", "consulte": "2026-12-11" }
+      }
+    ],
+    "immigration": [
+      {
+        "texte": "Conditionner le regroupement familial à cinq ans de résidence et à des revenus professionnels équivalents à deux SMIC bruts.",
+        "sous_theme": "Regroupement familial",
+        "chiffrage": null,
+        "source": { "titre": "Natacha Polony 2027, « Le projet : les 15 mesures », mesure 11", "url": "https://www.npolony.fr/projet/mesures", "date": null, "type": "site", "consulte": "2026-12-11" }
+      },
+      {
+        "texte": "Externaliser l'examen des demandes d'asile.",
+        "sous_theme": "Asile",
+        "chiffrage": null,
+        "source": { "titre": "Natacha Polony 2027, « Le projet : les 15 mesures », mesure 11", "url": "https://www.npolony.fr/projet/mesures", "date": null, "type": "site", "consulte": "2026-12-11" }
+      },
+      {
+        "texte": "Rétablir le délit de séjour irrégulier.",
+        "sous_theme": "Séjour irrégulier",
+        "chiffrage": null,
+        "source": { "titre": "Natacha Polony 2027, « Le projet : les 15 mesures », mesure 11", "url": "https://www.npolony.fr/projet/mesures", "date": null, "type": "site", "consulte": "2026-12-11" }
+      }
+    ],
     "institutions": [
       {
         "texte": "Consulter régulièrement le peuple par référendum et respecter le résultat.",
@@ -50,8 +139,27 @@
         "sous_theme": "Éthique publique",
         "chiffrage": null,
         "source": { "titre": "natachapolony2027.fr, Ma vision pour la France", "url": "https://natachapolony2027.fr/natacha-polony/ma-vision", "date": null, "type": "site", "consulte": "2026-11-09" }
+      },
+      {
+        "texte": "Instaurer un référendum d'initiative citoyenne pour réviser la Constitution, proposer ou abroger une loi, hors lois budgétaires.",
+        "sous_theme": "Référendum",
+        "chiffrage": null,
+        "source": { "titre": "Natacha Polony 2027, « Le projet : les 15 mesures », mesure 9", "url": "https://www.npolony.fr/projet/mesures", "date": null, "type": "site", "consulte": "2026-12-11" }
       }
     ],
-    "europe": []
+    "europe": [
+      {
+        "texte": "Renégocier les accords de Schengen.",
+        "sous_theme": "Schengen",
+        "chiffrage": null,
+        "source": { "titre": "Natacha Polony 2027, « Le projet : les 15 mesures », mesure 11", "url": "https://www.npolony.fr/projet/mesures", "date": null, "type": "site", "consulte": "2026-12-11" }
+      },
+      {
+        "texte": "Refuser la renationalisation de la politique agricole commune (PAC).",
+        "sous_theme": "PAC",
+        "chiffrage": null,
+        "source": { "titre": "Pleinchamp, Natacha Polony candidate à l'Élysée avec l'agriculture comme champ de bataille", "url": "https://www.pleinchamp.com/actualite/natacha-polony-candidate-a-l-elysee-avec-l-agriculture-comme-champ-de-bataille", "date": "2026-10-14", "type": "presse", "consulte": "2026-12-11" }
+      }
+    ]
   }
 }

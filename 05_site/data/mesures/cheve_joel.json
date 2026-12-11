@@ -1,6 +1,6 @@
 {
   "id": "cheve_joel",
-  "date_verif": "2026-12-03",
+  "date_verif": "2026-12-11",
   "programme_publie": false,
   "themes": {
     "education": [],
@@ -9,7 +9,14 @@
     "travail": [],
     "sante": [],
     "logement": [],
-    "securite": [],
+    "securite": [
+      {
+        "texte": "Permettre à chacun de signaler, preuves à l'appui, les abus des agents de la force publique, via l'outil de « Remontée citoyenne ».",
+        "sous_theme": "Contrôle de la force publique",
+        "chiffrage": null,
+        "source": { "titre": "Joël Chevé, page « Programme »", "url": "https://joelcheve.fr/programme/", "date": null, "type": "site", "consulte": "2026-12-11" }
+      }
+    ],
     "immigration": [],
     "institutions": [
       {

@@ -7,10 +7,10 @@
   "groupe_an": null,
   "groupe_an_note": "Candidature sans parti, sans député.",
   "statut": "Déclarée",
-  "statut_detail": "Candidature annoncée le 14 octobre 2026 sur France Inter. Le site de campagne publie un texte « Ma vision pour la France » sans date, sans mesures détaillées ni chiffrées. Une source secondaire date l'annonce du 16 octobre : non retenu, LCP et Euronews indiquent le 14.",
+  "statut_detail": "Candidature annoncée le 14 octobre 2026 sur France Inter. Le site de campagne publie « Le projet : les 15 mesures » (décembre 2026, sans jour précis) ; le projet complet est en cours de rédaction. Une source secondaire date l'annonce du 16 octobre : non retenu, LCP et Euronews indiquent le 14.",
   "a_verifier": false,
   "date_declaration": "2026-10-14",
-  "site_campagne": "https://natachapolony2027.fr/",
+  "site_campagne": "https://www.npolony.fr/",
   "programme": null,
   "sources": [
     { "titre": "LCP, Natacha Polony annonce sa candidature à l'élection présidentielle", "url": "https://lcp.fr/actualites/natacha-polony-annonce-sa-candidature-a-l-election-presidentielle-443808", "date": "2026-10-14", "consulte": "2026-11-09" },
@@ -19,5 +19,5 @@
     { "titre": "natachapolony2027.fr, Ma vision pour la France", "url": "https://natachapolony2027.fr/natacha-polony/ma-vision", "date": null, "consulte": "2026-11-09" }
   ],
   "confiance": "Bon",
-  "date_maj": "2026-12-03"
+  "date_maj": "2026-12-11"
 }

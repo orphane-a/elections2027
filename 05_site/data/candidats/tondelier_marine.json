@@ -10,7 +10,7 @@
   "statut_detail": "Désignée par les adhérents des Écologistes (86 %) le 8 décembre 2025, puis candidature autonome validée en juillet 2026. Le 30 novembre 2026, LFI et Les Écologistes annoncent un projet d'accord : s'il est approuvé par le vote des adhérents du 10 au 13 décembre 2026, elle renoncera à sa candidature pour soutenir Jean-Luc Mélenchon. Elle reste candidate d'ici là.",
   "a_verifier": false,
   "date_declaration": "2025-12-08",
-  "site_campagne": "https://marinetondelier.fr/",
+  "site_campagne": "https://www.pourlecologie.fr/",
   "programme": { "titre": "Pour une prospérité écologique. Le nouveau programme des Écologistes (557 mesures, juillet 2026)", "url": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf", "date": "2026-07-01", "type": "PDF" },
   "sources": [
     { "titre": "Reporterre, Marine Tondelier représentera Les Écologistes à la primaire de la gauche", "url": "https://reporterre.net/Presidentielle-2027-Marine-Tondelier-representera-Les-Ecologistes-a-la-primaire-de-la-gauche", "date": "2025-12-08", "consulte": "2026-11-09" },
@@ -22,5 +22,5 @@
     { "titre": "France 24, Accord LFI-Les Écologistes : les concessions sur l'international seront-elles respectées ?", "url": "https://www.france24.com/fr/france/20261201-presidentielle-2027-accord-la-france-insoumise-les-ecologistes-doutes-concessions-jean-luc-melenchon-personnellement-engage-marine-tondelier", "date": "2026-12-01", "consulte": "2026-12-03" }
   ],
   "confiance": "Bon",
-  "date_maj": "2026-12-03"
+  "date_maj": "2026-12-11"
 }

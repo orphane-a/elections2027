@@ -5,9 +5,9 @@ Groupe à l'Assemblée nationale : Écologiste et social
 Date de déclaration : 8 décembre 2025
 Statut : Désignée. Désignée par les adhérents des Écologistes (86 %) le 8 décembre 2025, puis candidature autonome validée en juillet 2026. Le 30 novembre 2026, LFI et Les Écologistes annoncent un projet d'accord : s'il est approuvé par le vote des adhérents du 10 au 13 décembre 2026, elle renoncera à sa candidature pour soutenir Jean-Luc Mélenchon. Elle reste candidate d'ici là.
 À vérifier : non
-Site de campagne : https://marinetondelier.fr/
+Site de campagne : https://www.pourlecologie.fr/ (l'ancienne adresse marinetondelier.fr y renvoie, constaté le 11 décembre 2026)
 Programme officiel (lien et date) : Pour une prospérité écologique. Le nouveau programme des Écologistes (557 mesures, juillet 2026), https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf, 1 juillet 2026
-Mesures retenues par thème : Éducation 3, Écologie 3, Pouvoir d'achat 3, Travail 3, Santé 3, Logement 3, Sécurité 3, Immigration 3, Institutions 3, Europe 2 (détail dans 02_themes et 05_site/data/mesures/tondelier_marine.json)
+Mesures retenues par thème : Éducation 3, Écologie 3, Pouvoir d'achat 3, Travail 3, Santé 3, Logement 3, Sécurité 3, Immigration 3, Institutions 3, Europe 3 (détail dans 02_themes et 05_site/data/mesures/tondelier_marine.json)
 Niveau de confiance des sources : Bon
 Sources de cette fiche :
 1. Reporterre, Marine Tondelier représentera Les Écologistes à la primaire de la gauche (8 décembre 2025) https://reporterre.net/Presidentielle-2027-Marine-Tondelier-representera-Les-Ecologistes-a-la-primaire-de-la-gauche, consulté le 9 novembre 2026
@@ -17,4 +17,4 @@ Sources de cette fiche :
 1. Les Écologistes, page Projet 2027 (1 juillet 2026) https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027, consulté le 9 novembre 2026
 1. Reporterre, Marine Tondelier prête à rallier Jean-Luc Mélenchon (20 novembre 2026) https://reporterre.net/Marine-Tondelier-prete-a-rallier-Jean-Luc-Melenchon-de-nombreux-soutiens-et-quelques, consulté le 20 novembre 2026
 1. France 24, Accord LFI-Les Écologistes : les concessions sur l'international seront-elles respectées ? (1 décembre 2026) https://www.france24.com/fr/france/20261201-presidentielle-2027-accord-la-france-insoumise-les-ecologistes-doutes-concessions-jean-luc-melenchon-personnellement-engage-marine-tondelier, consulté le 3 décembre 2026
-Dernière mise à jour : 2026-12-03
+Dernière mise à jour : 2026-12-11

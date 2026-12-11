@@ -1,7 +1,7 @@
 # ❤️ Santé : synthèse comparée
 
 Thème : Santé
-Date de mise à jour : 2026-12-03
+Date de mise à jour : 2026-12-11
 Fichier généré par 05_site/build.mjs à partir de 05_site/data. Ne pas modifier à la main : modifier les JSON.
 
 ## Nathalie Arthaud (Lutte ouvrière)
@@ -66,6 +66,8 @@ Non communiqué.
 ## Nicolas Dupont-Aignan (Debout la France)
 
 1. Supprimer l'aide médicale d'État (AME, soins des étrangers sans titre de séjour). (Mesure non chiffrée par le parti) Source : Debout la France, livret Économie « Produire en France et récompenser le travail », mesure 24, 2026-11-12, https://www.dupontaignan.fr/wp-content/uploads/2026/11/Economie-2026_11-12_Livret.pdf (consulté le 2026-12-03)
+2. Garantir à chaque Français un hôpital à moins de 45 minutes en voiture, avec un service d'urgence, un scanner et une IRM. (Mesure non chiffrée par le parti) Source : Debout la France, Projet : Équilibre du territoire et monde rural (« les 25 mesures de mon projet présidentiel », 27/11/2026), 2026-11-27, https://www.debout-la-france.fr/projet/equilibre-territoire-monde-rural/ (consulté le 2026-12-11)
+3. Créer une bourse pour les étudiants en médecine qui s'engagent à exercer trois ans dans une zone qui manque de médecins. (Mesure non chiffrée par le parti) Source : Debout la France, Projet : Équilibre du territoire et monde rural (« les 25 mesures de mon projet présidentiel », 27/11/2026), 2026-11-27, https://www.debout-la-france.fr/projet/equilibre-territoire-monde-rural/ (consulté le 2026-12-11)
 
 ## Sylvain Durif (Elvita)
 
@@ -158,6 +160,7 @@ Non communiqué.
 ## Natacha Polony (Sans parti (campagne « Natacha Polony 2027 », démarche « Nous sommes la France »))
 
 1. Rembourser à 100 % les bilans de dépistage du handicap dès la suspicion d'un trouble, sans attendre la reconnaissance par la MDPH. (Mesure non chiffrée par le parti) Source : Concours pluripro, Natacha Polony dévoile son « plan handicap » pour 2027, 2026-12-02, https://www.concourspluripro.fr/exercice-pluriprofessionnel/coordination/formation-au-reperage-precoce-referent-de-parcours-conges (consulté le 2026-12-03)
+2. Déployer 20 000 médecins dans les déserts médicaux grâce à un service territorial obligatoire de trois ans pour les nouveaux médecins. (Mesure non chiffrée par le parti) Source : Natacha Polony 2027, « Le projet : les 15 mesures », mesure 12, s.d., https://www.npolony.fr/projet/mesures (consulté le 2026-12-11)
 
 ## Bruno Retailleau (Les Républicains)
 
@@ -172,6 +175,7 @@ Non communiqué.
 ## Erwan Rohou (Mouvement écologiste indépendant)
 
 1. Garantir l'accès aux soins pour tous, sur l'ensemble du territoire. (Mesure non chiffrée par le parti) Source : MEI, Projet politique du MEI pour 2027, s.d., https://les-ecologistes-mei.org/projet-politique-du-mei-pour-2027/ (consulté le 2026-12-03)
+2. Permettre à chacun de bien se nourrir, en traitant l'alimentation comme un enjeu de santé publique. (Mesure non chiffrée par le parti) Source : MEI, Projet politique du MEI pour 2027, chapitre 07 « Santé, société et solidarités », s.d., https://les-ecologistes-mei.org/projet-politique-du-mei-pour-2027/ (consulté le 2026-12-11)
 
 ## Fabien Roussel (Parti communiste français)
 

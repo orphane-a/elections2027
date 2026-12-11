@@ -1,7 +1,7 @@
 # 🏠 Logement : synthèse comparée
 
 Thème : Logement
-Date de mise à jour : 2026-12-03
+Date de mise à jour : 2026-12-11
 Fichier généré par 05_site/build.mjs à partir de 05_site/data. Ne pas modifier à la main : modifier les JSON.
 
 ## Nathalie Arthaud (Lutte ouvrière)
@@ -63,6 +63,7 @@ Non communiqué.
 ## Nicolas Dupont-Aignan (Debout la France)
 
 1. Supprimer le seuil minimal de performance énergétique (DPE, diagnostic de performance énergétique) exigé pour louer un logement. (Mesure non chiffrée par le parti) Source : Debout la France, livret Économie « Produire en France et récompenser le travail », mesure 2, 2026-11-12, https://www.dupontaignan.fr/wp-content/uploads/2026/11/Economie-2026_11-12_Livret.pdf (consulté le 2026-12-03)
+2. Construire 400 000 logements supplémentaires par an pour passer de 57 % à 75 % de propriétaires en vingt ans. (Mesure non chiffrée par le parti) Source : Debout la France, brochure Logement (30/09/2026), présentée par le candidat comme son programme logement, 2026-09-30, https://www.debout-la-france.fr/wp-content/uploads/2026/09/Logement-2026_09-30_brochure.pdf (consulté le 2026-12-11)
 
 ## Sylvain Durif (Elvita)
 
@@ -131,7 +132,9 @@ Non communiqué.
 
 ## Antoine Mikolajczak (Équinoxe)
 
-Non communiqué.
+1. Renforcer MaPrimeRénov', l'aide publique à la rénovation énergétique des logements. (Coût annoncé : 0,6 Md€) Source : Parti Équinoxe, Contre-budget 2027, 2026-11-18, https://parti-equinoxe.fr/contre-budget-2027/ (consulté le 2026-12-11)
+2. Adapter le bâti des logements sociaux aux fortes chaleurs. (Coût annoncé : 0,2 Md€) Source : Parti Équinoxe, Contre-budget 2027, 2026-11-18, https://parti-equinoxe.fr/contre-budget-2027/ (consulté le 2026-12-11)
+3. Supprimer l'amortissement fiscal des locations meublées non professionnelles (LMNP). (Mesure non chiffrée par le parti) Source : Parti Équinoxe, Contre-budget 2027, 2026-11-18, https://parti-equinoxe.fr/contre-budget-2027/ (consulté le 2026-12-11)
 
 ## Manolo Mlekuz (Trajectoire)
 
@@ -149,7 +152,7 @@ Non communiqué.
 
 ## Natacha Polony (Sans parti (campagne « Natacha Polony 2027 », démarche « Nous sommes la France »))
 
-Non communiqué.
+1. Encadrer les loyers selon un système national de points et geler les loyers plafonnés pendant cinq ans. (Mesure non chiffrée par le parti) Source : Natacha Polony 2027, « Le projet : les 15 mesures », mesure 4, s.d., https://www.npolony.fr/projet/mesures (consulté le 2026-12-11)
 
 ## Bruno Retailleau (Les Républicains)
 
@@ -165,6 +168,7 @@ Non communiqué.
 
 1. Orienter la construction en priorité vers les zones déjà urbanisées, pour limiter l'artificialisation des sols. (Mesure non chiffrée par le parti) Source : MEI, Projet politique du MEI pour 2027, s.d., https://les-ecologistes-mei.org/projet-politique-du-mei-pour-2027/ (consulté le 2026-12-03)
 2. Imposer un haut niveau de performance énergétique aux constructions neuves. (Mesure non chiffrée par le parti) Source : MEI, Projet politique du MEI pour 2027, s.d., https://les-ecologistes-mei.org/projet-politique-du-mei-pour-2027/ (consulté le 2026-12-03)
+3. Rénover le parc immobilier existant. (Mesure non chiffrée par le parti) Source : MEI, Projet politique du MEI pour 2027, chapitre 05 « Territoires, habitat et ruralités », s.d., https://les-ecologistes-mei.org/projet-politique-du-mei-pour-2027/ (consulté le 2026-12-11)
 
 ## Fabien Roussel (Parti communiste français)
 

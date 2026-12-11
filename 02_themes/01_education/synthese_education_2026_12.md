@@ -1,7 +1,7 @@
 # 🎓 Éducation : synthèse comparée
 
 Thème : Éducation
-Date de mise à jour : 2026-12-03
+Date de mise à jour : 2026-12-11
 Fichier généré par 05_site/build.mjs à partir de 05_site/data. Ne pas modifier à la main : modifier les JSON.
 
 ## Nathalie Arthaud (Lutte ouvrière)
@@ -64,6 +64,7 @@ Non communiqué.
 ## Nicolas Dupont-Aignan (Debout la France)
 
 1. Proposer à chaque jeune sans diplôme une formation qualifiante intensive, avec un emploi à la clé dans les secteurs qui recrutent. (Mesure non chiffrée par le parti) Source : Debout la France, livret Économie « Produire en France et récompenser le travail », mesure 19, 2026-11-12, https://www.dupontaignan.fr/wp-content/uploads/2026/11/Economie-2026_11-12_Livret.pdf (consulté le 2026-12-03)
+2. Mettre fin aux regroupements pédagogiques qui entraînent la fermeture de classes dans les petites communes. (Mesure non chiffrée par le parti) Source : Debout la France, Projet : Équilibre du territoire et monde rural (« les 25 mesures de mon projet présidentiel », 27/11/2026), 2026-11-27, https://www.debout-la-france.fr/projet/equilibre-territoire-monde-rural/ (consulté le 2026-12-11)
 
 ## Sylvain Durif (Elvita)
 
@@ -160,7 +161,9 @@ Non communiqué.
 
 ## Natacha Polony (Sans parti (campagne « Natacha Polony 2027 », démarche « Nous sommes la France »))
 
-Non communiqué.
+1. Recréer les Écoles normales pour former les professeurs et augmenter leur rémunération d'au moins 20 %. (Mesure non chiffrée par le parti) Source : Natacha Polony 2027, « Le projet : les 15 mesures », mesure 6, s.d., https://www.npolony.fr/projet/mesures (consulté le 2026-12-11)
+2. Instaurer des certifications nationales anonymes pour mesurer le niveau de chaque élève, de la sixième à la terminale. (Mesure non chiffrée par le parti) Source : Natacha Polony 2027, « Le projet : les 15 mesures », mesure 7, s.d., https://www.npolony.fr/projet/mesures (consulté le 2026-12-11)
+3. Adapter le nombre de places dans les filières de formation aux besoins du pays, par une loi de programmation sur 15 ans. (Mesure non chiffrée par le parti) Source : Natacha Polony 2027, « Le projet : les 15 mesures », mesure 8, s.d., https://www.npolony.fr/projet/mesures (consulté le 2026-12-11)
 
 ## Bruno Retailleau (Les Républicains)
 

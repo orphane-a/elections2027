@@ -1,7 +1,7 @@
 # 💶 Pouvoir d'achat : synthèse comparée
 
 Thème : Pouvoir d'achat
-Date de mise à jour : 2026-12-03
+Date de mise à jour : 2026-12-11
 Fichier généré par 05_site/build.mjs à partir de 05_site/data. Ne pas modifier à la main : modifier les JSON.
 
 ## Nathalie Arthaud (Lutte ouvrière)
@@ -117,6 +117,7 @@ Non communiqué.
 
 1. Baisser la CSG sur les revenus du travail de 9,2 % à 6,6 % pour augmenter le salaire net. (Mesure non chiffrée par le parti) Source : Interview de David Lisnard dans « Objectif Élysée 2027 » sur CNews et Europe 1, compte rendu sur le site du parti, 2026-10-27, https://www.unenouvelleenergie.fr/david-lisnard-sur-cnews-et-europe-1-je-ne-suis-pas-candidat-pour-un-poste-je-viens-pour-redresser-le-pays/ (consulté le 2026-11-09)
 2. Rendre aux Français 60 % des économies publiques, soit 200 à 400 € net mensuels de plus pour un salaire de 2 200 € net. (Financement annoncé : 80 Md€ d'économies dès la première année, 200 Md€ d'ici 2032) Source : Interview de David Lisnard sur BFMTV, compte rendu sur le site du parti, 2026-11-03, https://www.unenouvelleenergie.fr/toc-toc-on-arrive-david-lisnard-annonce-plus-de-100-000-adherents-a-nouvelle-energie-sur-bfmtv/ (consulté le 2026-11-09)
+3. Désindexer de façon partielle et provisoire les pensions de retraite supérieures à 2 200 euros (ne plus les augmenter au rythme des prix). (Mesure non chiffrée par le parti) Source : Nouvelle Énergie, L'Heure de vérité : sortir des impasses, retrouver la maîtrise de notre destin (France 2, 10/12/2026), 2026-12-11, https://www.unenouvelleenergie.fr/lheure-de-verite-sortir-des-impasses-retrouver-la-maitrise-de-notre-destin/ (consulté le 2026-12-11)
 
 ## Mira Markovic (Parti animaliste)
 
@@ -138,7 +139,9 @@ Non communiqué.
 
 ## Antoine Mikolajczak (Équinoxe)
 
-Non communiqué.
+1. Baisser l'accise sur l'électricité de 18 euros par MWh pour les ménages, soit environ 108 euros par an pour 5 MWh. (Coût annoncé : 4,6 Md€) Source : Parti Équinoxe, Contre-budget 2027, 2026-11-18, https://parti-equinoxe.fr/contre-budget-2027/ (consulté le 2026-12-11)
+2. Étendre le chèque énergie à environ sept millions de ménages et porter son montant moyen de 153 à environ 285 euros. (Coût annoncé : 1,4 Md€) Source : Parti Équinoxe, Contre-budget 2027, 2026-11-18, https://parti-equinoxe.fr/contre-budget-2027/ (consulté le 2026-12-11)
+3. Rétablir la taxe d'habitation uniquement pour les 20 % de ménages les plus aisés. (Recette annoncée : 9,3 Md€) Source : Parti Équinoxe, Contre-budget 2027, 2026-11-18, https://parti-equinoxe.fr/contre-budget-2027/ (consulté le 2026-12-11)
 
 ## Manolo Mlekuz (Trajectoire)
 
@@ -159,6 +162,7 @@ Non communiqué.
 ## Natacha Polony (Sans parti (campagne « Natacha Polony 2027 », démarche « Nous sommes la France »))
 
 1. Augmenter les salaires de 20 à 30 %. (Mesure non chiffrée par le parti) Source : LCP, Natacha Polony annonce sa candidature (entretien sur France Inter), 2026-10-14, https://lcp.fr/actualites/natacha-polony-annonce-sa-candidature-a-l-election-presidentielle-443808 (consulté le 2026-11-09)
+2. Augmenter les salaires nets de 250 € par mois jusqu'à 4 500 € brut, en transférant des cotisations vers une CSG élargie. (Mesure non chiffrée par le parti) Source : Natacha Polony 2027, « Le projet : les 15 mesures », mesure 1, s.d., https://www.npolony.fr/projet/mesures (consulté le 2026-12-11)
 
 ## Bruno Retailleau (Les Républicains)
 
