@@ -1,7 +1,7 @@
 # ❤️ Santé : synthèse comparée
 
 Thème : Santé
-Date de mise à jour : 2026-12-11
+Date de mise à jour : 2026-12-17
 Fichier généré par 05_site/build.mjs à partir de 05_site/data. Ne pas modifier à la main : modifier les JSON.
 
 ## Nathalie Arthaud (Lutte ouvrière)
@@ -104,7 +104,7 @@ Non communiqué.
 
 ## Marine Le Pen (Rassemblement national)
 
-Non communiqué.
+1. Créer un second pôle hospitalier à Mayotte et moderniser le centre hospitalier de Mayotte (CHM). (Mesure non chiffrée par le parti) Source : Discours de Marine Le Pen à Bouéni (Mayotte), 2026-12-13, https://www.marinelepen.com/actualites/discours-de-marine-a (consulté le 2026-12-17)
 
 ## Jean-François Legendre (À nous maintenant)
 
@@ -161,6 +161,7 @@ Non communiqué.
 
 1. Rembourser à 100 % les bilans de dépistage du handicap dès la suspicion d'un trouble, sans attendre la reconnaissance par la MDPH. (Mesure non chiffrée par le parti) Source : Concours pluripro, Natacha Polony dévoile son « plan handicap » pour 2027, 2026-12-02, https://www.concourspluripro.fr/exercice-pluriprofessionnel/coordination/formation-au-reperage-precoce-referent-de-parcours-conges (consulté le 2026-12-03)
 2. Déployer 20 000 médecins dans les déserts médicaux grâce à un service territorial obligatoire de trois ans pour les nouveaux médecins. (Mesure non chiffrée par le parti) Source : Natacha Polony 2027, « Le projet : les 15 mesures », mesure 12, s.d., https://www.npolony.fr/projet/mesures (consulté le 2026-12-11)
+3. Ouvrir 4 000 places de plus par an en études de médecine et payer les internes 2 500 à 3 000 € nets par mois. (Mesure non chiffrée par le parti) Source : Natacha Polony 2027, « Le projet : les 15 mesures », mesure 12, s.d., https://www.npolony.fr/projet/mesures (consulté le 2026-12-17)
 
 ## Bruno Retailleau (Les Républicains)
 

@@ -2,7 +2,7 @@
 
 Thème : Écologie et énergie
 Candidat : Benoît Mathieu (Sans étiquette (démarche « Cap 500 signatures »))
-Date de mise à jour : 2026-12-11
+Date de mise à jour : 2026-12-17
 Niveau de confiance des sources : Moyen
 Fichier généré par 05_site/build.mjs.
 

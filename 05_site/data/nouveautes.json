@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-12-17",
+    "nouveautes": [
+      {
+        "type": "candidat_retire",
+        "candidat": "tondelier_marine",
+        "phrase": "Marine Tondelier (Les Écologistes) a retiré sa candidature.",
+        "source": {
+          "titre": "Euronews, Présidentielle 2027 : les Écologistes se rangent derrière Mélenchon",
+          "url": "https://fr.euronews.com/2026/12/13/presidentielle-2027-les-ecologistes-se-rangent-derriere-melenchon",
+          "date": "2026-12-13"
+        }
+      }
+    ]
+  },
+  {
     "date": "2026-12-11",
     "nouveautes": []
   },

@@ -1,6 +1,6 @@
 {
   "id": "dupont_aignan_nicolas",
-  "date_verif": "2026-12-11",
+  "date_verif": "2026-12-17",
   "programme_publie": false,
   "themes": {
     "education": [
@@ -109,6 +109,12 @@
         "sous_theme": "Construction et accession à la propriété",
         "chiffrage": null,
         "source": { "titre": "Debout la France, brochure Logement (30/09/2026), présentée par le candidat comme son programme logement", "url": "https://www.debout-la-france.fr/wp-content/uploads/2026/09/Logement-2026_09-30_brochure.pdf", "date": "2026-09-30", "type": "programme", "consulte": "2026-12-11" }
+      },
+      {
+        "texte": "Mettre en place une garantie universelle des loyers impayés, financée par les locataires à hauteur de 1 % du loyer chaque mois.",
+        "sous_theme": "Loyers et location",
+        "chiffrage": null,
+        "source": { "titre": "Debout la France, Logement : 30 mesures pour une France de propriétaires ! (livret), mesure 9", "url": "https://www.debout-la-france.fr/wp-content/uploads/2026/12/Logement-2026_12-10_Livret.pdf", "date": "2026-12-10", "type": "programme", "consulte": "2026-12-17" }
       }
     ],
     "securite": [
