@@ -6,7 +6,7 @@
   'use strict';
   if (typeof document === 'undefined') return;
   var API = '/api/feedback';
-  var LS = { refus: 'tu-refus', joues: 'tu-joues', tirages: 'tu-tirages' };
+  var LS = { refus: 'tu-refus', joues: 'tu-joues', tirages: 'tu-tirages', finales: 'tu-finales' };
   var SS = { etat: 'tu-etat', file: 'tu-file', plusTard: 'tu-plus-tard', quitte: 'tu-quitte', fini: 'tu-fini' };
   var MAX = 2000;
 
@@ -506,9 +506,12 @@
     c.appendChild(actions);
     c.appendChild(el('div', { class: 'tu-liens' }, [bouton('Passer cette question', 'tu-lien', function () { delete etat.reponses[cleDe(k)]; aller(1, false); })]));
   }
+  // Les questions générales (FINALES) ne sont posées qu'une fois par navigateur : un testeur qui joue
+  // une autre situation passe directement des questions du scénario au remerciement.
   function vueQuestion(c) {
-    var s = SCENARIOS[etat.scenario];
-    ecranQuestion(c, s.questions, function (k) { return 's' + etat.scenario + '_q' + (k + 1); }, function (k) { return k === 0 ? 'note' : 'texte'; }, 'Question suivante', function () {
+    var s = SCENARIOS[etat.scenario], dejaFinales = lire('localStorage', LS.finales, false);
+    ecranQuestion(c, s.questions, function (k) { return 's' + etat.scenario + '_q' + (k + 1); }, function (k) { return k === 0 ? 'note' : 'texte'; }, dejaFinales ? 'Envoyer mes réponses' : 'Question suivante', function () {
+      if (dejaFinales) { terminer(); return; }
       etat.etape = 'finales'; etat.question = 0; sauver(); afficherPanneau(true);
     });
   }
@@ -516,6 +519,7 @@
     ecranQuestion(c, FINALES, function (k) { return FINALES[k].cle; }, function (k) { return FINALES[k].type; }, 'Envoyer mes réponses', terminer);
   }
   function terminer() {
+    if (etat.etape === 'finales') ecrire('localStorage', LS.finales, true);
     var joues = lire('localStorage', LS.joues, []);
     if (joues.indexOf(etat.scenario) < 0) joues.push(etat.scenario);
     ecrire('localStorage', LS.joues, joues);

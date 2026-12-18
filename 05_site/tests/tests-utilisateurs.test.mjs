@@ -218,6 +218,8 @@ test('panneau : ni tirage au sort affiché, ni nombre de scénarios, « Je n\'y 
   const src = fs.readFileSync(path.join(SITE, 'src', 'tests-utilisateurs.js'), 'utf8');
   assert.doesNotMatch(src, /Tiré au sort pour vous|sur 3, environ|scénario' \+ \(joues|J\\'ai trouvé/);
   assert.match(src, /DELAI_AIDE = 2 \* 60 \* 1000/);
+  // Questions générales posées une seule fois par navigateur.
+  assert.match(src, /if \(dejaFinales\) \{ terminer\(\); return; \}/);
   // Étiquette : toujours faisable (très peu de mesures chiffrées), comptée seulement à l'étape 3, pour un des deux candidats tirés.
   assert.doesNotMatch(src, /étiquette d\\'une mesure chiffrée/);
   assert.match(src, /taches\[etat\.tache\]\.id === 'T3'/);

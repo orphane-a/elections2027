@@ -90,6 +90,8 @@ Consigne lue par le testeur. « Un proche pense que {candidat A} et {candidat B}
 
 > Modifié le 18 décembre 2026 : les tâches où il faut trouver une mesure précisent « cliquez sur une des mesures phares » (scénario 1 tâche 1, scénario 2 tâches 1 et 3).
 
+> Modifié le 18 décembre 2026 : les questions générales de fin ne sont posées qu’une fois par navigateur. Un testeur qui joue un autre scénario passe des questions du scénario directement au remerciement.
+
 > Modifié le 18 décembre 2026 : seules 39 mesures sur 696 sont chiffrées (aucune en Éducation), la tâche porte donc sur l’étiquette de n’importe quelle mesure des deux candidats tirés, y compris « Mesure non chiffrée par le parti ».
 Tâche
 Réussite détectée automatiquement
