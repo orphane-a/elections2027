@@ -225,7 +225,7 @@ test('texte échappé : pas d\'injection HTML depuis les données', () => {
 
 test('sortie de génération : ligne de bilan des promesses 2022', () => {
   const { sortie } = generer([promesse(1), promesse(2, { relu: false })]);
-  assert.match(sortie, /📜 Promesses 2022 : 1 relues, 1 brouillons à relire, sur 1 thème\. 9 thèmes sans engagement saisi\./);
+  assert.match(sortie, /📜 Promesses 2022 : \d+ relues, 1 brouillons à relire, sur 10 thèmes\. 0 thème sans engagement saisi\./);
 });
 
 test('markdown du bilan : section « Promesses 2022 » avec les seules promesses relues', () => {
@@ -270,11 +270,18 @@ test('style : pastilles neutres (ni vert ni rouge), cartes en une colonne et lie
   assert.match(css, /\.vcarte:target,\.pcarte:target\{outline:3px solid var\(--accent\)/);
 });
 
-test('données de démonstration : Travail et emploi en brouillon, visibles seulement en préproduction', () => {
+test('données réelles : les 10 thèmes ont 2 ou 3 promesses relues, avec source datée, affichées en production', () => {
+  for (const slug of ['education', 'ecologie', 'pouvoir_achat', 'travail', 'sante', 'logement', 'securite', 'immigration', 'institutions', 'europe']) {
+    const d = lire(path.join(SITE, 'data', 'themes', `${slug}.json`));
+    assert.ok(Array.isArray(d.promesses) && d.promesses.length >= 2 && d.promesses.length <= 3, slug);
+    d.promesses.forEach((p, k) => {
+      assert.equal(p.relu, true, `${slug} promesse ${k + 1} : relu`);
+      assert.match(p.source?.url || '', /^https:\/\//, `${slug} promesse ${k + 1} : URL du programme`);
+      assert.match(p.source?.consulte || '', /^\d{4}-\d{2}-\d{2}$/, `${slug} promesse ${k + 1} : date de consultation`);
+    });
+  }
   const d = lire(path.join(SITE, 'data', 'themes', 'travail.json'));
-  assert.ok(Array.isArray(d.promesses) && d.promesses.length >= 2 && d.promesses.length <= 3);
-  assert.ok(d.promesses.every((p) => p.relu === false));
-  const pre = generer(d.promesses, { preprod: true }).page('travail');
-  assert.equal(cartes(pre).length, d.promesses.length);
-  assert.equal(blocProm(generer(d.promesses).page('travail')), '');
+  const prod = generer(d.promesses).page('travail');
+  assert.equal(cartes(prod).length, d.promesses.length);
+  assert.ok(!blocProm(prod).includes('À relire'));
 });

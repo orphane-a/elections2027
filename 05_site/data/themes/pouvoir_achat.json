@@ -37,6 +37,46 @@
       "contestee": null
     }
   ],
+  "promesses": [
+    {
+      "texte": "Tripler la prime dite « Macron », sans charges ni impôts.",
+      "source": {"titre": "Programme présidentiel d'Emmanuel Macron « Avec vous », 2022", "url": "https://www.centre-inffo.fr/content/uploads/2022/03/emmanuel-macron-avec-vous-24-pages.pdf", "date": "2022-03-17", "section": "page 13, Atteindre le plein emploi et mieux vivre de son travail", "consulte": "2026-12-18"},
+      "etat": "partielle",
+      "constat": "Loi du 16 août 2022 : prime sans cotisations jusqu'à 3 000 € (6 000 € avec intéressement). L'impôt sur le revenu reste dû dans certains cas.",
+      "preuve": [
+        {"titre": "Service-public.gouv.fr, fiche F35235 « Prime de partage de la valeur »", "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F35235", "consulte": "2026-12-18"},
+        {"titre": "Assemblée nationale, scrutin n° 186 du 3 août 2022", "url": "https://www.assemblee-nationale.fr/dyn/16/scrutins/186", "consulte": "2026-12-18"}
+      ],
+      "vote_lie": "https://www.assemblee-nationale.fr/dyn/16/scrutins/186",
+      "contestee": null,
+      "relu": true
+    },
+    {
+      "texte": "Supprimer la « redevance télé » et garantir l'indépendance de l'audiovisuel public.",
+      "source": {"titre": "Programme présidentiel d'Emmanuel Macron « Avec vous », 2022", "url": "https://www.centre-inffo.fr/content/uploads/2022/03/emmanuel-macron-avec-vous-24-pages.pdf", "date": "2022-03-17", "section": "page 13, Atteindre le plein emploi et mieux vivre de son travail", "consulte": "2026-12-18"},
+      "etat": "realisee",
+      "constat": "La contribution à l'audiovisuel public est supprimée dès 2022 par la loi de finances rectificative n° 2022-1157 du 16 août 2022.",
+      "preuve": [
+        {"titre": "impots.gouv.fr, « La contribution à l'audiovisuel public est supprimée pour tous dès 2022 », 17 août 2022", "url": "https://www.impots.gouv.fr/actualite/la-contribution-laudiovisuel-public-est-supprimee-pour-tous-des-2022", "consulte": "2026-12-18"}
+      ],
+      "vote_lie": null,
+      "contestee": null,
+      "relu": true
+    },
+    {
+      "texte": "Rendre obligatoire un dispositif de partage des profits dans les entreprises qui versent des dividendes.",
+      "source": {"titre": "Programme présidentiel d'Emmanuel Macron « Avec vous », 2022", "url": "https://www.centre-inffo.fr/content/uploads/2022/03/emmanuel-macron-avec-vous-24-pages.pdf", "date": "2022-03-17", "section": "page 13, Atteindre le plein emploi et mieux vivre de son travail", "consulte": "2026-12-18"},
+      "etat": "partielle",
+      "constat": "Loi du 29 novembre 2023 : depuis 2025, à l'essai pour 5 ans, obligation pour les 11 à 49 salariés ayant un bénéfice d'au moins 1 % du CA 3 ans de suite.",
+      "preuve": [
+        {"titre": "Service-public.gouv.fr, partage de la valeur dans les entreprises de 11 à 49 salariés, 17 janvier 2025", "url": "https://www.service-public.gouv.fr/particuliers/actualites/A17993", "consulte": "2026-12-18"},
+        {"titre": "Assemblée nationale, scrutin n° 3009 du 22 novembre 2023", "url": "https://www.assemblee-nationale.fr/dyn/16/scrutins/3009", "consulte": "2026-12-18"}
+      ],
+      "vote_lie": "https://www.assemblee-nationale.fr/dyn/16/scrutins/3009",
+      "contestee": null,
+      "relu": true
+    }
+  ],
   "votes": [
     {
       "titre": "Loi du 16 août 2022 portant mesures d'urgence pour la protection du pouvoir d'achat",

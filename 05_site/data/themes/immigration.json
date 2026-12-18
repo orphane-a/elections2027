@@ -40,6 +40,45 @@
       "contestee": null
     }
   ],
+  "promesses": [
+    {
+      "texte": "Réserver les titres de long séjour à ceux qui réussissent un examen de français et s'insèrent professionnellement.",
+      "source": {"titre": "Programme présidentiel d'Emmanuel Macron « Avec vous », 2022", "url": "https://www.centre-inffo.fr/content/uploads/2022/03/emmanuel-macron-avec-vous-24-pages.pdf", "date": "2022-03-17", "section": "page 19, Mieux maîtriser l'immigration", "consulte": "2026-12-18"},
+      "etat": "partielle",
+      "constat": "Depuis le 1er janvier 2026, niveau A2 exigé pour une 1re carte pluriannuelle et B1 pour une 1re carte de résident. Pas de condition d'emploi.",
+      "preuve": [
+        {"titre": "Service-public.gouv.fr, fiche F34501, justifier de son niveau de français", "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F34501", "consulte": "2026-12-18"}
+      ],
+      "vote_lie": "https://www.assemblee-nationale.fr/dyn/16/scrutins/3213",
+      "contestee": null,
+      "relu": true
+    },
+    {
+      "texte": "Expulser les étrangers qui troublent l'ordre public.",
+      "source": {"titre": "Programme présidentiel d'Emmanuel Macron « Avec vous », 2022", "url": "https://www.centre-inffo.fr/content/uploads/2022/03/emmanuel-macron-avec-vous-24-pages.pdf", "date": "2022-03-17", "section": "page 19, Mieux maîtriser l'immigration", "consulte": "2026-12-18"},
+      "etat": "realisee",
+      "constat": "La loi du 26 janvier 2024 permet d'expulser des étrangers jusque là protégés, s'ils sont condamnés pour des délits punis d'au moins 3 ou 5 ans de prison.",
+      "preuve": [
+        {"titre": "Assemblée nationale, rapport n° 474 de la commission des lois, 23 octobre 2024", "url": "https://questions.assemblee-nationale.fr/dyn/17/rapports/cion_lois/l17b0474_rapport-fond.pdf", "consulte": "2026-12-18"}
+      ],
+      "vote_lie": "https://www.assemblee-nationale.fr/dyn/16/scrutins/3213",
+      "contestee": null,
+      "relu": true
+    },
+    {
+      "texte": "Refondre l'organisation de l'asile pour décider plus rapidement qui est éligible et expulser plus efficacement ceux qui ne le sont pas.",
+      "source": {"titre": "Programme présidentiel d'Emmanuel Macron « Avec vous », 2022", "url": "https://www.centre-inffo.fr/content/uploads/2022/03/emmanuel-macron-avec-vous-24-pages.pdf", "date": "2022-03-17", "section": "page 19, Mieux maîtriser l'immigration", "consulte": "2026-12-18"},
+      "etat": "en_cours",
+      "constat": "Un premier pôle France Asile (préfecture, OFII et Ofpra au même rendez-vous) fonctionne dans le Val-d'Oise depuis mai 2025. Déploiement progressif.",
+      "preuve": [
+        {"titre": "Service-public.gouv.fr, fiche F2232 « Demande d'asile »", "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2232", "consulte": "2026-12-18"},
+        {"titre": "Ofpra, « Step 2 : Introduction », 3 juin 2025", "url": "https://www.ofpra.gouv.fr/en/step-2-introduction", "consulte": "2026-12-18"}
+      ],
+      "vote_lie": "https://www.assemblee-nationale.fr/dyn/16/scrutins/3213",
+      "contestee": null,
+      "relu": true
+    }
+  ],
   "votes": [
     {
       "titre": "Loi du 26 janvier 2024 pour contrôler l'immigration, améliorer l'intégration",

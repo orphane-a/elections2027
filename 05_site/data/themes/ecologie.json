@@ -33,6 +33,47 @@
       "contestee": null
     }
   ],
+  "promesses": [
+    {
+      "texte": "Poursuivre la construction de 6 premières centrales nucléaires de nouvelle génération.",
+      "source": {"titre": "Programme présidentiel d'Emmanuel Macron « Avec vous », 2022", "url": "https://www.centre-inffo.fr/content/uploads/2022/03/emmanuel-macron-avec-vous-24-pages.pdf", "date": "2022-03-17", "section": "page 15, Planifier la transition écologique", "consulte": "2026-12-18"},
+      "etat": "en_cours",
+      "constat": "Loi d'accélération du nucléaire du 22 juin 2023. Le 31 mars 2026, l'État annonce une décision finale d'investissement sur 6 EPR2 d'ici fin 2026.",
+      "preuve": [
+        {"titre": "Assemblée nationale, mission sur l'application de la loi du 22 juin 2023 relative à l'accélération du nucléaire", "url": "https://www.assemblee-nationale.fr/dyn/16/organes/comper/affaires-economiques/miseval/application-loi-acceleration-nouvelles-installations-nucleaires", "consulte": "2026-12-18"},
+        {"titre": "Ministère de l'Économie, communiqué n° 510 du 31 mars 2026, « Nouveau nucléaire français »", "url": "https://presse.economie.gouv.fr/nouveau-nucleaire-francais-une-nouvelle-etape-engagee-au-service-dune-energie-made-in-eu-plus-abondante-decarbonee-et-competitive/", "consulte": "2026-12-18"}
+      ],
+      "vote_lie": "https://www.assemblee-nationale.fr/dyn/16/scrutins/1533",
+      "contestee": null,
+      "relu": true
+    },
+    {
+      "texte": "Implanter 50 parcs éoliens en mer d'ici 2050.",
+      "source": {"titre": "Programme présidentiel d'Emmanuel Macron « Avec vous », 2022", "url": "https://www.centre-inffo.fr/content/uploads/2022/03/emmanuel-macron-avec-vous-24-pages.pdf", "date": "2022-03-17", "section": "page 15, Planifier la transition écologique", "consulte": "2026-12-18"},
+      "etat": "en_cours",
+      "constat": "2,3 GW d'éolien en mer raccordés au 30 juin 2026. La programmation de l'énergie 2026-2035 vise 15 GW en 2035 et 45 GW en 2050.",
+      "preuve": [
+        {"titre": "Ministère de la Transition écologique (SDES), tableau de bord éolien, 2e trimestre 2026", "url": "https://www.statistiques.developpement-durable.gouv.fr/tableau-de-bord-eolien-deuxieme-trimestre-2026", "consulte": "2026-12-18"},
+        {"titre": "Ministère de la Transition écologique, « Éolien en mer », mis à jour le 29 juin 2026", "url": "https://www.ecologie.gouv.fr/politiques-publiques/eolien-mer", "consulte": "2026-12-18"}
+      ],
+      "vote_lie": null,
+      "contestee": null,
+      "relu": true
+    },
+    {
+      "texte": "Mettre en œuvre une taxe carbone aux frontières de l'Europe pour éviter la concurrence déloyale.",
+      "source": {"titre": "Programme présidentiel d'Emmanuel Macron « Avec vous », 2022", "url": "https://www.centre-inffo.fr/content/uploads/2022/03/emmanuel-macron-avec-vous-24-pages.pdf", "date": "2022-03-17", "section": "page 15, Planifier la transition écologique", "consulte": "2026-12-18"},
+      "etat": "realisee",
+      "constat": "Le mécanisme européen d'ajustement carbone aux frontières (règlement UE 2023/956) s'applique pleinement depuis le 1er janvier 2026.",
+      "preuve": [
+        {"titre": "Ministère de la Transition écologique, « Mécanisme d'ajustement carbone aux frontières », 19 janvier 2026", "url": "https://www.ecologie.gouv.fr/politiques-publiques/mecanisme-dajustement-carbone-aux-frontieres-macf", "consulte": "2026-12-18"},
+        {"titre": "Douane, entrée en vigueur définitive du MACF, 23 décembre 2025", "url": "https://www.douane.gouv.fr/actualites/rappel-sur-lentree-en-vigueur-definitive-du-mecanisme-dajustement-carbone-aux-frontieres", "consulte": "2026-12-18"}
+      ],
+      "vote_lie": null,
+      "contestee": null,
+      "relu": true
+    }
+  ],
   "votes": [
     {
       "titre": "Loi du 10 mars 2023 relative à l'accélération de la production d'énergies renouvelables",

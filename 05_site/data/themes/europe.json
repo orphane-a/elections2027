@@ -33,6 +33,45 @@
       "contestee": null
     }
   ],
+  "promesses": [
+    {
+      "texte": "Poursuivre l'objectif de 2 % du PIB en dépenses militaires.",
+      "source": {"titre": "Programme présidentiel d'Emmanuel Macron « Avec vous », 2022", "url": "https://www.centre-inffo.fr/content/uploads/2022/03/emmanuel-macron-avec-vous-24-pages.pdf", "date": "2022-03-17", "section": "page 23, Continuer à renforcer notre armée", "consulte": "2026-12-18"},
+      "etat": "realisee",
+      "constat": "La loi du 16 août 2026 actualisant la programmation militaire part de 2 % du PIB en 2025 et vise au moins 2,7 % en 2030.",
+      "preuve": [
+        {"titre": "Assemblée nationale, dossier législatif de la loi actualisant la programmation militaire 2024-2030", "url": "https://www.assemblee-nationale.fr/dyn/17/dossiers/PJL_actualisation_loi_programmation_militaire_annees_2024_2030_diverses_dispositions_defense", "consulte": "2026-12-18"},
+        {"titre": "Assemblée nationale, projet de loi n° 2920, article 1er", "url": "https://www.assemblee-nationale.fr/dyn/opendata/PRJLANR5L17B2920.html", "consulte": "2026-12-18"}
+      ],
+      "vote_lie": "https://www.assemblee-nationale.fr/dyn/17/scrutins/7905",
+      "contestee": null,
+      "relu": true
+    },
+    {
+      "texte": "Doubler le nombre de réservistes opérationnels dans nos armées d'ici 2027.",
+      "source": {"titre": "Programme présidentiel d'Emmanuel Macron « Avec vous », 2022", "url": "https://www.centre-inffo.fr/content/uploads/2022/03/emmanuel-macron-avec-vous-24-pages.pdf", "date": "2022-03-17", "section": "page 23, Continuer à renforcer notre armée", "consulte": "2026-12-18"},
+      "etat": "partielle",
+      "constat": "Environ 48 600 réservistes au 31 octobre 2025. La programmation militaire 2024-2030 fixe l'objectif de 80 000 en 2030.",
+      "preuve": [
+        {"titre": "Assemblée nationale, commission de la défense, compte rendu n° 22 du 3 décembre 2025", "url": "https://www.assemblee-nationale.fr/dyn/opendata/CRCANR5L17S2026PO59046N022.html", "consulte": "2026-12-18"}
+      ],
+      "vote_lie": "https://www.assemblee-nationale.fr/dyn/16/scrutins/2256",
+      "contestee": null,
+      "relu": true
+    },
+    {
+      "texte": "Livrer plus de 60 chasseurs Rafale supplémentaires d'ici 2030.",
+      "source": {"titre": "Programme présidentiel d'Emmanuel Macron « Avec vous », 2022", "url": "https://www.centre-inffo.fr/content/uploads/2022/03/emmanuel-macron-avec-vous-24-pages.pdf", "date": "2022-03-17", "section": "page 23, Continuer à renforcer notre armée", "consulte": "2026-12-18"},
+      "etat": "en_cours",
+      "constat": "Programmation militaire actualisée en 2026 : 105 Rafale de l'armée de l'Air fin 2024, 137 visés fin 2030. 41 Rafale Marine fin 2024 comme fin 2030.",
+      "preuve": [
+        {"titre": "Assemblée nationale, projet de loi n° 2920, rapport annexé (tableau des capacités)", "url": "https://www.assemblee-nationale.fr/dyn/opendata/PRJLANR5L17B2920.html", "consulte": "2026-12-18"}
+      ],
+      "vote_lie": "https://www.assemblee-nationale.fr/dyn/17/scrutins/7905",
+      "contestee": null,
+      "relu": true
+    }
+  ],
   "votes": [
     {
       "titre": "Loi du 1er août 2023 relative à la programmation militaire pour les années 2024 à 2030",
