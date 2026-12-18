@@ -2,7 +2,7 @@
 
 Thème : Santé
 Candidat : Natacha Polony (Sans parti (campagne « Natacha Polony 2027 », démarche « Nous sommes la France »))
-Date de mise à jour : 2026-12-11
+Date de mise à jour : 2026-12-17
 Niveau de confiance des sources : Bon
 Fichier généré par 05_site/build.mjs.
 
@@ -14,3 +14,6 @@ Fichier généré par 05_site/build.mjs.
 2. Déployer 20 000 médecins dans les déserts médicaux grâce à un service territorial obligatoire de trois ans pour les nouveaux médecins.
    Chiffrage : Mesure non chiffrée par le parti
    Source : Natacha Polony 2027, « Le projet : les 15 mesures », mesure 12, s.d., https://www.npolony.fr/projet/mesures (consulté le 2026-12-11)
+3. Ouvrir 4 000 places de plus par an en études de médecine et payer les internes 2 500 à 3 000 € nets par mois.
+   Chiffrage : Mesure non chiffrée par le parti
+   Source : Natacha Polony 2027, « Le projet : les 15 mesures », mesure 12, s.d., https://www.npolony.fr/projet/mesures (consulté le 2026-12-17)

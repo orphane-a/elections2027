@@ -1,6 +1,6 @@
 {
   "id": "asselineau_francois",
-  "date_verif": "2026-12-11",
+  "date_verif": "2026-12-17",
   "programme_publie": false,
   "themes": {
     "education": [],
@@ -11,7 +11,26 @@
     "logement": [],
     "securite": [],
     "immigration": [],
-    "institutions": [],
+    "institutions": [
+      {
+        "texte": "Supprimer les grandes régions créées en 2015 et leurs 1 758 conseillers régionaux, et transférer leurs compétences aux départements et à l'État.",
+        "sous_theme": "État et collectivités",
+        "chiffrage": "Économie annoncée : environ 5 milliards d'euros par an",
+        "source": { "titre": "UPR, François Asselineau invité de Richard de Seze sur Radio Courtoisie, encadré « Que propose François Asselineau dans son programme de Libération nationale pour 2027 ? »", "url": "https://upr.fr/medias/francois-asselineau-invite-de-richard-de-seze-sur-radio-courtoisie-09-12-2026", "date": "2026-12-09", "type": "site", "consulte": "2026-12-17" }
+      },
+      {
+        "texte": "Réduire de moitié, par référendum, le nombre de conseillers départementaux et revenir sur le scrutin binominal paritaire par canton créé en 2015.",
+        "sous_theme": "État et collectivités",
+        "chiffrage": null,
+        "source": { "titre": "UPR, François Asselineau invité de Richard de Seze sur Radio Courtoisie, encadré « Que propose François Asselineau dans son programme de Libération nationale pour 2027 ? »", "url": "https://upr.fr/medias/francois-asselineau-invite-de-richard-de-seze-sur-radio-courtoisie-09-12-2026", "date": "2026-12-09", "type": "site", "consulte": "2026-12-17" }
+      },
+      {
+        "texte": "Abroger les dispositions des lois NOTRe et MAPTAM qui imposent le regroupement des communes en grandes intercommunalités et métropoles.",
+        "sous_theme": "État et collectivités",
+        "chiffrage": null,
+        "source": { "titre": "UPR, François Asselineau invité de Richard de Seze sur Radio Courtoisie, encadré « Que propose François Asselineau dans son programme de Libération nationale pour 2027 ? »", "url": "https://upr.fr/medias/francois-asselineau-invite-de-richard-de-seze-sur-radio-courtoisie-09-12-2026", "date": "2026-12-09", "type": "site", "consulte": "2026-12-17" }
+      }
+    ],
     "europe": [
       {
         "texte": "Faire sortir la France de l'Union européenne, de l'euro et de l'OTAN.",

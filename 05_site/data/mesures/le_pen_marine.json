@@ -1,6 +1,6 @@
 {
   "id": "le_pen_marine",
-  "date_verif": "2026-12-11",
+  "date_verif": "2026-12-17",
   "programme_publie": false,
   "themes": {
     "education": [
@@ -83,7 +83,14 @@
         "source": { "titre": "LCP, Permis de conduire gratuit, exonération d'impôt jusqu'à 30 ans... Comment le RN veut convaincre les jeunes", "url": "https://lcp.fr/actualites/permis-de-conduire-gratuit-exoneration-d-impot-jusqu-a-30-ans-comment-le-rn-veut", "date": "2026-10-06", "type": "presse", "consulte": "2026-11-09" }
       }
     ],
-    "sante": [],
+    "sante": [
+      {
+        "texte": "Créer un second pôle hospitalier à Mayotte et moderniser le centre hospitalier de Mayotte (CHM).",
+        "sous_theme": "Hôpital",
+        "chiffrage": null,
+        "source": { "titre": "Discours de Marine Le Pen à Bouéni (Mayotte)", "url": "https://www.marinelepen.com/actualites/discours-de-marine-a", "date": "2026-12-13", "type": "site", "consulte": "2026-12-17" }
+      }
+    ],
     "logement": [
       {
         "texte": "Donner aux Français la priorité d'accès au logement social.",

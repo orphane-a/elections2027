@@ -1,6 +1,6 @@
 {
   "id": "polony_natacha",
-  "date_verif": "2026-12-11",
+  "date_verif": "2026-12-17",
   "programme_publie": false,
   "themes": {
     "education": [
@@ -83,6 +83,12 @@
         "sous_theme": "Accès aux soins",
         "chiffrage": null,
         "source": { "titre": "Natacha Polony 2027, « Le projet : les 15 mesures », mesure 12", "url": "https://www.npolony.fr/projet/mesures", "date": null, "type": "site", "consulte": "2026-12-11" }
+      },
+      {
+        "texte": "Ouvrir 4 000 places de plus par an en études de médecine et payer les internes 2 500 à 3 000 € nets par mois.",
+        "sous_theme": "Accès aux soins",
+        "chiffrage": null,
+        "source": { "titre": "Natacha Polony 2027, « Le projet : les 15 mesures », mesure 12", "url": "https://www.npolony.fr/projet/mesures", "date": null, "type": "site", "consulte": "2026-12-17" }
       }
     ],
     "logement": [
@@ -105,6 +111,12 @@
         "sous_theme": "Justice",
         "chiffrage": null,
         "source": { "titre": "Natacha Polony 2027, « Le projet : les 15 mesures », mesure 15", "url": "https://www.npolony.fr/projet/mesures", "date": null, "type": "site", "consulte": "2026-12-11" }
+      },
+      {
+        "texte": "Créer une ordonnance de sûreté de l'enfant, délivrée sous 24 heures, et interdire aux personnes condamnées de travailler au contact d'enfants.",
+        "sous_theme": "Justice",
+        "chiffrage": null,
+        "source": { "titre": "Natacha Polony 2027, « Le projet : les 15 mesures », mesure 15", "url": "https://www.npolony.fr/projet/mesures", "date": null, "type": "site", "consulte": "2026-12-17" }
       }
     ],
     "immigration": [

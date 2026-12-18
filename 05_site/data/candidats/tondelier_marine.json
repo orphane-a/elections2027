@@ -6,8 +6,8 @@
   "parti_sigle": "LE",
   "groupe_an": "ECO",
   "groupe_an_note": null,
-  "statut": "Désignée",
-  "statut_detail": "Désignée par les adhérents des Écologistes (86 %) le 8 décembre 2025, puis candidature autonome validée en juillet 2026. Le 30 novembre 2026, LFI et Les Écologistes annoncent un projet d'accord : s'il est approuvé par le vote des adhérents du 10 au 13 décembre 2026, elle renoncera à sa candidature pour soutenir Jean-Luc Mélenchon. Elle reste candidate d'ici là.",
+  "statut": "Retirée",
+  "statut_detail": "Désignée par les adhérents des Écologistes (86 %) le 8 décembre 2025, puis candidature autonome validée en juillet 2026. Le 13 décembre 2026, les adhérents approuvent à 67 % des suffrages exprimés l’accord de coalition avec LFI : elle retire sa candidature et soutient Jean-Luc Mélenchon.",
   "a_verifier": false,
   "date_declaration": "2025-12-08",
   "site_campagne": "https://www.pourlecologie.fr/",
@@ -19,8 +19,11 @@
     { "titre": "LCP, liste des candidats déjà en lice", "url": "https://lcp.fr/actualites/presidentielle-2027-la-liste-des-candidats-deja-en-lice-et-des-pretendants-436373", "date": "2026-10-14", "consulte": "2026-11-09" },
     { "titre": "Les Écologistes, page Projet 2027", "url": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027", "date": "2026-07-01", "consulte": "2026-11-09" },
     { "titre": "Reporterre, Marine Tondelier prête à rallier Jean-Luc Mélenchon", "url": "https://reporterre.net/Marine-Tondelier-prete-a-rallier-Jean-Luc-Melenchon-de-nombreux-soutiens-et-quelques", "date": "2026-11-20", "consulte": "2026-11-20" },
-    { "titre": "France 24, Accord LFI-Les Écologistes : les concessions sur l'international seront-elles respectées ?", "url": "https://www.france24.com/fr/france/20261201-presidentielle-2027-accord-la-france-insoumise-les-ecologistes-doutes-concessions-jean-luc-melenchon-personnellement-engage-marine-tondelier", "date": "2026-12-01", "consulte": "2026-12-03" }
+    { "titre": "France 24, Accord LFI-Les Écologistes : les concessions sur l'international seront-elles respectées ?", "url": "https://www.france24.com/fr/france/20261201-presidentielle-2027-accord-la-france-insoumise-les-ecologistes-doutes-concessions-jean-luc-melenchon-personnellement-engage-marine-tondelier", "date": "2026-12-01", "consulte": "2026-12-03" },
+    { "titre": "Euronews, Présidentielle 2027 : les Écologistes se rangent derrière Mélenchon", "url": "https://fr.euronews.com/2026/12/13/presidentielle-2027-les-ecologistes-se-rangent-derriere-melenchon", "date": "2026-12-13", "consulte": "2026-12-17" },
+    { "titre": "Sud Radio, Présidentielle 2027 : les Écologistes choisissent de se rallier à Jean-Luc Mélenchon", "url": "https://www.sudradio.fr/politique/presidentielle-2027-les-ecologistes-choisissent-de-se-rallier-a-jean-luc-melenchon", "date": "2026-12-13", "consulte": "2026-12-17" },
+    { "titre": "franceinfo, direct du 13 décembre 2026 : les militants écologistes votent pour ou contre l’accord de coalition", "url": "https://www.franceinfo.fr/elections/direct-presidentielle-2027-les-militants-ecologistes-votent-pour-ou-contre-l-accord-de-coalition-et-le-soutien-a-jean-luc-melenchon_8327415.html", "date": "2026-12-13", "consulte": "2026-12-17" }
   ],
   "confiance": "Bon",
-  "date_maj": "2026-12-11"
+  "date_maj": "2026-12-17"
 }

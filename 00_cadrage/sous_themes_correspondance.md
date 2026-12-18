@@ -405,3 +405,13 @@ Nouvelles mesures arrivées sur la branche principale pendant le développement 
 | Schengen | Europe et international | Union européenne | 1 |
 | Énergie | Europe et international | Commerce et économie | 1 |
 | PAC | Europe et international | Commerce et économie | 2 |
+
+## Mesures ajoutées par la mise à jour du 17 décembre 2026
+
+Nouvelles mesures arrivées sur la branche principale avant la mise en production du ticket, rangées avec la même règle.
+
+| Ancien libellé | Thème | Nouveau sous thème | Mesures |
+| --- | --- | --- | --- |
+| Décentralisation | Institutions et démocratie | État et collectivités | 3 |
+| Loyers et location | Logement | Location et loyers | 1 |
+| Déserts médicaux | Santé | Accès aux soins | 1 |

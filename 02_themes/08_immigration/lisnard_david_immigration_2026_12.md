@@ -2,7 +2,7 @@
 
 Thème : Immigration et intégration
 Candidat : David Lisnard (Nouvelle Énergie)
-Date de mise à jour : 2026-12-11
+Date de mise à jour : 2026-12-17
 Niveau de confiance des sources : Bon
 Fichier généré par 05_site/build.mjs.
 
