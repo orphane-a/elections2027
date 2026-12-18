@@ -25,7 +25,7 @@
       titre: 'Je cherche un candidat sur un thème', minutes: 4,
       consigne: function (t) { return 'Imaginez que vous voulez savoir ce que propose ' + t.c[0] + ' sur le thème ' + t.t + '. Retrouvez sa proposition principale sur ce sujet, puis vérifiez d\'où vient l\'information.'; },
       taches: [
-        { id: 'T1', texte: function (t) { return 'Trouvez la proposition principale de ' + t.c[0] + ' sur le thème ' + t.t + '.'; } },
+        { id: 'T1', texte: function (t) { return 'Trouvez la proposition principale de ' + t.c[0] + ' sur le thème ' + t.t + ' : cliquez sur une des mesures phares de ' + t.c[0] + ' pour l\'ouvrir.'; } },
         { id: 'T2', texte: function () { return 'Ouvrez la source de cette mesure.'; } },
       ],
       questions: [
@@ -41,9 +41,9 @@
       titre: 'Je compare deux candidats', minutes: 5,
       consigne: function (t) { return 'Un proche pense que ' + t.c[0] + ' et ' + t.c[1] + ' proposent à peu près la même chose sur le thème ' + t.t + '. Trouvez une différence importante entre eux, puis regardez l\'étiquette affichée sous une de leurs mesures.'; },
       taches: [
-        { id: 'T1', texte: function (t) { return 'Affichez les propositions de ' + t.c[0] + ' et de ' + t.c[1] + ' sur le thème ' + t.t + '.'; } },
+        { id: 'T1', texte: function (t) { return 'Affichez les propositions de ' + t.c[0] + ' et de ' + t.c[1] + ' sur le thème ' + t.t + ' : cliquez sur une des mesures phares de chacun.'; } },
         { id: 'T2', texte: function () { return 'Écrivez avec vos mots une différence importante entre eux.'; }, champ: { cle: 's2_t2_difference', label: 'Une différence importante', long: true } },
-        { id: 'T3', texte: function (t) { return 'Ouvrez une mesure de ' + t.c[0] + ' ou de ' + t.c[1] + ' et regardez l\'étiquette affichée dessous : on vous demandera ensuite ce qu\'elle veut dire.'; } },
+        { id: 'T3', texte: function (t) { return 'Cliquez sur une des mesures phares de ' + t.c[0] + ' ou de ' + t.c[1] + ' et regardez l\'étiquette affichée dessous : on vous demandera ensuite ce qu\'elle veut dire.'; } },
       ],
       questions: [
         'Sur une échelle de 1 (très difficile) à 5 (très facile), comment était cette comparaison ?',
