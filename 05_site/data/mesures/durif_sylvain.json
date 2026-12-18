@@ -6,7 +6,7 @@
     "education": [
       {
         "texte": "Mettre en place une « éducation consciente ».",
-        "sous_theme": "Pédagogie",
+        "sous_theme": "École",
         "chiffrage": null,
         "source": {
           "titre": "Programme « Zéro Défaut » de Sylvain-Pierre Durif (PDF), page 8",
@@ -18,7 +18,7 @@
       },
       {
         "texte": "Enseigner une « science cosmique » à l'école.",
-        "sous_theme": "Programmes",
+        "sous_theme": "École",
         "chiffrage": null,
         "source": {
           "titre": "Programme « Zéro Défaut » de Sylvain-Pierre Durif (PDF), page 9",
@@ -32,7 +32,7 @@
     "ecologie": [
       {
         "texte": "Interdire les OGM.",
-        "sous_theme": "Agriculture",
+        "sous_theme": "Agriculture et alimentation",
         "chiffrage": null,
         "source": {
           "titre": "Programme « Zéro Défaut » de Sylvain-Pierre Durif (PDF), page 8",
@@ -44,7 +44,7 @@
       },
       {
         "texte": "Interdire la déforestation.",
-        "sous_theme": "Forêts",
+        "sous_theme": "Climat et biodiversité",
         "chiffrage": null,
         "source": {
           "titre": "Programme « Zéro Défaut » de Sylvain-Pierre Durif (PDF), page 9",
@@ -70,7 +70,7 @@
     "pouvoir_achat": [
       {
         "texte": "Supprimer la fiscalité.",
-        "sous_theme": "Impôts",
+        "sous_theme": "Impôts et taxes",
         "chiffrage": null,
         "source": {
           "titre": "Programme « Zéro Défaut » de Sylvain-Pierre Durif (PDF), page 8",
@@ -82,7 +82,7 @@
       },
       {
         "texte": "Effacer les dettes.",
-        "sous_theme": "Endettement",
+        "sous_theme": "Aides et prestations sociales",
         "chiffrage": null,
         "source": {
           "titre": "Programme « Zéro Défaut » de Sylvain-Pierre Durif (PDF), page 8",
@@ -94,7 +94,7 @@
       },
       {
         "texte": "Supprimer la précarité.",
-        "sous_theme": "Pauvreté",
+        "sous_theme": "Aides et prestations sociales",
         "chiffrage": null,
         "source": {
           "titre": "Programme « Zéro Défaut » de Sylvain-Pierre Durif (PDF), page 8",
@@ -121,7 +121,7 @@
       },
       {
         "texte": "Remplacer les médicaments par des produits naturels.",
-        "sous_theme": "Médicament",
+        "sous_theme": "Assurance maladie et médicaments",
         "chiffrage": null,
         "source": {
           "titre": "Programme « Zéro Défaut » de Sylvain-Pierre Durif (PDF), page 8",
@@ -136,7 +136,7 @@
     "securite": [
       {
         "texte": "Supprimer les prisons.",
-        "sous_theme": "Justice pénale",
+        "sous_theme": "Prisons",
         "chiffrage": null,
         "source": {
           "titre": "Programme « Zéro Défaut » de Sylvain-Pierre Durif (PDF), page 8",
@@ -148,7 +148,7 @@
       },
       {
         "texte": "Retirer les stupéfiants de la circulation.",
-        "sous_theme": "Drogues",
+        "sous_theme": "Délinquance et trafics",
         "chiffrage": null,
         "source": {
           "titre": "Programme « Zéro Défaut » de Sylvain-Pierre Durif (PDF), page 8",
@@ -160,7 +160,7 @@
       },
       {
         "texte": "Retirer l'alcool de la circulation.",
-        "sous_theme": "Addictions",
+        "sous_theme": "Délinquance et trafics",
         "chiffrage": null,
         "source": {
           "titre": "Programme « Zéro Défaut » de Sylvain-Pierre Durif (PDF), page 8",
@@ -174,7 +174,7 @@
     "immigration": [
       {
         "texte": "Supprimer les frontières.",
-        "sous_theme": "Frontières",
+        "sous_theme": "Frontières et éloignements",
         "chiffrage": null,
         "source": {
           "titre": "Programme « Zéro Défaut » de Sylvain-Pierre Durif (PDF), page 8",
@@ -188,7 +188,7 @@
     "institutions": [
       {
         "texte": "Organiser une transition vers une monarchie, le « Royaume de France ».",
-        "sous_theme": "Régime politique",
+        "sous_theme": "Constitution et élections",
         "chiffrage": null,
         "source": {
           "titre": "Site elvita2027.com",
@@ -200,7 +200,7 @@
       },
       {
         "texte": "Retirer l'immunité, sans préciser de qui.",
-        "sous_theme": "Élus",
+        "sous_theme": "Éthique et transparence",
         "chiffrage": null,
         "source": {
           "titre": "Programme « Zéro Défaut » de Sylvain-Pierre Durif (PDF), page 8",
@@ -212,7 +212,7 @@
       },
       {
         "texte": "Simplifier l'administration.",
-        "sous_theme": "État",
+        "sous_theme": "État et collectivités",
         "chiffrage": null,
         "source": {
           "titre": "Programme « Zéro Défaut » de Sylvain-Pierre Durif (PDF), page 8",

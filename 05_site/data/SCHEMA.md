@@ -61,6 +61,7 @@ Identifiants des groupes à l'Assemblée nationale (clé `groupe_an` et clés de
 }
 ```
 - 3 mesures maximum par thème. Les 10 clés de thème sont toujours présentes ; un tableau vide = « non communiqué ».
+- `sous_theme` : exactement un libellé de `sous_themes` du fichier du thème (`data/themes/<slug>.json`), recopié à l'identique, accents compris. On choisit toujours dans cette liste, sans jamais en créer un nouveau. Si la mesure touche deux sous thèmes, on retient celui qui décrit l'effet principal annoncé par le candidat (règle et exemples dans `00_cadrage/sous_themes_correspondance.md`). Si aucun ne convient, on prend le plus proche et on le signale à Anne. La génération du site refuse un sous thème vide ou hors liste (« Points à vérifier » et test en échec).
 - `chiffrage: null` (ou un texte sans aucun nombre) → le site affiche l'étiquette « Mesure non chiffrée par le parti » (même forme que les niveaux, mais ce n'est pas un niveau).
 - Sources acceptées, par ordre de priorité : programme officiel, site de campagne, déclaration publique datée (interview, discours, tribune) rapportée par un média identifié. Pas de mesure prêtée au candidat par un tiers, pas de rumeur.
 - Une mesure annoncée pour la campagne 2027 (ou depuis la déclaration de candidature). Les programmes de 2022 ne comptent pas.
@@ -72,7 +73,7 @@ Identifiants des groupes à l'Assemblée nationale (clé `groupe_an` et clés de
   "slug": "education",
   "date_maj": "2026-11-09",
   "en_bref": "2 ou 3 phrases, 60 mots max : l'enjeu du thème, sans jugement.",
-  "sous_themes": ["École", "Enseignants", "Enseignement supérieur"],
+  "sous_themes": ["École", "Enseignants", "Orientation et formation professionnelle", "Enseignement supérieur et recherche"],
   "faits": [
     {
       "date": "2023-09",
@@ -95,6 +96,7 @@ Identifiants des groupes à l'Assemblée nationale (clé `groupe_an` et clés de
   "liens": [ { "titre": "...", "url": "https://...", "type": "PDF|Site officiel|Site externe" } ]
 }
 ```
+- `sous_themes` : liste fermée de 2 à 4 sous thèmes, libellés courts (5 mots au plus), sans jugement, les mêmes pour tous les candidats. L'ordre de la liste est l'ordre des boutons du filtre. Elle ne change qu'avec l'accord d'Anne, et `00_cadrage/themes.md` est mis à jour en même temps.
 - `faits` : 3 à 5. `contestee` : `null` ou `{ "objet": "objet du désaccord en une phrase", "source_retenue": "organisme", "autre": { "titre": "...", "url": "https://..." } }`.
 - `votes` : 2 ou 3 grandes lois du thème votées pendant le mandat 2022-2027. Position = position majoritaire du groupe lors du scrutin public final à l'Assemblée (`pour|contre|abstention|partage`), `partage` si le groupe s'est divisé sans majorité (décompte dans `phrase`), `null` si le groupe n'existait pas lors de cette législature. Vérifiée sur la page du scrutin (assemblee-nationale.fr, onglet analyse par groupe). Si la page n'est pas vérifiable, ne pas inclure la loi.
 - `liens` : 5 à 10 liens « pour aller plus loin ».

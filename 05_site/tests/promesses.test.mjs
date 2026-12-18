@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { copierSite, lire, ecrire } from './outils.mjs';
+import { copierSite, lire, ecrire, SITE } from './outils.mjs';
 
 const dossiers = [];
 after(() => dossiers.forEach((d) => fs.rmSync(d, { recursive: true, force: true })));
@@ -259,7 +259,7 @@ test('méthode : parti sortant, source des promesses, définition de chaque éta
 });
 
 test('style : pastilles neutres (ni vert ni rouge), cartes en une colonne et liens empilés sur téléphone, liens de 44 px', () => {
-  const css = fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'src', 'style.css'), 'utf8');
+  const css = fs.readFileSync(path.join(SITE, 'src', 'style.css'), 'utf8');
   const etat = css.match(/\.pcarte \.etat\{[^}]*\}/)[0];
   assert.match(etat, /background:#EEF0F3/);
   assert.match(etat, /border:1\.5px solid #6B7788/);
@@ -271,7 +271,7 @@ test('style : pastilles neutres (ni vert ni rouge), cartes en une colonne et lie
 });
 
 test('données de démonstration : Travail et emploi en brouillon, visibles seulement en préproduction', () => {
-  const d = lire(path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'data', 'themes', 'travail.json'));
+  const d = lire(path.join(SITE, 'data', 'themes', 'travail.json'));
   assert.ok(Array.isArray(d.promesses) && d.promesses.length >= 2 && d.promesses.length <= 3);
   assert.ok(d.promesses.every((p) => p.relu === false));
   const pre = generer(d.promesses, { preprod: true }).page('travail');

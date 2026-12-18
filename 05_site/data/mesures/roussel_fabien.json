@@ -6,7 +6,7 @@
     "education": [
       {
         "texte": "Abroger Parcoursup et la réforme du bac de 2019, et supprimer le contrôle continu au bac.",
-        "sous_theme": "Lycée et orientation",
+        "sous_theme": "Orientation et formation professionnelle",
         "chiffrage": null,
         "source": { "titre": "franceinfo, Fabien Roussel propose la mise en place de 60 000 « policiers, gendarmes et douaniers » de proximité (opération « Nos services publics »)", "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-fabien-roussel-propose-la-mise-en-place-de-60-000-policiers-gendarmes-et-douaniers-de-proximite_8279156.html", "date": "2026-11-12", "type": "declaration", "consulte": "2026-11-26" }
       },
@@ -26,7 +26,7 @@
     "ecologie": [
       {
         "texte": "Installer 2 millions de pompes à chaleur par an dans les logements.",
-        "sous_theme": "Rénovation",
+        "sous_theme": "Énergie",
         "chiffrage": null,
         "source": { "titre": "Discours de Fabien Roussel à l'université d'été du PCF", "url": "https://www.pcf.fr/ue_26_discours_fr", "date": "2026-08-26", "type": "declaration", "consulte": "2026-11-09" }
       },
@@ -46,19 +46,19 @@
     "pouvoir_achat": [
       {
         "texte": "Porter le SMIC à 2 200 € brut par mois, soit environ 1 700 € net.",
-        "sous_theme": "Salaires",
+        "sous_theme": "Salaires et revenus",
         "chiffrage": null,
         "source": { "titre": "Le « 8h30 franceinfo » de Fabien Roussel", "url": "https://www.franceinfo.fr/replay-radio/8h30-fauvelle-dely/mobilisations-sociales-colere-des-lyceens-presidentielle-le-8h30-franceinfo-de-fabien-roussel_8244898.html", "date": "2026-11-03", "type": "declaration", "consulte": "2026-11-09" }
       },
       {
         "texte": "Indexer tous les salaires sur l'inflation en rétablissant l'échelle mobile des salaires.",
-        "sous_theme": "Salaires",
+        "sous_theme": "Salaires et revenus",
         "chiffrage": null,
         "source": { "titre": "franceinfo, Fabien Roussel souhaite « l'augmentation généralisée des salaires »", "url": "https://www.franceinfo.fr/replay-magazine/franceinfo/avant-le-20h/revalorisation-du-smic-fabien-roussel-souhaite-l-augmentation-generalisee-des-salaires_8273774.html", "date": "2026-11-08", "type": "declaration", "consulte": "2026-11-09" }
       },
       {
         "texte": "Exonérer de droits de succession les héritages de moins de 200 000 € et taxer davantage les héritages les plus élevés.",
-        "sous_theme": "Fiscalité",
+        "sous_theme": "Impôts et taxes",
         "chiffrage": null,
         "source": { "titre": "Discours de Fabien Roussel à la Fête de l'Humanité 2026", "url": "https://www.pcf.fr/fete_de_lhumanite_2026_discours_de_fabien_roussel", "date": "2026-09-15", "type": "declaration", "consulte": "2026-11-09" }
       }
@@ -78,7 +78,7 @@
       },
       {
         "texte": "Doubler la part de l'industrie dans le produit intérieur brut (PIB).",
-        "sous_theme": "Industrie",
+        "sous_theme": "Entreprises et industrie",
         "chiffrage": null,
         "source": { "titre": "France 24, déclaration de candidature de Fabien Roussel sur TF1", "url": "https://www.france24.com/fr/france/20260906-pr%C3%A9sidentielle-2027-fabien-roussel-officialise-sa-candidature-avec-le-pcf", "date": "2026-09-06", "type": "presse", "consulte": "2026-11-09" }
       }
@@ -92,7 +92,7 @@
       },
       {
         "texte": "Faire prendre en charge par la Sécurité sociale 100 % des soins prescrits.",
-        "sous_theme": "Remboursement",
+        "sous_theme": "Assurance maladie et médicaments",
         "chiffrage": null,
         "source": { "titre": "Fabien Roussel 2027, Nos propositions", "url": "https://www.fabienroussel2027.fr/pages/1rwsiNi7SAI0XvTGq0MO4N/nos-propositions", "date": null, "type": "site", "consulte": "2026-12-03" }
       }
@@ -100,19 +100,19 @@
     "logement": [
       {
         "texte": "Construire un million de logements sociaux en cinq ans, soit 200 000 par an.",
-        "sous_theme": "Logement social",
+        "sous_theme": "Construction et logement social",
         "chiffrage": "Coût annoncé : 15 Md€ par an d'aides à la pierre",
         "source": { "titre": "Journal de l'Agence, les propositions de Fabien Roussel pour relancer le logement (congrès HLM du 22 septembre 2026)", "url": "https://www.journaldelagence.com/1414457-presidentielle-2027-les-propositions-de-fabien-roussel-pour-relancer-le-logement", "date": "2026-10-28", "type": "presse", "consulte": "2026-11-09" }
       },
       {
         "texte": "Porter à 30 % l'obligation de logements sociaux dans les zones urbaines (« loi SRU 2 »).",
-        "sous_theme": "Logement social",
+        "sous_theme": "Construction et logement social",
         "chiffrage": null,
         "source": { "titre": "Journal de l'Agence, citant le communiqué du PCF du 26 septembre 2026", "url": "https://www.journaldelagence.com/1414457-presidentielle-2027-les-propositions-de-fabien-roussel-pour-relancer-le-logement", "date": "2026-10-28", "type": "presse", "consulte": "2026-11-09" }
       },
       {
         "texte": "Limiter à 20 % des revenus du foyer la dépense de logement, une fois les aides déduites.",
-        "sous_theme": "Loyers",
+        "sous_theme": "Location et loyers",
         "chiffrage": null,
         "source": { "titre": "Journal de l'Agence, propositions de septembre 2026", "url": "https://www.journaldelagence.com/1414457-presidentielle-2027-les-propositions-de-fabien-roussel-pour-relancer-le-logement", "date": "2026-10-28", "type": "presse", "consulte": "2026-11-09" }
       }
@@ -120,7 +120,7 @@
     "securite": [
       {
         "texte": "Créer 60 000 postes de policiers, gendarmes et douaniers de proximité, notamment contre le narcotrafic.",
-        "sous_theme": "Police de proximité",
+        "sous_theme": "Police et gendarmerie",
         "chiffrage": "Coût annoncé : 1 Md€ pour l'ensemble du plan sécurité.",
         "source": { "titre": "franceinfo, Fabien Roussel propose la mise en place de 60 000 « policiers, gendarmes et douaniers » de proximité (opération « Nos services publics »)", "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-fabien-roussel-propose-la-mise-en-place-de-60-000-policiers-gendarmes-et-douaniers-de-proximite_8279156.html", "date": "2026-11-12", "type": "declaration", "consulte": "2026-11-26" }
       }
@@ -129,7 +129,7 @@
     "institutions": [
       {
         "texte": "Obliger les partis à présenter 50 % d'ouvriers et d'employés aux élections législatives (« parité sociale »).",
-        "sous_theme": "Représentation",
+        "sous_theme": "Constitution et élections",
         "chiffrage": null,
         "source": { "titre": "Discours de Fabien Roussel à la Fête de l'Humanité 2026", "url": "https://www.pcf.fr/fete_de_lhumanite_2026_discours_de_fabien_roussel", "date": "2026-09-15", "type": "declaration", "consulte": "2026-11-09" }
       }
@@ -143,7 +143,7 @@
       },
       {
         "texte": "Sortir du marché européen de l'électricité pour faire baisser les prix.",
-        "sous_theme": "Énergie",
+        "sous_theme": "Commerce et économie",
         "chiffrage": null,
         "source": { "titre": "Fabien Roussel 2027, « Nos propositions »", "url": "https://www.fabienroussel2027.fr/pages/1rwsiNi7SAI0XvTGq0MO4N/nos-propositions", "date": null, "type": "site", "consulte": "2026-12-11" }
       },

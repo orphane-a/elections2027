@@ -7,7 +7,7 @@
     "ecologie": [
       {
         "texte": "Mettre fin progressivement à l'élevage intensif, avec un accompagnement financier pour la reconversion des éleveurs.",
-        "sous_theme": "Agriculture et élevage",
+        "sous_theme": "Agriculture et alimentation",
         "chiffrage": null,
         "source": {
           "titre": "HuffPost (Yahoo Actualités), La candidate du Parti animaliste, Mira Markovic, cherche les 500 parrainages",
@@ -19,7 +19,7 @@
       },
       {
         "texte": "Interdire la corrida et la chasse.",
-        "sous_theme": "Condition animale",
+        "sous_theme": "Climat et biodiversité",
         "chiffrage": null,
         "source": {
           "titre": "HuffPost (Yahoo Actualités), La candidate du Parti animaliste, Mira Markovic, cherche les 500 parrainages",
@@ -37,7 +37,7 @@
     "securite": [
       {
         "texte": "Intégrer les animaux dans les plans de secours ORSEC (catastrophes, incendies).",
-        "sous_theme": "Sécurité civile",
+        "sous_theme": "Police et gendarmerie",
         "chiffrage": null,
         "source": {
           "titre": "Presse Agence, Le Parti animaliste désigne Mira Markovic comme candidate",
@@ -52,7 +52,7 @@
     "institutions": [
       {
         "texte": "Créer un ministère indépendant de la Condition animale.",
-        "sous_theme": "Organisation du gouvernement",
+        "sous_theme": "État et collectivités",
         "chiffrage": null,
         "source": {
           "titre": "Presse Agence, Le Parti animaliste désigne Mira Markovic comme candidate",
@@ -64,7 +64,7 @@
       },
       {
         "texte": "Sortir les animaux du régime juridique des biens.",
-        "sous_theme": "Statut des animaux",
+        "sous_theme": "Constitution et élections",
         "chiffrage": null,
         "source": {
           "titre": "HuffPost (Yahoo Actualités), La candidate du Parti animaliste, Mira Markovic, cherche les 500 parrainages",

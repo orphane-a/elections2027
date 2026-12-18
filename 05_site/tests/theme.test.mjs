@@ -142,8 +142,8 @@ test('institutions : le compteur et le filtre par sous thème affichent le nombr
   assert.ok(qpq.includes(`<strong>${pub.length} candidats sur ${candidats.length}</strong> ont publié sur ce thème, soit ${total} mesures clefs.`));
   assert.match(qpq, /Filtrer par sous thème/);
   assert.match(qpq, new RegExp(`data-sub="tous" aria-pressed="true">Tous<span class="nb" aria-hidden="true">${total}</span>`));
-  const ref = (qpq.match(/data-sub="Référendum" aria-pressed="false">Référendum<span class="nb" aria-hidden="true">(\d+)<\/span>/) || [])[1];
-  assert.equal(+ref, (qpq.match(/<li class="mes" data-sub="Référendum">/g) || []).length);
+  const ref = (qpq.match(/data-sub="Référendum et participation" aria-pressed="false">Référendum et participation<span class="nb" aria-hidden="true">(\d+)<\/span>/) || [])[1];
+  assert.equal(+ref, (qpq.match(/<li class="mes" data-sub="Référendum et participation">/g) || []).length);
 });
 
 test('la mention « Mesure non chiffrée par le parti » est conservée', () => {
