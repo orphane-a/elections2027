@@ -42,41 +42,41 @@
   ],
   "promesses": [
     {
-      "texte": "Relever progressivement l'âge légal de départ à la retraite jusqu'à 65 ans.",
-      "source": {"titre": "Programme présidentiel d'Emmanuel Macron « Avec vous », 2022", "url": null, "date": "2022-03-17", "section": "Travail, retraites", "consulte": null},
+      "texte": "Relever progressivement l'âge légal de départ à la retraite à 65 ans.",
+      "source": {"titre": "Programme présidentiel d'Emmanuel Macron « Avec vous », 2022", "url": "https://www.centre-inffo.fr/content/uploads/2022/03/emmanuel-macron-avec-vous-24-pages.pdf", "date": "2022-03-17", "section": "page 13, Atteindre le plein emploi, travailler plus longtemps", "consulte": "2026-12-18"},
       "etat": "partielle",
-      "constat": "La loi du 14 avril 2023 porte l'âge légal à 64 ans. La loi de financement de la sécurité sociale pour 2026 suspend cette hausse jusqu'en 2028.",
+      "constat": "La réforme de 2023 fixe l'âge légal à 64 ans. La loi du 30 décembre 2025 (sécurité sociale 2026) suspend cette hausse jusqu'en 2028.",
       "preuve": [
         {"titre": "Légifrance, loi n° 2023-270 du 14 avril 2023 de financement rectificative de la sécurité sociale pour 2023", "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000047445077", "consulte": "2026-11-09"},
-        {"titre": "Service-public.gouv.fr, « Suspension de la réforme des retraites : qui est concerné ? »", "url": "https://www.service-public.gouv.fr/particuliers/actualites/A18825", "consulte": "2026-11-16"}
+        {"titre": "Service-public.gouv.fr, « Suspension de la réforme des retraites : qui est concerné ? », 27 février 2026", "url": "https://www.service-public.gouv.fr/particuliers/actualites/A18825", "consulte": "2026-12-18"}
       ],
       "vote_lie": "https://www.assemblee-nationale.fr/dyn/16/scrutins/1240",
       "contestee": null,
-      "relu": false
+      "relu": true
     },
     {
-      "texte": "Transformer Pôle emploi en France Travail, un guichet unique pour accompagner les demandeurs d'emploi.",
-      "source": {"titre": "Programme présidentiel d'Emmanuel Macron « Avec vous », 2022", "url": null, "date": "2022-03-17", "section": "Travail, plein emploi", "consulte": null},
+      "texte": "Transformer Pôle emploi en « France Travail » en mettant en commun les forces de l'État, des régions, des départements et des communes.",
+      "source": {"titre": "Programme présidentiel d'Emmanuel Macron « Avec vous », 2022", "url": "https://www.centre-inffo.fr/content/uploads/2022/03/emmanuel-macron-avec-vous-24-pages.pdf", "date": "2022-03-17", "section": "page 13, Atteindre le plein emploi, des droits et devoirs renforcés", "consulte": "2026-12-18"},
       "etat": "realisee",
-      "constat": "La loi du 18 décembre 2023 pour le plein emploi crée France Travail, qui remplace Pôle emploi depuis le 1er janvier 2024.",
+      "constat": "La loi pour le plein emploi du 18 décembre 2023 remplace Pôle emploi par France Travail à partir du 1er janvier 2024.",
       "preuve": [
-        {"titre": "Assemblée nationale, scrutin public sur le projet de loi pour le plein emploi", "url": "https://www.assemblee-nationale.fr/dyn/16/scrutins/2965", "consulte": "2026-11-16"}
+        {"titre": "Service-public.gouv.fr, « Pôle emploi devient France Travail », 21 décembre 2023", "url": "https://www.service-public.gouv.fr/particuliers/actualites/A17001", "consulte": "2026-12-18"}
       ],
       "vote_lie": "https://www.assemblee-nationale.fr/dyn/16/scrutins/2965",
       "contestee": null,
-      "relu": false
+      "relu": true
     },
     {
-      "texte": "Demander aux allocataires du RSA 15 à 20 heures d'activité par semaine pour favoriser leur insertion.",
-      "source": {"titre": "Programme présidentiel d'Emmanuel Macron « Avec vous », 2022", "url": null, "date": "2022-03-17", "section": "Travail, RSA", "consulte": null},
-      "etat": "en_cours",
-      "constat": "Depuis le 1er janvier 2025, la loi pour le plein emploi prévoit 15 heures d'activité par semaine, sauf exceptions, dans un contrat signé avec France Travail.",
+      "texte": "Conditionner le RSA à une activité effective qui permet l'insertion.",
+      "source": {"titre": "Programme présidentiel d'Emmanuel Macron « Avec vous », 2022", "url": "https://www.centre-inffo.fr/content/uploads/2022/03/emmanuel-macron-avec-vous-24-pages.pdf", "date": "2022-03-17", "section": "page 13, Atteindre le plein emploi, des droits et devoirs renforcés", "consulte": "2026-12-18"},
+      "etat": "realisee",
+      "constat": "Depuis le 1er janvier 2025, les allocataires du RSA sont inscrits à France Travail et s'engagent à au moins 15 heures d'activité par semaine, sauf exceptions.",
       "preuve": [
-        {"titre": "Assemblée nationale, scrutin public sur le projet de loi pour le plein emploi", "url": "https://www.assemblee-nationale.fr/dyn/16/scrutins/2965", "consulte": "2026-11-16"}
+        {"titre": "Service-public.gouv.fr, réforme du RSA au 1er janvier 2025, 16 janvier 2025", "url": "https://www.service-public.gouv.fr/particuliers/actualites/A17997", "consulte": "2026-12-18"}
       ],
       "vote_lie": "https://www.assemblee-nationale.fr/dyn/16/scrutins/2965",
       "contestee": null,
-      "relu": false
+      "relu": true
     }
   ],
   "votes": [

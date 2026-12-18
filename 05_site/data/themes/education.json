@@ -33,6 +33,46 @@
       "contestee": null
     }
   ],
+  "promesses": [
+    {
+      "texte": "Instaurer 30 minutes d'activité physique par jour à l'école primaire dès 2022.",
+      "source": {"titre": "Programme présidentiel d'Emmanuel Macron « Avec vous », 2022", "url": "https://www.centre-inffo.fr/content/uploads/2022/03/emmanuel-macron-avec-vous-24-pages.pdf", "date": "2022-03-17", "section": "page 7, Pour nos enfants, le bien-être", "consulte": "2026-12-18"},
+      "etat": "partielle",
+      "constat": "Généralisé en septembre 2022. En 2024-2025, 42 % à 79 % des écoles l'appliquent pour au moins la moitié des élèves, selon l'estimation.",
+      "preuve": [
+        {"titre": "Assemblée nationale, rapport d'information n° 2465 du 11 février 2026 (évaluation de la loi n° 2022-296)", "url": "https://www.assemblee-nationale.fr/dyn/17/rapports/cion-cedu/l17b2465_rapport-information.pdf", "consulte": "2026-12-18"},
+        {"titre": "Ministère des Sports, « 30 minutes d'activité physique quotidienne », 4 avril 2024", "url": "https://www.sports.gouv.fr/30mn-d-activite-physique-quotidienne-des-resultats-prometteurs-portes-par-la-dynamique-des-jeux", "consulte": "2026-12-18"}
+      ],
+      "vote_lie": null,
+      "contestee": {"objet": "Part des écoles qui appliquent les 30 minutes.", "source_retenue": "Assemblée nationale, rapport n° 2465 (février 2026)", "autre": {"titre": "Ministère des Sports, 4 avril 2024 : 91,5 % des écoles déclarent l'appliquer, même partiellement", "url": "https://www.sports.gouv.fr/30mn-d-activite-physique-quotidienne-des-resultats-prometteurs-portes-par-la-dynamique-des-jeux"}},
+      "relu": true
+    },
+    {
+      "texte": "Augmenter de 50 % les périodes de stage en lycée professionnel et rémunérer les élèves.",
+      "source": {"titre": "Programme présidentiel d'Emmanuel Macron « Avec vous », 2022", "url": "https://www.centre-inffo.fr/content/uploads/2022/03/emmanuel-macron-avec-vous-24-pages.pdf", "date": "2022-03-17", "section": "page 7, Pour nos enfants, l'orientation", "consulte": "2026-12-18"},
+      "etat": "partielle",
+      "constat": "Allocation de 50 à 100 € par semaine de stage depuis 2023. Pas de hausse générale de 50 % : 2 semaines de stage au choix en terminale dès 2026-2027.",
+      "preuve": [
+        {"titre": "Service-public.gouv.fr, « Lycée professionnel : les stages sont rémunérés », 24 janvier 2024", "url": "https://www.service-public.gouv.fr/particuliers/actualites/A13230", "consulte": "2026-12-18"},
+        {"titre": "Service-public.gouv.fr, bac professionnel à partir de la rentrée 2026, 27 février 2026", "url": "https://www.service-public.gouv.fr/particuliers/actualites/A18824", "consulte": "2026-12-18"}
+      ],
+      "vote_lie": null,
+      "contestee": null,
+      "relu": true
+    },
+    {
+      "texte": "Proposer systématiquement un contrôle parental des écrans à l'installation, pour limiter l'accès des enfants aux réseaux sociaux.",
+      "source": {"titre": "Programme présidentiel d'Emmanuel Macron « Avec vous », 2022", "url": "https://www.centre-inffo.fr/content/uploads/2022/03/emmanuel-macron-avec-vous-24-pages.pdf", "date": "2022-03-17", "section": "page 7, Pour nos enfants, le bien-être", "consulte": "2026-12-18"},
+      "etat": "realisee",
+      "constat": "Loi du 2 mars 2022 et décret du 11 juillet 2023 : un contrôle parental gratuit est proposé à la première mise en service depuis le 13 juillet 2024.",
+      "preuve": [
+        {"titre": "Service-public.gouv.fr, contrôle parental obligatoire sur les appareils connectés, 11 juillet 2024", "url": "https://www.service-public.gouv.fr/particuliers/actualites/A17487", "consulte": "2026-12-18"}
+      ],
+      "vote_lie": null,
+      "contestee": null,
+      "relu": true
+    }
+  ],
   "votes": [
     {
       "titre": "Loi relative à la lutte contre l'antisémitisme dans l'enseignement supérieur (2025)",

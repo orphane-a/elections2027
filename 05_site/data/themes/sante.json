@@ -33,6 +33,46 @@
       "contestee": null
     }
   ],
+  "promesses": [
+    {
+      "texte": "Proposer un bilan de santé complet et gratuit aux âges clés : 25, 45 et 60 ans.",
+      "source": {"titre": "Programme présidentiel d'Emmanuel Macron « Avec vous », 2022", "url": "https://www.centre-inffo.fr/content/uploads/2022/03/emmanuel-macron-avec-vous-24-pages.pdf", "date": "2022-03-17", "section": "page 9, Pour notre santé, la prévention", "consulte": "2026-12-18"},
+      "etat": "realisee",
+      "constat": "« Mon bilan prévention », sans avance de frais, est proposé depuis 2024 aux 18-25, 45-50, 60-65 et 70-75 ans.",
+      "preuve": [
+        {"titre": "Ministère de la Santé, « Prenez soin de votre santé avec Mon bilan prévention »", "url": "https://sante.gouv.fr/actualites-presse/actualites-du-ministere/article/prenez-soin-de-votre-sante-avec-mon-bilan-prevention-entre-18-et-25-ans", "consulte": "2026-12-18"}
+      ],
+      "vote_lie": null,
+      "contestee": null,
+      "relu": true
+    },
+    {
+      "texte": "Permettre aux pharmaciens et aux infirmiers de réaliser davantage de prescriptions et d'actes de prévention.",
+      "source": {"titre": "Programme présidentiel d'Emmanuel Macron « Avec vous », 2022", "url": "https://www.centre-inffo.fr/content/uploads/2022/03/emmanuel-macron-avec-vous-24-pages.pdf", "date": "2022-03-17", "section": "page 9, Pour notre santé, l'accès aux soins", "consulte": "2026-12-18"},
+      "etat": "partielle",
+      "constat": "Pharmaciens : vaccins (2023), antibiotiques après test angine ou cystite (2024). Infirmiers : loi de 2025, textes sur leurs prescriptions annoncés pour 2026.",
+      "preuve": [
+        {"titre": "Ministère de la Santé, « Pharmacien : des compétences qui évoluent », 28 juin 2024", "url": "https://sante.gouv.fr/grands-dossiers/un-meilleur-acces-aux-soins-pour-tous-sur-le-territoire/cooperations-interprofessionnelles/article/pharmacien-des-competences-qui-evoluent-au-service-de-la-population", "consulte": "2026-12-18"},
+        {"titre": "Ministère de la Santé, « Réforme du métier infirmier », mis à jour le 5 février 2026", "url": "https://sante.gouv.fr/reforme-du-metier-infirmier-une-transformation-structurelle-au-service-de-lacces-aux-soins", "consulte": "2026-12-18"}
+      ],
+      "vote_lie": null,
+      "contestee": null,
+      "relu": true
+    },
+    {
+      "texte": "Lancer une convention citoyenne sur la fin de vie, associant citoyens, spécialistes de l'éthique et professionnels.",
+      "source": {"titre": "Programme présidentiel d'Emmanuel Macron « Avec vous », 2022", "url": "https://www.centre-inffo.fr/content/uploads/2022/03/emmanuel-macron-avec-vous-24-pages.pdf", "date": "2022-03-17", "section": "page 10, Pour nos aînés, plus d'humanité", "consulte": "2026-12-18"},
+      "etat": "realisee",
+      "constat": "Convention de 184 citoyens tirés au sort, travaux achevés le 2 avril 2023. Loi sur l'aide à mourir adoptée en lecture définitive le 15 juillet 2026.",
+      "preuve": [
+        {"titre": "Assemblée nationale, rapport n° 1364 de la commission des affaires sociales", "url": "https://www.assemblee-nationale.fr/dyn/opendata/RAPPANR5L17B1364.html", "consulte": "2026-12-18"},
+        {"titre": "Assemblée nationale, scrutin n° 8280 du 15 juillet 2026", "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/8280", "consulte": "2026-12-18"}
+      ],
+      "vote_lie": "https://www.assemblee-nationale.fr/dyn/17/scrutins/8280",
+      "contestee": null,
+      "relu": true
+    }
+  ],
   "votes": [
     {
       "titre": "Proposition de loi Valletoux visant à améliorer l'accès aux soins par l'engagement territorial des professionnels",
