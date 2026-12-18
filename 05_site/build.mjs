@@ -310,7 +310,7 @@ ${corps}
 function robotsEtSitemap() {
   const robots = PREPROD
     ? 'User-agent: *\nDisallow: /\n'
-    : `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`;
+    : `User-agent: *\nAllow: /\n${TESTS ? 'Disallow: /admin/\nDisallow: /api/\n' : ''}\nSitemap: ${SITE_URL}/sitemap.xml\n`;
   fs.writeFileSync(path.join(OUT, 'robots.txt'), robots);
   const urls = [...PAGES_GENEREES].sort((a, b) => (a === 'index.html' ? -1 : b === 'index.html' ? 1 : a.localeCompare(b)))
     .map((f) => `  <url><loc>${urlPage(f)}</loc><lastmod>${AUJOURDHUI}</lastmod></url>`);
