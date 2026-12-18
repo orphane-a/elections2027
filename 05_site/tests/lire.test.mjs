@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const INTERDITS = ['Ce qui a été fait', 'budgets', 'résultats mesurés', '2 ou 3 grandes lois'];
-const PARTIES = ['En bref', 'Programmes 2027', 'Bilan du mandat : deux votes', 'Pour aller plus loin', 'Vérification'];
+const PARTIES = ['En bref', 'Programmes 2027', 'Bilan du mandat', 'Pour aller plus loin', 'Vérification'];
 const decoder = (s) => s.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const texte = (html) => decoder(html.replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
 const dossiers = [];
@@ -82,7 +82,7 @@ test('bloc : intro, on ne confond jamais ce qui a été voté et ce qui est prop
 test('bloc : les parties de la fiche dans l\'ordre de la page thème', () => {
   const bloc = blocLire(site.page('index.html'));
   const h3 = [...bloc.matchAll(/<h3>([^<]*)<\/h3>/g)].map((m) => decoder(m[1]));
-  assert.deepEqual(h3, ['En bref', 'Programmes 2027', 'Bilan du mandat : deux votes']);
+  assert.deepEqual(h3, ['En bref', 'Programmes 2027', 'Bilan du mandat']);
   assert.match(bloc, /<ol class="lire-liste">/);
   const t = texte(bloc);
   let pos = -1;
@@ -102,6 +102,7 @@ test('bloc : la carte « Programmes 2027 » décrit mesures à déplier, filtre 
 
 test('bloc : la carte « Bilan du mandat » décrit les deux lois, les groupes, la raison et le scrutin', () => {
   const t = texte(blocLire(site.page('index.html')));
+  assert.match(t, /Ce qui avait été promis en 2022 par la majorité sortante, avec un état factuel et une preuve officielle\./);
   assert.match(t, /Deux lois votées pendant le mandat 2022-2027/);
   assert.match(t, /la position majoritaire de chaque groupe à l'Assemblée nationale/);
   assert.match(t, /Touchez un groupe pour lire la raison qu'il a donnée/);
@@ -124,7 +125,7 @@ test('bloc : textes sans tiret long et sans « quelques minutes » (ticket 87)',
 test('bloc : icônes et emojis décoratifs masqués aux lecteurs d\'écran', () => {
   const bloc = blocLire(site.page('index.html'));
   const svgs = [...bloc.matchAll(/<svg[^>]*>/g)].map((m) => m[0]);
-  assert.equal(svgs.length, 9);
+  assert.equal(svgs.length, 10); // ticket 120 : une puce de plus pour les promesses 2022
   for (const s of svgs) assert.match(s, /focusable="false"/);
   const tuiles = [...bloc.matchAll(/<span class="tuile-ic"([^>]*)>/g)];
   assert.equal(tuiles.length, 3);
@@ -160,9 +161,9 @@ test('cohérence : chaque intitulé de la page thème est repris dans le bloc, d
 });
 
 test('cohérence : si un intitulé change sur la page thème, le test échoue et nomme l\'intitulé', () => {
-  const theme = site.page('education.html').replace('<h2 id="vote-t">Bilan du mandat : deux votes</h2>', '<h2 id="vote-t">Bilan du mandat : trois votes</h2>');
+  const theme = site.page('education.html').replace('<h2 id="vote-t">Bilan du mandat</h2>', '<h2 id="vote-t">Bilan des trois votes</h2>');
   assert.throws(() => verifierCoherence(site.page('index.html'), theme), (e) => {
-    assert.equal(e.message, 'Intitulé absent du bloc : « Bilan du mandat : trois votes »');
+    assert.equal(e.message, 'Intitulé absent du bloc : « Bilan des trois votes »');
     return true;
   });
 });
@@ -180,7 +181,7 @@ test('méthode : « Le gabarit d\'une fiche » suit l\'ordre de la page thème',
   const m = site.page('methode.html').match(/<section class="deux sect" id="gabarit">([\s\S]*?)<\/section>/);
   assert.ok(m, 'Section « Le gabarit d\'une fiche » absente');
   const items = [...m[1].matchAll(/<li><strong>([^<]*)<\/strong>/g)].map((x) => decoder(x[1]));
-  assert.deepEqual(items, ['En bref', 'Programmes 2027', 'Pas encore de proposition publiée sur ce thème', 'Bilan du mandat : deux votes', 'Pour aller plus loin', 'Vérification']);
+  assert.deepEqual(items, ['En bref', 'Programmes 2027', 'Pas encore de proposition publiée sur ce thème', 'Bilan du mandat', 'Pour aller plus loin', 'Vérification']);
   assert.equal(m[1].includes('Ce qui a été fait'), false);
 });
 
