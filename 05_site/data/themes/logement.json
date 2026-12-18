@@ -26,6 +26,45 @@
       "contestee": null
     }
   ],
+  "promesses": [
+    {
+      "texte": "Étendre la caution publique pour les locataires afin de faciliter l'accès au logement.",
+      "source": {"titre": "Programme présidentiel d'Emmanuel Macron « Avec vous », 2022", "url": "https://www.centre-inffo.fr/content/uploads/2022/03/emmanuel-macron-avec-vous-24-pages.pdf", "date": "2022-03-17", "section": "page 11, Bien vivre partout en France, mieux se loger", "consulte": "2026-12-18"},
+      "etat": "partielle",
+      "constat": "Depuis le 6 janvier 2026, la garantie Visale s'ouvre à plus de salariés et aux saisonniers, et ne couvre plus que les 3 premières années de location.",
+      "preuve": [
+        {"titre": "Service-public.gouv.fr, garantie Visale, 21 janvier 2026", "url": "https://www.service-public.gouv.fr/particuliers/actualites/A17759", "consulte": "2026-12-18"}
+      ],
+      "vote_lie": null,
+      "contestee": null,
+      "relu": true
+    },
+    {
+      "texte": "Donner la responsabilité du logement, et les financements qui vont avec, aux communes et aux intercommunalités.",
+      "source": {"titre": "Programme présidentiel d'Emmanuel Macron « Avec vous », 2022", "url": "https://www.centre-inffo.fr/content/uploads/2022/03/emmanuel-macron-avec-vous-24-pages.pdf", "date": "2022-03-17", "section": "page 11, Bien vivre partout en France, mieux se loger", "consulte": "2026-12-18"},
+      "etat": "non_realisee",
+      "constat": "Aucun texte en vigueur. Le projet de loi de relance et de décentralisation du logement est adopté en première lecture par l'Assemblée le 24 novembre 2026.",
+      "preuve": [
+        {"titre": "Assemblée nationale, texte adopté n° 372, projet de loi visant la relance et la décentralisation du logement", "url": "https://www.assemblee-nationale.fr/dyn/opendata/PRJLANR5L17BTA0372.html", "consulte": "2026-12-18"}
+      ],
+      "vote_lie": null,
+      "contestee": null,
+      "relu": true
+    },
+    {
+      "texte": "Rénover 700 000 logements par an, avec des solutions proposées à tous les Français.",
+      "source": {"titre": "Programme présidentiel d'Emmanuel Macron « Avec vous », 2022", "url": "https://www.centre-inffo.fr/content/uploads/2022/03/emmanuel-macron-avec-vous-24-pages.pdf", "date": "2022-03-17", "section": "page 15, Planifier la transition écologique", "consulte": "2026-12-18"},
+      "etat": "partielle",
+      "constat": "L'Anah a aidé la rénovation de 379 428 logements en 2025, dont 120 305 rénovations d'ampleur.",
+      "preuve": [
+        {"titre": "Anah, « Les chiffres clés 2025 », 20 février 2026", "url": "https://www.anah.gouv.fr/anatheque/les-chiffres-cles-2025", "consulte": "2026-12-18"},
+        {"titre": "Ministère de la Transition écologique, bilan 2024 de l'Anah, 24 janvier 2025", "url": "https://www.ecologie.gouv.fr/presse/communique-presse-bilan-2024-lanah-effort-massif-mieux-renover-logements", "consulte": "2026-12-18"}
+      ],
+      "vote_lie": null,
+      "contestee": null,
+      "relu": true
+    }
+  ],
   "votes": [
     {
       "titre": "Proposition de loi Kasbarian-Bergé visant à protéger les logements contre l'occupation illicite (dite « anti-squat »)",

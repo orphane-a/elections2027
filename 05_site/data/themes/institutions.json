@@ -40,6 +40,42 @@
       "contestee": null
     }
   ],
+  "promesses": [
+    {
+      "texte": "Continuer le développement des maisons France services.",
+      "source": {"titre": "Programme présidentiel d'Emmanuel Macron « Avec vous », 2022", "url": "https://www.centre-inffo.fr/content/uploads/2022/03/emmanuel-macron-avec-vous-24-pages.pdf", "date": "2022-03-17", "section": "page 11, Bien vivre partout en France", "consulte": "2026-12-18"},
+      "etat": "realisee",
+      "constat": "2 865 structures France services étaient labellisées au 19 novembre 2025. Objectif annoncé : 3 000 début 2027.",
+      "preuve": [
+        {"titre": "Ministère de l'Aménagement du territoire, communiqué du 19 novembre 2025", "url": "https://www.ecologie.gouv.fr/presse/salon-maires-collectivites-locales-gouvernement-annonce-61-nouvelles-maisons-france-services", "consulte": "2026-12-18"}
+      ],
+      "vote_lie": null,
+      "contestee": null,
+      "relu": true
+    },
+    {
+      "texte": "Déployer le service national universel pour les jeunes.",
+      "source": {"titre": "Programme présidentiel d'Emmanuel Macron « Avec vous », 2022", "url": "https://www.centre-inffo.fr/content/uploads/2022/03/emmanuel-macron-avec-vous-24-pages.pdf", "date": "2022-03-17", "section": "page 19, La citoyenneté active", "consulte": "2026-12-18"},
+      "etat": "abandonnee",
+      "constat": "Le site officiel du service national universel indique que le dispositif a pris fin et que les comptes des volontaires sont fermés.",
+      "preuve": [
+        {"titre": "snu.gouv.fr, page d'accueil", "url": "https://www.snu.gouv.fr/", "consulte": "2026-12-18"}
+      ],
+      "vote_lie": null,
+      "contestee": null,
+      "relu": true
+    },
+    {
+      "texte": "Simplifier le mille-feuille territorial avec un seul « conseiller territorial », élu du département et de la région.",
+      "source": {"titre": "Programme présidentiel d'Emmanuel Macron « Avec vous », 2022", "url": "https://www.centre-inffo.fr/content/uploads/2022/03/emmanuel-macron-avec-vous-24-pages.pdf", "date": "2022-03-17", "section": "page 11, Bien vivre partout en France", "consulte": "2026-12-18"},
+      "etat": "non_evaluable",
+      "constat": "Aucune source officielle consultée n'établit la création ou l'abandon du conseiller territorial.",
+      "preuve": [],
+      "vote_lie": null,
+      "contestee": null,
+      "relu": true
+    }
+  ],
   "votes": [
     {
       "titre": "Motion de censure du gouvernement de Michel Barnier (article 49, alinéa 3, sur le budget de la sécurité sociale pour 2025)",

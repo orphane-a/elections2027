@@ -40,6 +40,44 @@
       "contestee": null
     }
   ],
+  "promesses": [
+    {
+      "texte": "Recruter 8 500 magistrats et personnels de justice supplémentaires d'ici 2027.",
+      "source": {"titre": "Programme présidentiel d'Emmanuel Macron « Avec vous », 2022", "url": "https://www.centre-inffo.fr/content/uploads/2022/03/emmanuel-macron-avec-vous-24-pages.pdf", "date": "2022-03-17", "section": "page 21, La sécurité du quotidien", "consulte": "2026-12-18"},
+      "etat": "en_cours",
+      "constat": "La loi de programmation de la justice du 20 novembre 2023 prévoit 10 000 emplois en plus d'ici 2027, dont 1 500 magistrats et 1 800 greffiers.",
+      "preuve": [
+        {"titre": "Assemblée nationale, rapport n° 1996, annexe 29 Justice (budget 2026), 23 octobre 2025", "url": "https://www.assemblee-nationale.fr/dyn/opendata/RAPPANR5L17B1996-tIII-a29.html", "consulte": "2026-12-18"}
+      ],
+      "vote_lie": "https://www.assemblee-nationale.fr/dyn/16/scrutins/2719",
+      "contestee": null,
+      "relu": true
+    },
+    {
+      "texte": "Déployer 200 nouvelles brigades pour plus de gendarmes en ruralité.",
+      "source": {"titre": "Programme présidentiel d'Emmanuel Macron « Avec vous », 2022", "url": "https://www.centre-inffo.fr/content/uploads/2022/03/emmanuel-macron-avec-vous-24-pages.pdf", "date": "2022-03-17", "section": "page 21, La sécurité du quotidien", "consulte": "2026-12-18"},
+      "etat": "en_cours",
+      "constat": "La loi du 24 janvier 2023 prévoit 239 brigades de 2023 à 2027. 80 créées en 2024, aucune en 2025, 58 prévues en 2026 selon la gendarmerie.",
+      "preuve": [
+        {"titre": "Assemblée nationale, commission de la défense, audition du directeur général de la gendarmerie, 15 octobre 2025", "url": "https://www.assemblee-nationale.fr/dyn/17/comptes-rendus/cion_def/l17cion_def2526003_compte-rendu.pdf", "consulte": "2026-12-18"}
+      ],
+      "vote_lie": "https://www.assemblee-nationale.fr/dyn/16/scrutins/671",
+      "contestee": null,
+      "relu": true
+    },
+    {
+      "texte": "Permettre de déposer plainte en ligne pour de nombreux délits, sans avoir besoin d'aller au commissariat.",
+      "source": {"titre": "Programme présidentiel d'Emmanuel Macron « Avec vous », 2022", "url": "https://www.centre-inffo.fr/content/uploads/2022/03/emmanuel-macron-avec-vous-24-pages.pdf", "date": "2022-03-17", "section": "page 21, La sécurité du quotidien", "consulte": "2026-12-18"},
+      "etat": "realisee",
+      "constat": "La plainte en ligne est ouverte pour les atteintes aux biens dont l'auteur est inconnu (vol, dégradation) et pour les arnaques sur internet.",
+      "preuve": [
+        {"titre": "Service-public.gouv.fr, fiche F1435 « Porter plainte »", "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1435", "consulte": "2026-12-18"}
+      ],
+      "vote_lie": null,
+      "contestee": null,
+      "relu": true
+    }
+  ],
   "votes": [
     {
       "titre": "Loi du 24 janvier 2023 d'orientation et de programmation du ministère de l'intérieur (LOPMI)",
