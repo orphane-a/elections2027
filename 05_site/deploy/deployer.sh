@@ -16,7 +16,8 @@ DOSSIER="/srv/elections2027-$ENV"
 cd "$(dirname "$0")/.."
 
 # 0. Génération du site à partir de data/ (bandeau « préproduction » en préprod)
-if [ "$ENV" = "preprod" ]; then node build.mjs --preprod; else node build.mjs; fi
+# La prod inclut l'assistant de tests utilisateurs (popin bêta), comme la préprod.
+if [ "$ENV" = "preprod" ]; then node build.mjs --preprod; else node build.mjs --tests-utilisateurs; fi
 
 # Version publiée, lue par le kanban Spec to prod pour vérifier la mise en ligne.
 git rev-parse HEAD > public/version.txt 2>/dev/null || echo "local" > public/version.txt
@@ -41,6 +42,14 @@ if [ "$ENV" = "prod" ]; then
   scp deploy/visites.cron "$SERVEUR:/tmp/elections2027-visites"
   ssh "$SERVEUR" "sudo install -o root -g root -m 644 /tmp/elections2027-visites /etc/cron.d/elections2027-visites && rm -f /tmp/elections2027-visites"
 fi
+
+# 2 ter. API des retours testeurs (assistant de tests utilisateurs), en préprod et en prod, chacune avec sa base et son jeton.
+# Dossier de la base (utilisateur 1000 = node dans l'image), jeton admin tiré au hasard une seule fois
+# et gardé dans feedback.env sur le serveur (lisible par root seulement), puis le code de l'API.
+{
+  ssh "$SERVEUR" "sudo mkdir -p $DOSSIER/donnees $DOSSIER/feedback && sudo chown 1000:1000 $DOSSIER/donnees && sudo chmod 700 $DOSSIER/donnees && sudo chown ubuntu:ubuntu $DOSSIER/feedback && { sudo test -f $DOSSIER/feedback.env || printf 'ADMIN_TOKEN=%s\\n' \$(openssl rand -hex 32) | sudo tee $DOSSIER/feedback.env >/dev/null; } && sudo chown root:root $DOSSIER/feedback.env && sudo chmod 600 $DOSSIER/feedback.env"
+  tar -czf - -C feedback server.mjs lib.mjs admin.html admin.js | ssh "$SERVEUR" "rm -rf $DOSSIER/feedback/* && tar -xzf - -C $DOSSIER/feedback && chmod -R a+rX $DOSSIER/feedback"
+}
 
 # 3. Configuration Docker + Nginx, puis (re)démarrage
 scp "deploy/docker-compose.$ENV.yml" "$SERVEUR:$DOSSIER/docker-compose.yml"

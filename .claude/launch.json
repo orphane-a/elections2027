@@ -17,6 +17,15 @@
         "8028"
       ],
       "port": 8028
+    },
+    {
+      "name": "retours-api",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "--env-file=05_site/feedback/.env.local",
+        "05_site/feedback/server.mjs"
+      ],
+      "port": 8080
     }
   ]
 }

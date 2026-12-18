@@ -5,6 +5,7 @@
 # Sur le serveur : /srv/elections2027-prod (docker-compose.yml, nginx.conf, site/)
 # Mesure d'audience (ticket 95) : journaux Nginx dans logs/ (gardés 7 jours au plus),
 # totaux anonymes dans stats/ (calculés chaque nuit par outils/agreger.mjs, voir visites.cron).
+# Assistant de tests utilisateurs : conteneur api (base SQLite dans donnees/, jeton admin dans feedback.env).
 services:
   site:
     image: nginx:1.29-alpine
@@ -16,6 +17,7 @@ services:
       - ./logs:/var/log/nginx/visites
     networks:
       - coolify
+      - interne
     labels:
       - traefik.enable=true
       - traefik.docker.network=coolify
@@ -51,6 +53,27 @@ services:
       - traefik.http.routers.elections2027-prod-redir-ancien.tls.certresolver=letsencrypt
       - traefik.http.routers.elections2027-prod-redir-ancien.middlewares=elections2027-prod-vers-domaine
 
+  # Assistant de tests utilisateurs : API des retours testeurs, joignable seulement par Nginx (réseau interne).
+  api:
+    image: node:24-alpine
+    container_name: elections2027-prod-api
+    restart: unless-stopped
+    user: "1000:1000"
+    working_dir: /app
+    command: ["node", "server.mjs"]
+    env_file: ./feedback.env
+    environment:
+      DB: /donnees/retours.sqlite
+      SITE_JSON: /site/tests-utilisateurs.json
+      PORT: "8080"
+    volumes:
+      - ./feedback:/app:ro
+      - ./donnees:/donnees
+      - ./site:/site:ro
+    networks:
+      - interne
+
 networks:
   coolify:
     external: true
+  interne:

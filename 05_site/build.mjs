@@ -15,6 +15,9 @@ const RACINE = path.resolve(ICI, '..');
 const DATA = path.join(ICI, 'data');
 const OUT = path.join(ICI, 'public');
 const PREPROD = process.argv.includes('--preprod');
+// Assistant de tests utilisateurs (docs/tests-utilisateurs/SPEC.md) : actif en préprod, ou en prod avec --tests-utilisateurs
+// (la prod demande alors l'API des retours sur le serveur, voir DEPLOIEMENT.md).
+const TESTS = PREPROD || process.argv.includes('--tests-utilisateurs');
 const AUJOURDHUI = new Date().toISOString().slice(0, 10);
 // Adresse publique du site (sert aux balises canonical, au sitemap et au robots.txt).
 const SITE_URL = PREPROD ? 'https://preprod.demandez-le-programme.fr' : 'https://demandez-le-programme.fr';
@@ -270,7 +273,7 @@ function page({ fichier, titre, description, courant, corps, scripts = false }) 
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${urlPage(fichier)}">
 <meta property="og:url" content="${urlPage(fichier)}">
-${PREPROD ?'<meta name="robots" content="noindex, nofollow">\n' : ''}<link rel="stylesheet" href="style.css">
+${PREPROD ?'<meta name="robots" content="noindex, nofollow">\n' : ''}<link rel="stylesheet" href="style.css">${TESTS ? '\n<link rel="stylesheet" href="tests-utilisateurs.css">' : ''}
 <script>document.documentElement.classList.add('js')</script>
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent(LOGO_SVG.replace('aria-hidden="true"', 'xmlns="http://www.w3.org/2000/svg"'))}">
 </head>
@@ -295,7 +298,7 @@ ${corps}
 <div class="liens"><a class="lnk" href="methode.html">Méthode complète</a><a class="lnk" href="panel-sources.html">Panel de sources</a><a class="lnk" href="qui-sommes-nous.html">Qui sommes nous ?</a><a class="lnk" href="nouveautes.html">Mises à jour</a><a class="lnk" href="signaler.html">Signaler une erreur</a><a class="lnk" href="historique.html">Historique des corrections</a></div>
 </footer>
 </div>
-<script src="app.js" defer></script>
+<script src="app.js" defer></script>${TESTS ? '\n<script src="tests-utilisateurs.js" defer></script>' : ''}
 </body>
 </html>
 `;
@@ -307,7 +310,7 @@ ${corps}
 function robotsEtSitemap() {
   const robots = PREPROD
     ? 'User-agent: *\nDisallow: /\n'
-    : `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`;
+    : `User-agent: *\nAllow: /\n${TESTS ? 'Disallow: /admin/\nDisallow: /api/\n' : ''}\nSitemap: ${SITE_URL}/sitemap.xml\n`;
   fs.writeFileSync(path.join(OUT, 'robots.txt'), robots);
   const urls = [...PAGES_GENEREES].sort((a, b) => (a === 'index.html' ? -1 : b === 'index.html' ? 1 : a.localeCompare(b)))
     .map((f) => `  <url><loc>${urlPage(f)}</loc><lastmod>${AUJOURDHUI}</lastmod></url>`);
@@ -909,6 +912,29 @@ function pagePanel() {
     ]);
 }
 
+// ---------- Assistant de tests utilisateurs ----------
+// Listes du tirage au sort, lues par l'API des retours : thèmes publiés, et pour chacun les candidats
+// qui ont au moins une mesure avec une source (jamais de page vide pour le testeur).
+function listesTestsUtilisateurs() {
+  const themes = THEMES.filter((t) => etatTheme(t.slug).publie).map((t) => {
+    const d = themesData[t.slug];
+    // Candidats déclarés seulement : une candidature retirée n'est jamais tirée au sort.
+    const cands = candidats.filter((c) => !/retir/i.test(c.statut || '')).filter((c) => (mesures[c.id]?.themes?.[t.slug] || []).slice(0, 3).some((x) => /^https?:\/\//.test(x.source?.url || '')));
+    const bilan = Boolean((d?.votes || []).length && d?.date_maj);
+    // Mesures chiffrées affichées sur la page du thème (3 premières de chaque carte) : cible de l'étiquette du scénario 2.
+    // L'identifiant est celui du bouton de la mesure (m-<candidat>-<rang>, voir carteCandidat).
+    const chiffrees = cands.flatMap((c) => (mesures[c.id]?.themes?.[t.slug] || []).slice(0, 3)
+      .map((x, k) => ({ x, k }))
+      .filter(({ x }) => x.chiffrage && /\d/.test(x.chiffrage))
+      .map(({ x, k }) => ({ mesure: `m-${c.id}-${k + 1}`, candidat: c.id, nom: nomComplet(c), texte: x.texte })));
+    return { slug: t.slug, nom: t.nom, bilan, bilan_maj: bilan ? d.date_maj : null, candidats: cands.map((c) => ({ id: c.id, nom: nomComplet(c) })), chiffrees,
+      // Promesses 2022 affichées sur la page (ticket 120) : le scénario 3 porte sur elles quand il y en a.
+      promesses: (d && promessesAffichees(d)?.length) || 0 };
+  });
+  fs.writeFileSync(path.join(OUT, 'tests-utilisateurs.json'), JSON.stringify({ genere_le: AUJOURDHUI, themes }, null, 2) + '\n');
+  // Le détail « vos données » s'affiche dans la popin elle-même (src/tests-utilisateurs.js), sans page dédiée.
+}
+
 // ---------- Export Markdown (02_themes, 03_bilan_mandat) ----------
 function exportMarkdown() {
   const stamp = AUJOURDHUI.slice(0, 7).replace('-', '_');
@@ -1042,6 +1068,8 @@ fs.mkdirSync(path.join(OUT, 'fonts'), { recursive: true });
 for (const f of fs.readdirSync(OUT)) if (f.endsWith('.html')) fs.rmSync(path.join(OUT, f));
 fs.copyFileSync(path.join(ICI, 'src', 'style.css'), path.join(OUT, 'style.css'));
 fs.copyFileSync(path.join(ICI, 'src', 'app.js'), path.join(OUT, 'app.js'));
+for (const f of ['tests-utilisateurs.js', 'tests-utilisateurs.css', 'tests-utilisateurs.json']) fs.rmSync(path.join(OUT, f), { force: true });
+if (TESTS) for (const f of ['tests-utilisateurs.js', 'tests-utilisateurs.css']) fs.copyFileSync(path.join(ICI, 'src', f), path.join(OUT, f));
 fs.rmSync(path.join(OUT, 'img'), { recursive: true, force: true });
 for (const d of ['photos', 'logos']) fs.cpSync(path.join(DATA, 'images', d), path.join(OUT, 'img', d), { recursive: true });
 fs.copyFileSync(path.join(ICI, 'node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2'), path.join(OUT, 'fonts', 'bricolage.woff2'));
@@ -1051,6 +1079,7 @@ pageThemes();
 THEMES.forEach(ficheTheme);
 pageCandidats();
 pagesTexte();
+if (TESTS) listesTestsUtilisateurs();
 robotsEtSitemap();
 if (!process.argv.includes('--sans-md')) exportMarkdown();
 const pb = controles();

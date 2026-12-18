@@ -12,6 +12,7 @@ services:
       - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
     networks:
       - coolify
+      - interne
     labels:
       - traefik.enable=true
       - traefik.docker.network=coolify
@@ -42,6 +43,29 @@ services:
       - traefik.http.routers.elections2027-preprod-redir-ancien.tls.certresolver=letsencrypt
       - traefik.http.routers.elections2027-preprod-redir-ancien.middlewares=elections2027-preprod-vers-domaine
 
+  # API des retours testeurs (docs/tests-utilisateurs/SPEC.md) : Node sans dépendance, base SQLite dans ./donnees.
+  # Joignable seulement par le Nginx ci-dessus (réseau interne), sur /api/feedback et /admin/retours.
+  # Jeton admin : ./feedback.env (ADMIN_TOKEN), créé une fois par deploy/deployer.sh, jamais dans le dépôt.
+  api:
+    image: node:24-alpine
+    container_name: elections2027-preprod-api
+    restart: unless-stopped
+    user: "1000:1000"
+    working_dir: /app
+    command: ["node", "server.mjs"]
+    env_file: ./feedback.env
+    environment:
+      DB: /donnees/retours.sqlite
+      SITE_JSON: /site/tests-utilisateurs.json
+      PORT: "8080"
+    volumes:
+      - ./feedback:/app:ro
+      - ./donnees:/donnees
+      - ./site:/site:ro
+    networks:
+      - interne
+
 networks:
   coolify:
     external: true
+  interne:

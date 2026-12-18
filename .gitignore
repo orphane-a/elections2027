@@ -11,3 +11,7 @@ desktop.ini
 
 # Version publiée, écrite par deploy/deployer.sh
 05_site/public/version.txt
+
+# API des retours testeurs : base SQLite locale et jeton admin local
+05_site/feedback/donnees/
+05_site/feedback/.env*
