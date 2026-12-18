@@ -6,7 +6,7 @@
     "education": [
       {
         "texte": "Réduire la scolarité de 15 à 12 ans sur le primaire et le secondaire.",
-        "sous_theme": "Durée de la scolarité",
+        "sous_theme": "École",
         "chiffrage": null,
         "source": {
           "titre": "Jean-François Legendre, manifeste « 64 % : vers une alternative citoyenne en France »",
@@ -18,7 +18,7 @@
       },
       {
         "texte": "Intégrer stages, sport, cuisine et alimentation saine au parcours scolaire.",
-        "sous_theme": "Contenus",
+        "sous_theme": "École",
         "chiffrage": null,
         "source": {
           "titre": "Jean-François Legendre, manifeste « 64 % : vers une alternative citoyenne en France »",
@@ -30,7 +30,7 @@
       },
       {
         "texte": "Réexaminer le baccalauréat.",
-        "sous_theme": "Examens",
+        "sous_theme": "École",
         "chiffrage": null,
         "source": {
           "titre": "Jean-François Legendre, manifeste « 64 % : vers une alternative citoyenne en France »",
@@ -44,7 +44,7 @@
     "ecologie": [
       {
         "texte": "Généraliser la consigne du verre et réduire les emballages jetables.",
-        "sous_theme": "Déchets",
+        "sous_theme": "Climat et biodiversité",
         "chiffrage": null,
         "source": {
           "titre": "Jean-François Legendre, manifeste « 64 % : vers une alternative citoyenne en France »",
@@ -56,7 +56,7 @@
       },
       {
         "texte": "Imposer des durées de garantie contre l'obsolescence programmée.",
-        "sous_theme": "Consommation",
+        "sous_theme": "Climat et biodiversité",
         "chiffrage": null,
         "source": {
           "titre": "Jean-François Legendre, manifeste « 64 % : vers une alternative citoyenne en France »",
@@ -68,7 +68,7 @@
       },
       {
         "texte": "Donner la priorité à l'agriculture biologique et réduire les pesticides.",
-        "sous_theme": "Agriculture",
+        "sous_theme": "Agriculture et alimentation",
         "chiffrage": null,
         "source": {
           "titre": "Jean-François Legendre, manifeste « 64 % : vers une alternative citoyenne en France »",
@@ -82,7 +82,7 @@
     "pouvoir_achat": [
       {
         "texte": "Baisser les prix du gaz et de l'électricité à la place des chèques énergie.",
-        "sous_theme": "Énergie",
+        "sous_theme": "Prix et énergie",
         "chiffrage": null,
         "source": {
           "titre": "Jean-François Legendre, manifeste « 64 % : vers une alternative citoyenne en France »",
@@ -94,7 +94,7 @@
       },
       {
         "texte": "Relocaliser la production en France.",
-        "sous_theme": "Production",
+        "sous_theme": "Prix et énergie",
         "chiffrage": null,
         "source": {
           "titre": "Jean-François Legendre, manifeste « 64 % : vers une alternative citoyenne en France »",
@@ -106,7 +106,7 @@
       },
       {
         "texte": "Augmenter les impôts uniquement pour les hauts revenus et réduire les possibilités d'optimisation fiscale.",
-        "sous_theme": "Fiscalité",
+        "sous_theme": "Impôts et taxes",
         "chiffrage": null,
         "source": { "titre": "Jean-François Legendre, manifeste « 64 % : vers une alternative citoyenne en France »", "url": "https://docs.google.com/document/d/1G4dUZaI20umZghEgSgRGCQeiWDJ2fiwhLZvtUK7hofc/edit", "date": null, "type": "programme", "consulte": "2026-12-03" }
       }
@@ -114,7 +114,7 @@
     "travail": [
       {
         "texte": "Remettre en cause la réduction du temps de travail.",
-        "sous_theme": "Temps de travail",
+        "sous_theme": "Temps et conditions de travail",
         "chiffrage": null,
         "source": {
           "titre": "Jean-François Legendre, manifeste « 64 % : vers une alternative citoyenne en France »",
@@ -126,7 +126,7 @@
       },
       {
         "texte": "Faire des salariés seniors des mentors en entreprise.",
-        "sous_theme": "Emploi des seniors",
+        "sous_theme": "Emploi et chômage",
         "chiffrage": null,
         "source": {
           "titre": "Jean-François Legendre, manifeste « 64 % : vers une alternative citoyenne en France »",
@@ -138,7 +138,7 @@
       },
       {
         "texte": "Instaurer un revenu minimum pour les petits agriculteurs.",
-        "sous_theme": "Agriculture",
+        "sous_theme": "Entreprises et industrie",
         "chiffrage": null,
         "source": {
           "titre": "Jean-François Legendre, manifeste « 64 % : vers une alternative citoyenne en France »",
@@ -152,7 +152,7 @@
     "sante": [
       {
         "texte": "Réduire les remboursements d'actes et de médicaments.",
-        "sous_theme": "Assurance maladie",
+        "sous_theme": "Assurance maladie et médicaments",
         "chiffrage": null,
         "source": {
           "titre": "Jean-François Legendre, manifeste « 64 % : vers une alternative citoyenne en France »",
@@ -164,7 +164,7 @@
       },
       {
         "texte": "Créer un numéro d'urgence pour les agriculteurs en détresse.",
-        "sous_theme": "Santé mentale",
+        "sous_theme": "Prévention et santé publique",
         "chiffrage": null,
         "source": {
           "titre": "Jean-François Legendre, manifeste « 64 % : vers une alternative citoyenne en France »",
@@ -178,7 +178,7 @@
     "logement": [
       {
         "texte": "Remplacer les APL (aides au logement) par un encadrement des loyers.",
-        "sous_theme": "Loyers",
+        "sous_theme": "Location et loyers",
         "chiffrage": null,
         "source": {
           "titre": "Jean-François Legendre, manifeste « 64 % : vers une alternative citoyenne en France »",
@@ -190,7 +190,7 @@
       },
       {
         "texte": "Développer des maisons à prix abordables en zone rurale.",
-        "sous_theme": "Logement rural",
+        "sous_theme": "Construction et logement social",
         "chiffrage": null,
         "source": {
           "titre": "Jean-François Legendre, manifeste « 64 % : vers une alternative citoyenne en France »",
@@ -204,7 +204,7 @@
     "securite": [
       {
         "texte": "Créer de nouvelles unités du RAID et du GIGN et ouvrir des commissariats selon les besoins.",
-        "sous_theme": "Forces de l'ordre",
+        "sous_theme": "Police et gendarmerie",
         "chiffrage": null,
         "source": {
           "titre": "Jean-François Legendre, manifeste « 64 % : vers une alternative citoyenne en France »",
@@ -254,7 +254,7 @@
       },
       {
         "texte": "Conditionner l'immigration de travail à une demande préalable auprès d'une ambassade de France.",
-        "sous_theme": "Immigration de travail",
+        "sous_theme": "Séjour et nationalité",
         "chiffrage": null,
         "source": {
           "titre": "Jean-François Legendre, manifeste « 64 % : vers une alternative citoyenne en France »",
@@ -266,7 +266,7 @@
       },
       {
         "texte": "Réviser l'aide médicale d'État (AME) et les visas étudiants.",
-        "sous_theme": "Droits des étrangers",
+        "sous_theme": "Intégration et droits",
         "chiffrage": null,
         "source": {
           "titre": "Jean-François Legendre, manifeste « 64 % : vers une alternative citoyenne en France »",
@@ -280,7 +280,7 @@
     "institutions": [
       {
         "texte": "Instaurer le référendum d'initiative citoyenne (RIC) et un référendum d'initiative gouvernementale.",
-        "sous_theme": "Démocratie directe",
+        "sous_theme": "Référendum et participation",
         "chiffrage": null,
         "source": {
           "titre": "Jean-François Legendre, manifeste « 64 % : vers une alternative citoyenne en France »",
@@ -292,7 +292,7 @@
       },
       {
         "texte": "Supprimer l'article 49.3 de la Constitution (adoption d'un texte sans vote).",
-        "sous_theme": "Parlement",
+        "sous_theme": "Constitution et élections",
         "chiffrage": null,
         "source": {
           "titre": "Jean-François Legendre, manifeste « 64 % : vers une alternative citoyenne en France »",
@@ -304,7 +304,7 @@
       },
       {
         "texte": "Confier l'effort budgétaire à une assemblée citoyenne élue hors partis, validée par référendum.",
-        "sous_theme": "Budget",
+        "sous_theme": "État et collectivités",
         "chiffrage": null,
         "source": {
           "titre": "Jean-François Legendre, manifeste « 64 % : vers une alternative citoyenne en France »",
@@ -318,7 +318,7 @@
     "europe": [
       {
         "texte": "Renégocier les directives européennes et les règles du marché de l'électricité.",
-        "sous_theme": "Énergie et normes",
+        "sous_theme": "Commerce et économie",
         "chiffrage": null,
         "source": {
           "titre": "Jean-François Legendre, manifeste « 64 % : vers une alternative citoyenne en France »",
@@ -330,7 +330,7 @@
       },
       {
         "texte": "S'opposer à l'accord avec le Mercosur et à la privatisation des barrages.",
-        "sous_theme": "Commerce et énergie",
+        "sous_theme": "Commerce et économie",
         "chiffrage": null,
         "source": {
           "titre": "Jean-François Legendre, manifeste « 64 % : vers une alternative citoyenne en France »",
@@ -342,7 +342,7 @@
       },
       {
         "texte": "Supprimer la règle de l'unanimité dans l'Union européenne.",
-        "sous_theme": "Gouvernance européenne",
+        "sous_theme": "Union européenne",
         "chiffrage": null,
         "source": {
           "titre": "Jean-François Legendre, manifeste « 64 % : vers une alternative citoyenne en France »",

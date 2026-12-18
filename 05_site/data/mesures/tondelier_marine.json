@@ -18,7 +18,7 @@
       },
       {
         "texte": "Remplacer Parcoursup et MonMaster par une plateforme d'orientation sans lettre de motivation ni mention du lycée d'origine.",
-        "sous_theme": "Enseignement supérieur",
+        "sous_theme": "Orientation et formation professionnelle",
         "chiffrage": null,
         "source": { "titre": "Programme des Écologistes (juillet 2026), chapitre 24 « Démocratiser l'enseignement supérieur »", "url": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf", "date": "2026-07-01", "type": "programme", "consulte": "2026-11-09" }
       }
@@ -26,7 +26,7 @@
     "ecologie": [
       {
         "texte": "Doter le Plan national d'adaptation au changement climatique de 7 milliards d'euros par an d'ici 2032.",
-        "sous_theme": "Climat",
+        "sous_theme": "Climat et biodiversité",
         "chiffrage": "Montant annoncé : 7 Md€ par an d'ici 2032",
         "source": { "titre": "Programme des Écologistes (juillet 2026), chapitre 4 « Adapter la France à +4° »", "url": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf", "date": "2026-07-01", "type": "programme", "consulte": "2026-11-09" }
       },
@@ -38,7 +38,7 @@
       },
       {
         "texte": "Décréter un moratoire sur tous les projets de mégabassines (grandes réserves d'eau pour l'irrigation).",
-        "sous_theme": "Eau",
+        "sous_theme": "Climat et biodiversité",
         "chiffrage": null,
         "source": { "titre": "Programme des Écologistes (juillet 2026), partie I « Garantir un monde habitable »", "url": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf", "date": "2026-07-01", "type": "programme", "consulte": "2026-11-09" }
       }
@@ -46,19 +46,19 @@
     "pouvoir_achat": [
       {
         "texte": "Porter le salaire minimum à 2 000 € brut par mois dès 2027.",
-        "sous_theme": "Salaires",
+        "sous_theme": "Salaires et revenus",
         "chiffrage": null,
         "source": { "titre": "Programme des Écologistes (juillet 2026), chapitre 13 « Assurer des rémunérations dignes »", "url": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf", "date": "2026-07-01", "type": "programme", "consulte": "2026-11-09" }
       },
       {
         "texte": "Encadrer les prix d'un panier de biens essentiels : logement, énergie, eau, transport, alimentation et biens culturels.",
-        "sous_theme": "Prix",
+        "sous_theme": "Prix et énergie",
         "chiffrage": null,
         "source": { "titre": "Programme des Écologistes (juillet 2026), chapitre 16 « Changer les règles du marché »", "url": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf", "date": "2026-07-01", "type": "programme", "consulte": "2026-11-09" }
       },
       {
         "texte": "Rétablir l'impôt sur la fortune avec une composante climatique et créer une taxe de 2 % sur les patrimoines au-delà de 100 millions d'euros.",
-        "sous_theme": "Fiscalité",
+        "sous_theme": "Impôts et taxes",
         "chiffrage": null,
         "source": { "titre": "Programme des Écologistes (juillet 2026), chapitre 17 « Refonder le pacte fiscal »", "url": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf", "date": "2026-07-01", "type": "programme", "consulte": "2026-11-09" }
       }
@@ -72,13 +72,13 @@
       },
       {
         "texte": "Passer aux 32 heures sans perte de salaire dans les métiers pénibles ou de nuit.",
-        "sous_theme": "Temps de travail",
+        "sous_theme": "Temps et conditions de travail",
         "chiffrage": null,
         "source": { "titre": "Programme des Écologistes (juillet 2026), chapitre 14 « Travailler mieux »", "url": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf", "date": "2026-07-01", "type": "programme", "consulte": "2026-11-09" }
       },
       {
         "texte": "Créer un congé climatique de 5 jours par an en cas de températures extrêmes ou de catastrophe climatique.",
-        "sous_theme": "Conditions de travail",
+        "sous_theme": "Temps et conditions de travail",
         "chiffrage": null,
         "source": { "titre": "Programme des Écologistes (juillet 2026), chapitre 14 « Travailler mieux »", "url": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf", "date": "2026-07-01", "type": "programme", "consulte": "2026-11-09" }
       }
@@ -92,13 +92,13 @@
       },
       {
         "texte": "Conditionner le remboursement public des soins en clinique privée à leur participation à la permanence des soins.",
-        "sous_theme": "Hôpital et cliniques",
+        "sous_theme": "Hôpital",
         "chiffrage": null,
         "source": { "titre": "Programme des Écologistes (juillet 2026), chapitre 30", "url": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf", "date": "2026-07-01", "type": "programme", "consulte": "2026-11-09" }
       },
       {
         "texte": "Autoriser le diagnostic préimplantatoire des aneuploïdies (analyse des chromosomes de l'embryon) dans des indications médicales ciblées.",
-        "sous_theme": "Santé reproductive",
+        "sous_theme": "Accès aux soins",
         "chiffrage": null,
         "source": { "titre": "Livret « Prendre soin de notre santé reproductive », 10 mesures phares", "url": "https://marinetondelier.fr/s/Livret-sante-reproductive.pdf", "date": null, "type": "site", "consulte": "2026-11-26" }
       }
@@ -106,19 +106,19 @@
     "logement": [
       {
         "texte": "Généraliser et rendre permanent l'encadrement des loyers, dont toutes les villes universitaires.",
-        "sous_theme": "Loyers",
+        "sous_theme": "Location et loyers",
         "chiffrage": null,
         "source": { "titre": "Programme des Écologistes (juillet 2026), chapitre 2 « Pouvoir se loger décemment »", "url": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf", "date": "2026-07-01", "type": "programme", "consulte": "2026-11-09" }
       },
       {
         "texte": "Imposer un objectif de 30 % de logements sociaux d'ici 2035 dans les communes aux marchés immobiliers les plus tendus.",
-        "sous_theme": "Logement social",
+        "sous_theme": "Construction et logement social",
         "chiffrage": null,
         "source": { "titre": "Programme des Écologistes (juillet 2026), chapitre 2", "url": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf", "date": "2026-07-01", "type": "programme", "consulte": "2026-11-09" }
       },
       {
         "texte": "Augmenter les aides personnalisées au logement (APL) de 10 %, avec un mécanisme empêchant leur report sur les loyers.",
-        "sous_theme": "Aides au logement",
+        "sous_theme": "Location et loyers",
         "chiffrage": null,
         "source": { "titre": "Programme des Écologistes (juillet 2026), chapitre 32 « Lutter contre la pauvreté »", "url": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf", "date": "2026-07-01", "type": "programme", "consulte": "2026-11-09" }
       }
@@ -126,7 +126,7 @@
     "securite": [
       {
         "texte": "Créer une police nationale de proximité, en lien quotidien avec la population.",
-        "sous_theme": "Police",
+        "sous_theme": "Police et gendarmerie",
         "chiffrage": null,
         "source": { "titre": "Programme des Écologistes (juillet 2026), chapitre 50 « Refonder une police républicaine »", "url": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf", "date": "2026-07-01", "type": "programme", "consulte": "2026-11-09" }
       },
@@ -138,7 +138,7 @@
       },
       {
         "texte": "Créer une juridiction spécialisée contre le crime organisé (JIRS) dans chaque cour d'appel pour lutter contre le narcotrafic.",
-        "sous_theme": "Narcotrafic",
+        "sous_theme": "Délinquance et trafics",
         "chiffrage": null,
         "source": { "titre": "Programme des Écologistes (juillet 2026), chapitre 58 « Lutter contre le narcotrafic »", "url": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf", "date": "2026-07-01", "type": "programme", "consulte": "2026-11-09" }
       }
@@ -146,19 +146,19 @@
     "immigration": [
       {
         "texte": "Régulariser les travailleurs, étudiants et parents d'enfants scolarisés sans papiers, selon des critères objectifs comme la durée de résidence.",
-        "sous_theme": "Régularisation",
+        "sous_theme": "Séjour et nationalité",
         "chiffrage": null,
         "source": { "titre": "Programme des Écologistes (juillet 2026), chapitre 56 « Garantir les libertés de migration »", "url": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf", "date": "2026-07-01", "type": "programme", "consulte": "2026-11-09" }
       },
       {
         "texte": "Appliquer le droit du sol aux enfants nés en France, quelle que soit la situation des parents, y compris à Mayotte.",
-        "sous_theme": "Nationalité",
+        "sous_theme": "Séjour et nationalité",
         "chiffrage": null,
         "source": { "titre": "Programme des Écologistes (juillet 2026), chapitre 56", "url": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf", "date": "2026-07-01", "type": "programme", "consulte": "2026-11-09" }
       },
       {
         "texte": "Abroger les lois asile et immigration adoptées depuis 2017 et garantir aux exilés l'accès aux soins, à l'école et à l'hébergement.",
-        "sous_theme": "Droits des étrangers",
+        "sous_theme": "Intégration et droits",
         "chiffrage": null,
         "source": { "titre": "Programme des Écologistes (juillet 2026), chapitre 56", "url": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf", "date": "2026-07-01", "type": "programme", "consulte": "2026-11-09" }
       }
@@ -166,19 +166,19 @@
     "institutions": [
       {
         "texte": "Instaurer la proportionnelle intégrale aux élections législatives, sur des circonscriptions régionales.",
-        "sous_theme": "Mode de scrutin",
+        "sous_theme": "Constitution et élections",
         "chiffrage": null,
         "source": { "titre": "Programme des Écologistes (juillet 2026), chapitre 49 « Démocratiser la République »", "url": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf", "date": "2026-07-01", "type": "programme", "consulte": "2026-11-09" }
       },
       {
         "texte": "Établir un septennat présidentiel unique et supprimer les pouvoirs exceptionnels de l'article 16.",
-        "sous_theme": "Présidence",
+        "sous_theme": "Constitution et élections",
         "chiffrage": null,
         "source": { "titre": "Programme des Écologistes (juillet 2026), chapitre 48 « Passer à la Première République Écologique et citoyenne »", "url": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf", "date": "2026-07-01", "type": "programme", "consulte": "2026-11-09" }
       },
       {
         "texte": "Créer un référendum d'initiative citoyenne (RIC) pour proposer ou abroger une loi, après contrôle de constitutionnalité.",
-        "sous_theme": "Démocratie directe",
+        "sous_theme": "Référendum et participation",
         "chiffrage": null,
         "source": { "titre": "Programme des Écologistes (juillet 2026), chapitre 48", "url": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf", "date": "2026-07-01", "type": "programme", "consulte": "2026-11-09" }
       }
@@ -186,19 +186,19 @@
     "europe": [
       {
         "texte": "Remplacer le droit de veto national par la majorité qualifiée sur les droits fondamentaux, la fiscalité, la protection sociale et la politique étrangère.",
-        "sous_theme": "Institutions européennes",
+        "sous_theme": "Union européenne",
         "chiffrage": null,
         "source": { "titre": "Programme des Écologistes (juillet 2026), chapitre 60 « Avancer vers une Europe fédérale »", "url": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf", "date": "2026-07-01", "type": "programme", "consulte": "2026-11-09" }
       },
       {
         "texte": "Arrêter immédiatement les importations de gaz, d'uranium et d'engrais russes et biélorusses.",
-        "sous_theme": "Ukraine",
+        "sous_theme": "Diplomatie",
         "chiffrage": null,
         "source": { "titre": "Programme des Écologistes (juillet 2026), chapitre 62 « Soutenir l'Ukraine face à la Russie »", "url": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf", "date": "2026-07-01", "type": "programme", "consulte": "2026-11-09" }
       },
       {
         "texte": "Porter le budget de l'Union européenne à 2 % du PIB européen en 2035, puis 5 % en 2050.",
-        "sous_theme": "Budget européen",
+        "sous_theme": "Union européenne",
         "chiffrage": null,
         "source": { "titre": "Le Grand Continent, « L'Europe qu'il nous faut », tribune de Marine Tondelier", "url": "https://legrandcontinent.eu/fr/2026/11/09/tondelier-europe-quil-nous-faut/", "date": "2026-11-09", "type": "declaration", "consulte": "2026-12-11" }
       }

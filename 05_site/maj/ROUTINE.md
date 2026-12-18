@@ -27,6 +27,10 @@ aucune clé `ANTHROPIC_API_KEY`, aucun appel à l'API Claude payante.
 >    - chaque candidat et chaque thème : les mesures de `05_site/data/mesures` ;
 >    - les nouveaux déclarés, en partant de `01_candidats/00_pretendants_non_declares.md`, de LCP, de Public Sénat et des sources primaires.
 >    Chaque information a un lien, une date de publication et une date de consultation. Ne touche pas au bilan (`data/themes`, `data/explications`).
+>    Chaque mesure ajoutée ou modifiée reçoit un `sous_theme` choisi dans la liste `sous_themes` de son thème (`data/themes/<slug>.json`),
+>    recopié à l'identique : n'en invente jamais et n'en crée jamais un nouveau. Deux sous thèmes possibles : celui de l'effet principal
+>    annoncé par le candidat, comme dans `00_cadrage/sous_themes_correspondance.md`. Aucun ne convient : le plus proche, et signale le dans le rapport.
+>    Contrôle ensuite avec `node maj/sous-themes.mjs` (depuis `05_site`) : il doit finir sans rien à corriger.
 > 5. Nouveau candidat : crée `data/candidats/<id>.json`, `data/mesures/<id>.json` (10 thèmes, voir `squeletteMesures` dans `maj/lib.mjs`),
 >    la fiche `01_candidats/<id>.md`, ajoute le dans `00_liste_candidats.md` et retire le de `00_pretendants_non_declares.md`.
 >    Une seule source, ou des sources qui se contredisent : `a_verifier: true`, et la contradiction va dans le rapport, sans trancher.

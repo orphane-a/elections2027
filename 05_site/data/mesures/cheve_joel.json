@@ -12,7 +12,7 @@
     "securite": [
       {
         "texte": "Permettre à chacun de signaler, preuves à l'appui, les abus des agents de la force publique, via l'outil de « Remontée citoyenne ».",
-        "sous_theme": "Contrôle de la force publique",
+        "sous_theme": "Police et gendarmerie",
         "chiffrage": null,
         "source": { "titre": "Joël Chevé, page « Programme »", "url": "https://joelcheve.fr/programme/", "date": null, "type": "site", "consulte": "2026-12-11" }
       }
@@ -21,7 +21,7 @@
     "institutions": [
       {
         "texte": "Séparer le pouvoir exécutif en deux : un pouvoir qui décide et un pouvoir qui applique les décisions au plus près du terrain.",
-        "sous_theme": "Séparation des pouvoirs",
+        "sous_theme": "Constitution et élections",
         "chiffrage": null,
         "source": {
           "titre": "La France adulte, lettre de Joël Chevé aux élus (demande de parrainage)",
@@ -33,7 +33,7 @@
       },
       {
         "texte": "Créer un outil permanent de « remontée citoyenne » pour faire connaître aux institutions les préoccupations de la population.",
-        "sous_theme": "Démocratie participative",
+        "sous_theme": "Référendum et participation",
         "chiffrage": null,
         "source": {
           "titre": "La France adulte, lettre de Joël Chevé aux élus (demande de parrainage)",
@@ -45,7 +45,7 @@
       },
       {
         "texte": "Faire vérifier par la HATVP (Haute Autorité pour la transparence de la vie publique) les déclarations d'intérêts des ministres avant leur nomination.",
-        "sous_theme": "Transparence",
+        "sous_theme": "Éthique et transparence",
         "chiffrage": null,
         "source": { "titre": "Joël Chevé, page « Programme »", "url": "https://joelcheve.fr/programme/", "date": null, "type": "site", "consulte": "2026-12-03" }
       }
@@ -53,13 +53,13 @@
     "europe": [
       {
         "texte": "Soumettre à référendum toute nouvelle adhésion à l'Union européenne.",
-        "sous_theme": "Élargissement",
+        "sous_theme": "Union européenne",
         "chiffrage": null,
         "source": { "titre": "Joël Chevé, page « Programme »", "url": "https://joelcheve.fr/programme/", "date": null, "type": "site", "consulte": "2026-12-03" }
       },
       {
         "texte": "Faire ratifier les traités internationaux les plus engageants après un vote du Parlement.",
-        "sous_theme": "Traités",
+        "sous_theme": "Diplomatie",
         "chiffrage": null,
         "source": { "titre": "Joël Chevé, page « Programme »", "url": "https://joelcheve.fr/programme/", "date": null, "type": "site", "consulte": "2026-12-03" }
       }

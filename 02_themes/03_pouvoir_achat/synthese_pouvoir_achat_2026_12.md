@@ -1,7 +1,7 @@
 # 💶 Pouvoir d'achat : synthèse comparée
 
 Thème : Pouvoir d'achat
-Date de mise à jour : 2026-12-17
+Date de mise à jour : 2026-12-18
 Fichier généré par 05_site/build.mjs à partir de 05_site/data. Ne pas modifier à la main : modifier les JSON.
 
 ## Nathalie Arthaud (Lutte ouvrière)

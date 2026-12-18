@@ -10,13 +10,13 @@
     "sante": [
       {
         "texte": "Mettre fin aux obligations médicales.",
-        "sous_theme": "Libertés et santé",
+        "sous_theme": "Prévention et santé publique",
         "chiffrage": null,
         "source": { "titre": "La Gazette France (AFP), Francis Lalanne en meeting samedi pour lancer sa campagne", "url": "https://www.lagazettefrance.fr/article/presidentielle-francis-lalanne-en-meeting-samedi-pour-lancer-sa-campagne", "date": "2026-08-19", "type": "presse", "consulte": "2026-11-09" }
       },
       {
         "texte": "Reconnaître les médecines alternatives.",
-        "sous_theme": "Médecines alternatives",
+        "sous_theme": "Accès aux soins",
         "chiffrage": null,
         "source": { "titre": "La Gazette France (AFP), Francis Lalanne en meeting samedi pour lancer sa campagne", "url": "https://www.lagazettefrance.fr/article/presidentielle-francis-lalanne-en-meeting-samedi-pour-lancer-sa-campagne", "date": "2026-08-19", "type": "presse", "consulte": "2026-11-09" }
       }
@@ -27,13 +27,13 @@
     "institutions": [
       {
         "texte": "Créer un référendum d'initiative citoyenne (RIC) « en toutes matières ».",
-        "sous_theme": "Démocratie directe",
+        "sous_theme": "Référendum et participation",
         "chiffrage": null,
         "source": { "titre": "La Gazette France (AFP), Francis Lalanne en meeting samedi pour lancer sa campagne", "url": "https://www.lagazettefrance.fr/article/presidentielle-francis-lalanne-en-meeting-samedi-pour-lancer-sa-campagne", "date": "2026-08-19", "type": "presse", "consulte": "2026-11-09" }
       },
       {
         "texte": "Abroger les lois Pleven (provocation à la haine raciale), Gayssot (négationnisme) et Avia (haine en ligne).",
-        "sous_theme": "Libertés publiques",
+        "sous_theme": "Constitution et élections",
         "chiffrage": null,
         "source": { "titre": "La Gazette France (AFP), Francis Lalanne en meeting samedi pour lancer sa campagne", "url": "https://www.lagazettefrance.fr/article/presidentielle-francis-lalanne-en-meeting-samedi-pour-lancer-sa-campagne", "date": "2026-08-19", "type": "presse", "consulte": "2026-11-09" }
       }

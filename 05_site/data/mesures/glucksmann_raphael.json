@@ -12,13 +12,13 @@
       },
       {
         "texte": "Il propose un service civique obligatoire de dix mois pour les jeunes.",
-        "sous_theme": "Jeunesse",
+        "sous_theme": "École",
         "chiffrage": null,
         "source": { "titre": "Public Sénat, annonce de candidature sur TF1", "url": "https://www.publicsenat.fr/actualites/politique/fiscalite-ecole-immigration-ce-que-propose-raphael-glucksmann", "date": "2026-08-24", "type": "presse", "consulte": "2026-11-09" }
       },
       {
         "texte": "Il propose de relancer les colonies de vacances et de garantir un séjour collectif à chaque enfant.",
-        "sous_theme": "Jeunesse",
+        "sous_theme": "École",
         "chiffrage": null,
         "source": { "titre": "Public Sénat, annonce de candidature sur TF1", "url": "https://www.publicsenat.fr/actualites/politique/fiscalite-ecole-immigration-ce-que-propose-raphael-glucksmann", "date": "2026-08-24", "type": "presse", "consulte": "2026-11-09" }
       }
@@ -46,19 +46,19 @@
     "pouvoir_achat": [
       {
         "texte": "Il propose de taxer les très grandes successions pour baisser la CSG sur les salaires et augmenter le salaire net.",
-        "sous_theme": "Salaires",
+        "sous_theme": "Salaires et revenus",
         "chiffrage": "Recette annoncée : 15 Md€ par an, reversée sur les fiches de paie (environ 200 € net de plus par mois selon le candidat).",
         "source": { "titre": "Public Sénat, premier débat de la primaire de la gauche (TF1-LCI)", "url": "https://www.publicsenat.fr/actualites/politique/primaire-de-la-gauche-echanges-tendus-sur-les-alliances-avec-lfi-gaza-ukraine-que-retenir-du-1er-debat-entre-les-candidats", "date": "2026-09-24", "type": "presse", "consulte": "2026-11-09" }
       },
       {
         "texte": "Il propose de tripler le chèque énergie pour les ménages modestes et moyens qui utilisent leur voiture pour aller travailler.",
-        "sous_theme": "Énergie et carburants",
+        "sous_theme": "Prix et énergie",
         "chiffrage": null,
         "source": { "titre": "LCP, premier débat de la primaire de gauche (LCI)", "url": "https://lcp.fr/actualites/accord-avec-lfi-moyen-orient-pouvoir-d-achat-ce-qu-il-faut-retenir-du-premier-debat-de", "date": "2026-09-23", "type": "presse", "consulte": "2026-11-09" }
       },
       {
         "texte": "Il soutient la création d'un statut pour les parents seuls.",
-        "sous_theme": "Familles",
+        "sous_theme": "Aides et prestations sociales",
         "chiffrage": null,
         "source": { "titre": "LCP, dernier débat de la primaire socialiste sur BFMTV", "url": "https://lcp.fr/actualites/glucksmann-face-a-royal-divisions-sur-lfi-lycees-ce-qu-il-faut-retenir-du-dernier-debat", "date": "2026-10-04", "type": "presse", "consulte": "2026-11-09" }
       }
@@ -78,7 +78,7 @@
       },
       {
         "texte": "Il propose de proclamer un « état d'urgence industriel » pour les secteurs menacés par la concurrence chinoise.",
-        "sous_theme": "Industrie",
+        "sous_theme": "Entreprises et industrie",
         "chiffrage": null,
         "source": { "titre": "LCP, meeting de lancement de campagne à Aubervilliers", "url": "https://lcp.fr/actualites/gagner-en-2027-raphael-glucksmann-lance-sa-campagne-et-veut-ramener-la-gauche-au-pouvoir", "date": "2026-06-14", "type": "presse", "consulte": "2026-11-09" }
       }
@@ -86,7 +86,7 @@
     "sante": [
       {
         "texte": "Il propose de « démarchandiser » les Ehpad et les crèches, c'est-à-dire de les sortir d'une logique commerciale.",
-        "sous_theme": "Grand âge et petite enfance",
+        "sous_theme": "Accès aux soins",
         "chiffrage": null,
         "source": { "titre": "Place publique, « Raphaël Glucksmann - Sa lettre aux Français »", "url": "https://place-publique.eu/posts/2fgDdljEIy36rgxBjRyiQZ/raphael-glucksmann-sa-lettre-aux-francais", "date": "2026-08-25", "type": "site", "consulte": "2026-11-09" }
       }
@@ -94,19 +94,19 @@
     "logement": [
       {
         "texte": "Loger en trois semaines les 3 000 enfants qui dorment dans la rue.",
-        "sous_theme": "Sans-abrisme",
+        "sous_theme": "Rénovation et mal logement",
         "chiffrage": null,
         "source": { "titre": "LCP, ce qu'il faut retenir du débat présidentiel sur LCI", "url": "https://lcp.fr/actualites/logement-associations-jeunesse-ce-qu-il-faut-retenir-du-debat-presidentiel-sur-lci", "date": "2026-11-17", "type": "presse", "consulte": "2026-11-20" }
       },
       {
         "texte": "S'inspirer du modèle finlandais du « logement d'abord » : fournir un logement durable aux personnes sans domicile.",
-        "sous_theme": "Sans-abrisme",
+        "sous_theme": "Rénovation et mal logement",
         "chiffrage": null,
         "source": { "titre": "Sud Radio (AFP), la France peut-elle s'inspirer du modèle finlandais contre le sans-abrisme vanté par Glucksmann ?", "url": "https://www.sudradio.fr/societe/verification-la-france-peut-elle-sinspirer-du-modele-finlandais-contre-le-sans-abrisme-vante-par-glucksmann", "date": "2026-11-17", "type": "presse", "consulte": "2026-11-20" }
       },
       {
         "texte": "Installer 1 million de pompes à chaleur louées 1 euro par jour, en priorité dans les logements chauffés au fioul ou au gaz.",
-        "sous_theme": "Rénovation énergétique",
+        "sous_theme": "Rénovation et mal logement",
         "chiffrage": null,
         "source": { "titre": "Révolution écologique : les premiers 100 jours (livret de campagne, première partie)", "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_100_jours_revolution_ecologique_accessible.pdf", "date": "2026-11-09", "type": "programme", "consulte": "2026-11-20" }
       }
@@ -114,13 +114,13 @@
     "securite": [
       {
         "texte": "Il propose de faire adopter la proposition de loi intégrale transpartisane contre les violences sexistes et sexuelles faites aux femmes et aux enfants.",
-        "sous_theme": "Violences sexuelles",
+        "sous_theme": "Justice",
         "chiffrage": null,
         "source": { "titre": "LCP, meeting de lancement de campagne à Aubervilliers", "url": "https://lcp.fr/actualites/gagner-en-2027-raphael-glucksmann-lance-sa-campagne-et-veut-ramener-la-gauche-au-pouvoir", "date": "2026-06-14", "type": "presse", "consulte": "2026-11-09" }
       },
       {
         "texte": "Consacrer 1 milliard d'euros à la sécurité civile dès juin 2027 contre les canicules et les incendies, avec un fonds d'indemnisation des sinistrés.",
-        "sous_theme": "Sécurité civile",
+        "sous_theme": "Police et gendarmerie",
         "chiffrage": "1 milliard d'euros dès juin 2027",
         "source": { "titre": "Révolution écologique : les premiers 100 jours (livret de campagne, première partie)", "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_100_jours_revolution_ecologique_accessible.pdf", "date": "2026-11-09", "type": "programme", "consulte": "2026-11-20" }
       }
@@ -128,13 +128,13 @@
     "immigration": [
       {
         "texte": "Il propose une convention citoyenne sur l'immigration, avec des citoyens tirés au sort, dont les propositions sont ensuite votées au Parlement.",
-        "sous_theme": "Méthode",
+        "sous_theme": "Séjour et nationalité",
         "chiffrage": null,
         "source": { "titre": "Public Sénat, annonce de candidature sur TF1", "url": "https://www.publicsenat.fr/actualites/politique/fiscalite-ecole-immigration-ce-que-propose-raphael-glucksmann", "date": "2026-08-24", "type": "presse", "consulte": "2026-11-09" }
       },
       {
         "texte": "Il propose de régulariser les travailleurs sans papiers.",
-        "sous_theme": "Régularisations",
+        "sous_theme": "Séjour et nationalité",
         "chiffrage": null,
         "source": { "titre": "LCP, dernier débat de la primaire socialiste sur BFMTV", "url": "https://lcp.fr/actualites/glucksmann-face-a-royal-divisions-sur-lfi-lycees-ce-qu-il-faut-retenir-du-dernier-debat", "date": "2026-10-04", "type": "presse", "consulte": "2026-11-09" }
       }
@@ -142,19 +142,19 @@
     "institutions": [
       {
         "texte": "Inscrire dans l'article 1 de la Constitution que la République est écologique, et déclarer l'état d'urgence écologique.",
-        "sous_theme": "Constitution",
+        "sous_theme": "Constitution et élections",
         "chiffrage": null,
         "source": { "titre": "Révolution écologique : les premiers 100 jours (livret de campagne, première partie)", "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_100_jours_revolution_ecologique_accessible.pdf", "date": "2026-11-09", "type": "programme", "consulte": "2026-11-20" }
       },
       {
         "texte": "Adopter une loi de programmation écologique, sur le modèle de la loi de programmation militaire, qui s'impose chaque année aux lois de finances.",
-        "sous_theme": "Lois de programmation",
+        "sous_theme": "État et collectivités",
         "chiffrage": null,
         "source": { "titre": "Glucksmann 2027, livret « Révolution pour sortir des énergies fossiles : les premiers 100 jours », p. 14", "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_100_jours_revolution_ecologique_accessible.pdf", "date": "2026-11-09", "type": "programme", "consulte": "2026-12-03" }
       },
       {
         "texte": "Instaurer la proportionnelle aux élections législatives dès son élection, avant de dissoudre l'Assemblée nationale.",
-        "sous_theme": "Mode de scrutin",
+        "sous_theme": "Constitution et élections",
         "chiffrage": null,
         "source": { "titre": "LCP, Présidentielle 2027 : Raphaël Glucksmann promet la proportionnelle avant de dissoudre l'Assemblée", "url": "https://lcp.fr/actualites/presidentielle-2027-raphael-glucksmann-promet-la-proportionnelle-avant-de-dissoudre-l", "date": "2026-12-07", "type": "presse", "consulte": "2026-12-11" }
       }
@@ -162,19 +162,19 @@
     "europe": [
       {
         "texte": "Il propose de renforcer l'aide à l'Ukraine en la finançant par la saisie des avoirs publics russes gelés en Europe.",
-        "sous_theme": "Ukraine",
+        "sous_theme": "Diplomatie",
         "chiffrage": null,
         "source": { "titre": "LCP, dernier débat de la primaire socialiste sur BFMTV", "url": "https://lcp.fr/actualites/glucksmann-face-a-royal-divisions-sur-lfi-lycees-ce-qu-il-faut-retenir-du-dernier-debat", "date": "2026-10-04", "type": "presse", "consulte": "2026-11-09" }
       },
       {
         "texte": "Il soutient la suspension de l'accord commercial entre l'Union européenne et Israël.",
-        "sous_theme": "Relations extérieures",
+        "sous_theme": "Diplomatie",
         "chiffrage": null,
         "source": { "titre": "Public Sénat, premier débat de la primaire de la gauche (TF1-LCI)", "url": "https://www.publicsenat.fr/actualites/politique/primaire-de-la-gauche-echanges-tendus-sur-les-alliances-avec-lfi-gaza-ukraine-que-retenir-du-1er-debat-entre-les-candidats", "date": "2026-09-24", "type": "presse", "consulte": "2026-11-09" }
       },
       {
         "texte": "Il propose de supprimer le droit de veto au sein de l'Union européenne et de lancer un grand emprunt européen.",
-        "sous_theme": "Fonctionnement de l'UE",
+        "sous_theme": "Union européenne",
         "chiffrage": null,
         "source": { "titre": "LCP, premières lignes du programme (livre « Nous avons encore envie »)", "url": "https://lcp.fr/actualites/presidentielle-raphael-glucksmann-devoile-les-premieres-lignes-de-son-possible-programme", "date": "2026-05-26", "type": "presse", "consulte": "2026-11-09" }
       }

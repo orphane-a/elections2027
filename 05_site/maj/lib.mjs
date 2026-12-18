@@ -183,3 +183,44 @@ export function texteRapport(r, { contradictions = [] } = {}) {
     `Contradictions : ${contradictions.length ? contradictions.join(' ; ') : 'aucune'}`,
   ].join('\n');
 }
+
+// ---------- Sous thèmes (ticket 110) ----------
+// Chaque thème déclare entre 2 et 4 sous thèmes ; chaque mesure porte exactement un libellé de cette liste.
+export const MIN_SOUS_THEMES = 2;
+export const MAX_SOUS_THEMES = 4;
+const extrait = (t) => { const s = String(t || ''); return s.length > 90 ? `${s.slice(0, 89)}…` : s; };
+
+// Problèmes de sous thèmes. themes : { slug: { sous_themes } } ; mesures : [{ id, themes: { slug: [mesure] } }] ;
+// noms : { slug: nom affiché }. Renvoie une liste de phrases, vide si tout est rangé.
+export function problemesSousThemes(themes, mesures, noms = {}) {
+  const pb = [];
+  const nom = (slug) => noms[slug] || slug;
+  for (const [slug, t] of Object.entries(themes)) {
+    const l = t?.sous_themes;
+    if (!Array.isArray(l) || l.length < MIN_SOUS_THEMES || l.length > MAX_SOUS_THEMES) {
+      pb.push(`thème à ${Array.isArray(l) ? l.length : 0} sous thèmes : ${nom(slug)} (attendu ${MIN_SOUS_THEMES} à ${MAX_SOUS_THEMES})`);
+    } else if (new Set(l).size !== l.length) pb.push(`sous thème en double : ${nom(slug)}`);
+  }
+  for (const m of mesures) for (const [slug, liste] of Object.entries(m?.themes || {})) for (const x of liste || []) {
+    const ref = themes[slug]?.sous_themes || [];
+    if (!x.sous_theme) pb.push(`sous thème manquant : ${m.id} / ${nom(slug)}. Mesure : « ${extrait(x.texte)} »`);
+    else if (!ref.includes(x.sous_theme)) pb.push(`sous thème hors liste : ${m.id} / ${nom(slug)}, « ${x.sous_theme} » n'est pas dans la liste du thème (${ref.join(', ')}). Mesure : « ${extrait(x.texte)} »`);
+  }
+  return pb;
+}
+
+// Nombre de mesures par thème et par sous thème, dans l'ordre de la liste du thème (sert à repérer un sous thème trop chargé).
+export function compterSousThemes(themes, mesures) {
+  const compte = {};
+  for (const [slug, t] of Object.entries(themes)) compte[slug] = Object.fromEntries((t?.sous_themes || []).map((s) => [s, 0]));
+  for (const m of mesures) for (const [slug, liste] of Object.entries(m?.themes || {})) for (const x of liste || []) {
+    if (compte[slug] && x.sous_theme in compte[slug]) compte[slug][x.sous_theme]++;
+  }
+  return compte;
+}
+
+// Lit data/themes et data/mesures d'un dossier 05_site.
+export function lireSousThemes(site) {
+  const lireDos = (d) => fs.readdirSync(path.join(site, 'data', d)).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(fs.readFileSync(path.join(site, 'data', d, f), 'utf8')));
+  return { themes: Object.fromEntries(lireDos('themes').map((t) => [t.slug, t])), mesures: lireDos('mesures') };
+}

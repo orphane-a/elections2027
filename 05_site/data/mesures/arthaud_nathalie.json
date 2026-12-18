@@ -15,13 +15,13 @@
     "pouvoir_achat": [
       {
         "texte": "Porter le SMIC à 2 200 euros nets et indexer salaires, retraites et pensions sur l'inflation.",
-        "sous_theme": "Salaires",
+        "sous_theme": "Salaires et revenus",
         "chiffrage": null,
         "source": { "titre": "Dépliant de campagne de Nathalie Arthaud, « Le camp des travailleurs »", "url": "https://www.lutte-ouvriere.org/portail/documents/depliant-campagne-209499.html", "date": "2026-11-03", "type": "site", "consulte": "2026-11-09" }
       },
       {
         "texte": "Obliger TotalEnergies à vendre son carburant à prix coûtant.",
-        "sous_theme": "Énergie",
+        "sous_theme": "Prix et énergie",
         "chiffrage": null,
         "source": { "titre": "Lutte ouvrière, discours de Nathalie Arthaud au meeting de Paris", "url": "https://www.lutte-ouvriere.org/portail/brochures/meeting-26-septembre-2026-discours-nathalie-arthaud-197446.html", "date": "2026-09-26", "type": "declaration", "consulte": "2026-11-09" }
       }
@@ -29,19 +29,19 @@
     "travail": [
       {
         "texte": "Interdire les licenciements : en cas de baisse d'activité, personne n'est licencié et les salaires sont maintenus.",
-        "sous_theme": "Emploi",
+        "sous_theme": "Emploi et chômage",
         "chiffrage": null,
         "source": { "titre": "Lutte ouvrière, discours de Nathalie Arthaud au meeting de Paris", "url": "https://www.lutte-ouvriere.org/portail/brochures/meeting-26-septembre-2026-discours-nathalie-arthaud-197446.html", "date": "2026-09-26", "type": "declaration", "consulte": "2026-11-09" }
       },
       {
         "texte": "Répartir le travail entre tous en réduisant les horaires, sans perte de salaire.",
-        "sous_theme": "Temps de travail",
+        "sous_theme": "Temps et conditions de travail",
         "chiffrage": null,
         "source": { "titre": "Dépliant de campagne de Nathalie Arthaud, « Le camp des travailleurs »", "url": "https://www.lutte-ouvriere.org/portail/documents/depliant-campagne-209499.html", "date": "2026-11-03", "type": "site", "consulte": "2026-11-09" }
       },
       {
         "texte": "Supprimer le secret commercial et bancaire et rendre publiques les comptabilités des entreprises et des fortunes privées.",
-        "sous_theme": "Entreprises",
+        "sous_theme": "Entreprises et industrie",
         "chiffrage": null,
         "source": { "titre": "Dépliant de campagne de Nathalie Arthaud, « Le camp des travailleurs »", "url": "https://www.lutte-ouvriere.org/portail/documents/depliant-campagne-209499.html", "date": "2026-11-03", "type": "site", "consulte": "2026-11-09" }
       }
@@ -57,7 +57,7 @@
     "logement": [
       {
         "texte": "Confisquer les profits des grandes entreprises pour financer notamment la construction de logements.",
-        "sous_theme": "Construction",
+        "sous_theme": "Construction et logement social",
         "chiffrage": null,
         "source": { "titre": "Lutte ouvrière, discours de Nathalie Arthaud au meeting de Paris", "url": "https://www.lutte-ouvriere.org/portail/brochures/meeting-26-septembre-2026-discours-nathalie-arthaud-197446.html", "date": "2026-09-26", "type": "declaration", "consulte": "2026-11-09" }
       }
@@ -66,7 +66,7 @@
     "immigration": [
       {
         "texte": "Refuser la « préférence nationale » et défendre les mêmes droits pour tous les travailleurs, quelle que soit leur origine.",
-        "sous_theme": "Droits des étrangers",
+        "sous_theme": "Intégration et droits",
         "chiffrage": null,
         "source": { "titre": "Dépliant de campagne de Nathalie Arthaud, « Le camp des travailleurs »", "url": "https://www.lutte-ouvriere.org/portail/documents/depliant-campagne-209499.html", "date": "2026-11-03", "type": "site", "consulte": "2026-11-09" }
       }
