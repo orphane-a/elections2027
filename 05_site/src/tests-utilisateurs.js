@@ -39,15 +39,15 @@
     },
     2: {
       titre: 'Je compare deux candidats', minutes: 5,
-      consigne: function (t) { return 'Un proche pense que ' + t.c[0] + ' et ' + t.c[1] + ' proposent à peu près la même chose sur le thème ' + t.t + '. Trouvez une différence importante entre eux, puis expliquez avec vos mots ce que veut dire l\'étiquette sur une mesure chiffrée.'; },
+      consigne: function (t) { return 'Un proche pense que ' + t.c[0] + ' et ' + t.c[1] + ' proposent à peu près la même chose sur le thème ' + t.t + '. Trouvez une différence importante entre eux, puis regardez l\'étiquette affichée sous une de leurs mesures.'; },
       taches: [
         { id: 'T1', texte: function (t) { return 'Affichez les propositions de ' + t.c[0] + ' et de ' + t.c[1] + ' sur le thème ' + t.t + '.'; } },
         { id: 'T2', texte: function () { return 'Écrivez avec vos mots une différence importante entre eux.'; }, champ: { cle: 's2_t2_difference', label: 'Une différence importante', long: true } },
-        { id: 'T3', texte: function () { return 'Regardez l\'étiquette d\'une mesure chiffrée : on vous demandera ensuite ce qu\'elle veut dire.'; } },
+        { id: 'T3', texte: function (t) { return 'Ouvrez une mesure de ' + t.c[0] + ' ou de ' + t.c[1] + ' et regardez l\'étiquette affichée dessous : on vous demandera ensuite ce qu\'elle veut dire.'; } },
       ],
       questions: [
         'Sur une échelle de 1 (très difficile) à 5 (très facile), comment était cette comparaison ?',
-        'Avec vos mots, que signifie l\'étiquette sur les mesures chiffrées ?',
+        'Avec vos mots, que signifie l\'étiquette que vous avez vue sous la mesure ?',
         'Cette étiquette vous a t elle semblé neutre, trop sévère ou trop indulgente ? Pourquoi ?',
         'Comment comparez vous habituellement deux candidats aujourd\'hui ?',
         'Qu\'auriez vous aimé avoir pour comparer plus vite (un tableau, un résumé, un filtre) ?',
@@ -80,8 +80,19 @@
   ];
 
   // ---------- État de la session de test (onglet en cours) ----------
-  var etat = lire('sessionStorage', SS.etat, null);
-  function sauver() { ecrire('sessionStorage', SS.etat, etat); }
+  // Gardé dans localStorage (et non plus par onglet) : le panneau suit le testeur même si une page s'ouvre
+  // dans un nouvel onglet. Un test sans activité depuis 2 heures est oublié.
+  var OUBLI_MS = 2 * 60 * 60 * 1000;
+  var etat = (function () {
+    var e = lire('localStorage', SS.etat, null) || lire('sessionStorage', SS.etat, null);
+    if (e && e.maj && Date.now() - e.maj > OUBLI_MS) { ecrire('localStorage', SS.etat, null); return null; }
+    return e;
+  })();
+  ecrire('sessionStorage', SS.etat, null);
+  function sauver() {
+    if (etat) etat.maj = Date.now();
+    ecrire('localStorage', SS.etat, etat);
+  }
   var noms = function () { return { t: etat.tirage.theme_nom, c: etat.tirage.candidats.map(function (c) { return c.nom; }) }; };
   var suiviActif = function () { return !!(etat && etat.id && etat.etape !== 'merci' && etat.etape !== 'erreur'); };
 
@@ -262,6 +273,7 @@
   function etapeLib() {
     return { chargement: 'chargement', consigne: 'consigne', bloque: 'je n\'y arrive pas', tache: 'tache ' + ((etat.tache || 0) + 1), questions: 'question ' + ((etat.question || 0) + 1), finales: 'question finale ' + ((etat.question || 0) + 1), merci: 'remerciement' }[etat.etape] || etat.etape;
   }
+  var fond = null;
   function afficherPanneau(focus) {
     if (!panneau) {
       panneau = el('aside', { class: 'tu-panneau', 'aria-label': 'Test de la version bêta' });
@@ -271,6 +283,15 @@
     var y = window.scrollY;
     var reduit = etat.etape === 'tache' || etat.etape === 'bloque';
     panneau.className = 'tu-panneau' + (reduit ? ' tu-reduit' : '');
+    // Grand panneau (consigne, questions) : la page derrière est grisée et ne réagit pas, l'important est le panneau.
+    // Pendant la mission, le panneau se réduit et le site redevient utilisable.
+    if (!reduit && !fond) {
+      fond = el('div', { class: 'tu-fond', 'aria-hidden': 'true', on: { click: function () {
+        if (!panneau) return;
+        panneau.classList.remove('tu-signal'); void panneau.offsetWidth; panneau.classList.add('tu-signal');
+      } } });
+      document.body.insertBefore(fond, panneau);
+    } else if (reduit && fond) { fond.remove(); fond = null; }
     panneau.textContent = '';
     var titre = { consigne: 'Test de la version bêta', tache: 'Votre mission, étape ' + ((etat.tache || 0) + 1) + ' sur ' + (etat.scenario ? SCENARIOS[etat.scenario].taches.length : ''), bloque: 'Votre mission', questions: 'Quelques questions', finales: 'Dernières questions', merci: 'Terminé' }[etat.etape] || 'Test de la version bêta';
     var tete = el('div', { class: 'tu-tete' }, [el('p', { class: 'tu-tete-t', text: titre })]);
@@ -288,6 +309,7 @@
   }
   function fermerPanneau() {
     if (panneau) { panneau.remove(); panneau = null; }
+    if (fond) { fond.remove(); fond = null; }
   }
   function vueChargement(c) { c.appendChild(el('p', { text: 'Préparation du test…' })); }
   function vueErreur(c) {
@@ -639,7 +661,13 @@
       if (s === 1 && page === 'candidat-' + cands[0] && cible.closest('#theme-' + th)) reussir('T2');
       if (s === 3 && page === th && cible.closest('#vote')) reussir('T2');
     }
-    if (type === 'etiquette' && s === 2) reussir('T3');
+    // Étiquette d'une mesure d'un des deux candidats : sur la page du thème (leur carte) ou sur leur fiche (bloc du thème).
+    // Comptée seulement pendant l'étape 3 : les mesures ouvertes à l'étape 1 montrent déjà une étiquette, sans que ce soit le but.
+    if (type === 'etiquette' && s === 2 && SCENARIOS[2].taches[etat.tache].id === 'T3') {
+      var surCarte = page === th && cands.indexOf(idCarte) > -1;
+      var surFiche = cands.some(function (c) { return page === 'candidat-' + c; }) && cible.closest && cible.closest('#theme-' + th);
+      if (surCarte || surFiche) reussir('T3');
+    }
   }
 
   // ---------- 6. Suivi du parcours (seulement pendant une session de test) ----------
@@ -649,7 +677,7 @@
     var p = h <= 0 ? 100 : Math.round(Math.min(1, (window.scrollY || 0) / h) * 100);
     if (p > profondeur) profondeur = p;
   }
-  var horsSite = function (n) { return n.closest && n.closest('.tu-panneau, .tu-voile, .tu-aide'); };
+  var horsSite = function (n) { return n.closest && n.closest('.tu-panneau, .tu-voile, .tu-aide, .tu-fond'); };
   function libelle(n) {
     var t = n.getAttribute('aria-label') || n.textContent || '';
     return t.replace(/\s+/g, ' ').trim().slice(0, 60);
@@ -688,12 +716,11 @@
           if (n.getAttribute('aria-expanded') !== 'true') return;
           detecter('mesure', n);
           var det = document.getElementById(n.getAttribute('aria-controls'));
-          // Mesure dépliée : son étiquette s'affiche. Tâche 3 du scénario 2 : une mesure chiffrée,
-          // ou n'importe quelle mesure si la page n'en a aucune de chiffrée.
+          // Mesure dépliée : son étiquette s'affiche (chiffrée ou « Mesure non chiffrée par le parti »).
+          // Tâche 3 du scénario 2 : une mesure d'un des deux candidats tirés (voir detecter).
           if (det && det.querySelector('.nivbloc')) {
-            var chiffree = !!det.querySelector('.chiffre');
-            noter('tooltip_open', 'etiquette ' + n.getAttribute('aria-controls'), { chiffree: chiffree });
-            if (chiffree || !document.querySelector('.mdet .chiffre')) detecter('etiquette', n);
+            noter('tooltip_open', 'etiquette ' + n.getAttribute('aria-controls'), { chiffree: !!det.querySelector('.chiffre') });
+            detecter('etiquette', n);
           }
         }, 0);
       }

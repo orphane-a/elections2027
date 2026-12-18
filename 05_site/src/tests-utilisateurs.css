@@ -86,3 +86,9 @@
   100%{transform:translate(var(--dx),calc(var(--dy) + 640px)) rotate(var(--rot));opacity:0}
 }
 @media (prefers-reduced-motion:reduce){.tu-confettis{display:none}}
+
+/* Fond grisé derrière le grand panneau (consigne, questions) */
+.tu-fond{position:fixed;inset:0;z-index:65;background:rgba(20,32,46,.68);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.tu-panneau.tu-signal{animation:tu-signal .45s ease-in-out}
+@keyframes tu-signal{25%{transform:translateX(-8px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+@media (prefers-reduced-motion:reduce){.tu-panneau.tu-signal{animation:none}}

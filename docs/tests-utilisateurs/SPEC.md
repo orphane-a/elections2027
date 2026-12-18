@@ -86,18 +86,20 @@ Questions d’entretien :
 - Qu’est ce qui vous ferait faire confiance à une information sur un programme ?
 - Quelle information vous a manqué pour bien comprendre une mesure ?
 ### 📗 Scénario 2 : je compare deux candidats
-Consigne lue par le testeur. « Un proche pense que {candidat A} et {candidat B} proposent à peu près la même chose sur le thème {thème}. Trouvez une différence importante entre eux, puis expliquez avec vos mots ce que veut dire l’étiquette sur une mesure chiffrée. »
+Consigne lue par le testeur. « Un proche pense que {candidat A} et {candidat B} proposent à peu près la même chose sur le thème {thème}. Trouvez une différence importante entre eux, puis regardez l’étiquette affichée sous une de leurs mesures. »
+
+> Modifié le 18 décembre 2026 : seules 39 mesures sur 696 sont chiffrées (aucune en Éducation), la tâche porte donc sur l’étiquette de n’importe quelle mesure des deux candidats tirés, y compris « Mesure non chiffrée par le parti ».
 Tâche
 Réussite détectée automatiquement
 T1. Afficher les deux candidats tirés sur le thème tiré
 Vue de la comparaison, ou ouverture des deux blocs candidat du thème tiré
 T2. Formuler une différence principale
 Champ texte libre dans le panneau
-T3. Comprendre l’étiquette d’une mesure chiffrée
+T3. Comprendre l’étiquette d’une mesure (de l’un des deux candidats)
 Ouverture d’au moins une infobulle d’étiquette
 Questions d’entretien :
 - Sur une échelle de 1 à 5, comment était cette comparaison ?
-- Avec vos mots, que signifie l’étiquette sur les mesures chiffrées ?
+- Avec vos mots, que signifie l’étiquette que vous avez vue sous la mesure ?
 - Cette étiquette vous a t elle semblé neutre, trop sévère ou trop indulgente ? Pourquoi ?
 - Comment comparez vous habituellement deux candidats aujourd’hui ?
 - Qu’auriez vous aimé avoir pour comparer plus vite (un tableau, un résumé, un filtre) ?
