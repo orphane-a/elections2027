@@ -12,7 +12,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
-import { SCENARIOS, MAX_LOT, tirer, cleTirage, scenarioPropose, nettoyerContexte, nettoyerEvenement, nettoyerReponse, resumer } from './lib.mjs';
+import { SCENARIOS, MAX_LOT, tirer, cleTirage, scenarioPropose, nettoyerContexte, nettoyerEvenement, nettoyerReponse, resumer, combinaisons } from './lib.mjs';
 
 const ICI = path.dirname(fileURLToPath(import.meta.url));
 const DB = process.env.DB || path.join(ICI, 'donnees', 'retours.sqlite');
@@ -184,6 +184,9 @@ async function router(req, res) {
         scenario, cle: t.cle, theme: t.theme, theme_nom: th?.nom || t.theme, bilan_maj: th?.bilan_maj || null, redraw_used: !!redraw,
         candidats: t.candidats.map((id) => ({ id, nom: th?.candidats.find((c) => c.id === id)?.nom || id })),
         chiffrees: scenario === 2 ? (th?.chiffrees || []).slice(0, 200) : undefined,
+        promesses: scenario === 3 ? th?.promesses || 0 : undefined,
+        // « Tirer un autre sujet » n'a de sens que s'il existe un autre sujet pour ce scénario.
+        autre_possible: combinaisons(d, scenario).length > 1,
       });
     }
     if (r[2] === 'complete') { q.terminer.run(Date.now(), s.id); return envoyer(res, 200, { ok: true }); }

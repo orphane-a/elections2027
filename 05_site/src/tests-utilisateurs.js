@@ -57,20 +57,26 @@
         'Avez vous cherché un candidat ou un thème sans le trouver ?',
       ],
     },
+    // Scénario 3 : les promesses 2022 du parti sortant (ticket 120) quand le thème en affiche (t.p),
+    // sinon le bilan du mandat seul (textes d'origine).
     3: {
-      titre: 'Je vérifie un bilan', minutes: 4,
-      consigne: function (t) { return 'Un ami vous dit que le dernier mandat a bien tenu ses engagements sur le thème ' + t.t + '. Retrouvez ce que dit le bilan du mandat sur ce thème, puis trouvez la source qui confirme ou contredit votre ami.'; },
+      titre: 'Je vérifie un engagement du mandat', minutes: 4,
+      consigne: function (t) {
+        return t.p
+          ? 'Un ami vous dit que le dernier mandat a bien tenu ses engagements sur le thème ' + t.t + '. Retrouvez ce qui avait été promis en 2022, puis vérifiez avec une preuve si un de ces engagements a été tenu.'
+          : 'Un ami vous dit que le dernier mandat a bien tenu ses engagements sur le thème ' + t.t + '. Retrouvez ce que dit le bilan du mandat sur ce thème, puis trouvez la source qui confirme ou contredit votre ami.';
+      },
       taches: [
-        { id: 'T1', texte: function (t) { return 'Trouvez ce que dit le bilan du mandat sur le thème ' + t.t + '.'; } },
-        { id: 'T2', texte: function () { return 'Ouvrez la source qui confirme ou contredit votre ami.'; } },
+        { id: 'T1', texte: function (t) { return t.p ? 'Trouvez ce qui avait été promis en 2022 sur le thème ' + t.t + ', dans le bilan du mandat.' : 'Trouvez ce que dit le bilan du mandat sur le thème ' + t.t + '.'; } },
+        { id: 'T2', texte: function (t) { return t.p ? 'Choisissez un engagement et ouvrez la preuve qui montre s\'il a été tenu.' : 'Ouvrez la source qui confirme ou contredit votre ami.'; } },
         { id: 'T3', texte: function () { return 'Repérez la date de mise à jour du bilan et notez la ici.'; }, champ: { cle: 's3_t3_date', label: 'Date de mise à jour', long: false } },
       ],
       questions: [
         'Sur une échelle de 1 (très difficile) à 5 (très facile), comment était cette vérification ?',
-        'Où avez vous cherché le bilan en premier, et était ce là où vous l\'attendiez ?',
-        'Les sources affichées suffisent elles à vous convaincre ? Qu\'est ce qui manque ?',
+        'Où avez vous cherché ce qui avait été promis en premier, et était ce là où vous l\'attendiez ?',
+        'Les mots utilisés pour dire si un engagement est tenu (Réalisé, Réalisé en partie, Non réalisé…) vous paraissent ils clairs et neutres ? Pourquoi ?',
+        'Les preuves affichées suffisent elles à vous convaincre ? Qu\'est ce qui manque ?',
         'Comment savez vous que les informations sont à jour ?',
-        'Quand un proche affirme un fait politique, comment le vérifiez vous d\'habitude ?',
         'Qu\'est ce qui vous ferait partager, ou non, ce site autour de vous ?',
       ],
     },
@@ -96,7 +102,7 @@
     if (etat) etat.maj = Date.now();
     ecrire('localStorage', SS.etat, etat);
   }
-  var noms = function () { return { t: etat.tirage.theme_nom, c: etat.tirage.candidats.map(function (c) { return c.nom; }), m: etat.cible || null }; };
+  var noms = function () { return { t: etat.tirage.theme_nom, c: etat.tirage.candidats.map(function (c) { return c.nom; }), m: etat.cible || null, p: (etat.tirage.promesses || 0) > 0 }; };
   function de(nom) { return /^[aeiouyéèêàâîôû]/i.test(nom) ? 'd\'' + nom : 'de ' + nom; }
   function court(t) { t = String(t || ''); return t.length > 110 ? t.slice(0, 107).replace(/\s+\S*$/, '') + '…' : t; }
   // Scénario 2 : choisit la mesure chiffrée à ouvrir, parmi celles que le testeur n'a pas encore ouvertes,
@@ -369,7 +375,7 @@
     var liens = el('div', { class: 'tu-liens' }, [
       bouton('Essayer un autre scénario', 'tu-lien', function () { etat.scenario = etat.scenario % 3 + 1; etat.redraw = false; sauver(); tirer(false); }),
     ]);
-    if (!etat.redraw) liens.appendChild(bouton('Tirer un autre sujet', 'tu-lien', function () { tirer(true); }));
+    if (!etat.redraw && etat.tirage.autre_possible !== false) liens.appendChild(bouton('Tirer un autre sujet', 'tu-lien', function () { tirer(true); }));
     c.appendChild(liens);
     c.appendChild(el('p', { class: 'tu-mini', text: 'Vous pouvez quitter le test à tout moment avec le bouton en haut, ou la touche Échap.' }));
   }
@@ -666,7 +672,8 @@
     }
     var page = slugPage(), th = etat.tirage.theme, cands = etat.tirage.candidats.map(function (c) { return c.id; });
     // Scénario 3, tâche 1 : la section bilan du thème tiré est restée visible une seconde.
-    if (etat.scenario === 3 && page === th) visibleUneSeconde(document.getElementById('vote'), 0.25, function () { reussir('T1'); });
+    // Scénario 3, tâche 1 : le bloc des promesses 2022 (sinon la section bilan) du thème tiré est resté visible une seconde.
+    if (etat.scenario === 3 && page === th) visibleUneSeconde(document.querySelector('#vote .prom') || document.getElementById('vote'), 0.25, function () { reussir('T1'); });
     // Scénario 1, tâche 1, depuis la fiche du candidat : le bloc du thème tiré est resté visible une seconde.
     if (etat.scenario === 1 && page === 'candidat-' + cands[0]) visibleUneSeconde(document.getElementById('theme-' + th), 0.4, function () { reussir('T1'); });
     // Scénario 2, tâche 1, depuis les fiches des deux candidats : le bloc du thème tiré vu sur chacune.
@@ -714,7 +721,8 @@
     if (type === 'source') {
       if (s === 1 && page === th && idCarte === cands[0]) reussir('T2');
       if (s === 1 && page === 'candidat-' + cands[0] && cible.closest('#theme-' + th)) reussir('T2');
-      if (s === 3 && page === th && cible.closest('#vote')) reussir('T2');
+      // Scénario 3, tâche 2 : une preuve d'engagement (carte promesse) ; sans promesses affichées, une source du bilan.
+      if (s === 3 && page === th && (document.querySelector('#vote .prom') ? cible.closest('.pcarte') : cible.closest('#vote'))) reussir('T2');
     }
     // Scénario 2, étape 2 : la mesure chiffrée indiquée (ou une autre mesure chiffrée) ouverte sur la page du thème.
     // Comptée seulement pendant cette étape : les mesures ouvertes à l'étape 1 ne valent pas.

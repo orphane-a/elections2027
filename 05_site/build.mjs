@@ -927,7 +927,9 @@ function listesTestsUtilisateurs() {
       .map((x, k) => ({ x, k }))
       .filter(({ x }) => x.chiffrage && /\d/.test(x.chiffrage))
       .map(({ x, k }) => ({ mesure: `m-${c.id}-${k + 1}`, candidat: c.id, nom: nomComplet(c), texte: x.texte })));
-    return { slug: t.slug, nom: t.nom, bilan, bilan_maj: bilan ? d.date_maj : null, candidats: cands.map((c) => ({ id: c.id, nom: nomComplet(c) })), chiffrees };
+    return { slug: t.slug, nom: t.nom, bilan, bilan_maj: bilan ? d.date_maj : null, candidats: cands.map((c) => ({ id: c.id, nom: nomComplet(c) })), chiffrees,
+      // Promesses 2022 affichées sur la page (ticket 120) : le scénario 3 porte sur elles quand il y en a.
+      promesses: (d && promessesAffichees(d)?.length) || 0 };
   });
   fs.writeFileSync(path.join(OUT, 'tests-utilisateurs.json'), JSON.stringify({ genere_le: AUJOURDHUI, themes }, null, 2) + '\n');
   // Le détail « vos données » s'affiche dans la popin elle-même (src/tests-utilisateurs.js), sans page dédiée.

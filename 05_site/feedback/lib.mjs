@@ -23,12 +23,14 @@ export function aleaGraine(graine) {
 // Scénario 1 : 1 thème et 1 candidat. Scénario 2 : 1 thème et 2 candidats différents. Scénario 3 : 1 thème avec un bilan.
 export function combinaisons(donnees, scenario) {
   const out = [];
+  // Scénario 3 : les thèmes qui affichent des promesses 2022 (ticket 120) ; s'il n'y en a aucun, tous les thèmes avec bilan.
+  const avecPromesses = (donnees?.themes || []).some((t) => t.bilan && t.promesses > 0);
   for (const t of donnees?.themes || []) {
     const cands = (t.candidats || []).map((c) => c.id).sort();
     if (scenario === 1) for (const c of cands) out.push({ cle: `${t.slug}|${c}`, theme: t.slug, candidats: [c] });
     // Scénario 2 : seulement les thèmes qui ont au moins une mesure chiffrée à montrer (étape « étiquette »).
     if (scenario === 2 && (t.chiffrees || []).length) for (let i = 0; i < cands.length; i++) for (let j = i + 1; j < cands.length; j++) out.push({ cle: `${t.slug}|${cands[i]}+${cands[j]}`, theme: t.slug, candidats: [cands[i], cands[j]] });
-    if (scenario === 3 && t.bilan) out.push({ cle: t.slug, theme: t.slug, candidats: [] });
+    if (scenario === 3 && t.bilan && (!avecPromesses || t.promesses > 0)) out.push({ cle: t.slug, theme: t.slug, candidats: [] });
   }
   return out;
 }

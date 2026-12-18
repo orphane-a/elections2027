@@ -107,6 +107,8 @@ Questions d’entretien :
 - Qu’auriez vous aimé avoir pour comparer plus vite (un tableau, un résumé, un filtre) ?
 - Avez vous cherché un candidat ou un thème sans le trouver ?
 ### 📙 Scénario 3 : je vérifie un bilan
+
+> Modifié le 18 décembre 2026 (ticket 120, promesses 2022 du parti sortant) : titre « Je vérifie un engagement du mandat ». Quand le thème affiche le bloc « Ce qui avait été promis en 2022 », la consigne devient « Retrouvez ce qui avait été promis en 2022, puis vérifiez avec une preuve si un de ces engagements a été tenu. » T1 : bloc des promesses resté visible une seconde. T2 : clic sur un lien d'une carte engagement (« Voir la preuve »). T3 inchangée. Le scénario n'est tiré que sur les thèmes qui affichent des promesses (en préproduction : Travail et emploi seulement, en brouillon) ; s'il n'y en a aucun, il revient au bilan seul avec les textes d'origine. Questions : « Où avez vous cherché ce qui avait été promis en premier… », « Les mots utilisés pour dire si un engagement est tenu (Réalisé, Réalisé en partie, Non réalisé…) vous paraissent ils clairs et neutres ? Pourquoi ? », « Les preuves affichées suffisent elles… » ; la question « Quand un proche affirme un fait politique, comment le vérifiez vous d'habitude ? » est retirée.
 Consigne lue par le testeur. « Un ami vous dit que le dernier mandat a bien tenu ses engagements sur le thème {thème}. Retrouvez ce que dit le bilan du mandat sur ce thème, puis trouvez la source qui confirme ou contredit votre ami. » Ce scénario ne tire pas de candidat, car le bilan concerne le mandat sortant.
 Tâche
 Réussite détectée automatiquement

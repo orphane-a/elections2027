@@ -18,6 +18,12 @@ const DONNEES = {
 };
 
 // ---------- Tirage au sort ----------
+test('scénario 3 : les thèmes avec promesses 2022 affichées, sinon tous ceux qui ont un bilan', () => {
+  const avec = { themes: [...DONNEES.themes, { slug: 'travail', nom: 'Travail', bilan: true, bilan_maj: '2026-11-16', candidats: [], promesses: 3 }] };
+  assert.deepEqual(combinaisons(avec, 3).map((c) => c.cle), ['travail']);
+  assert.deepEqual(combinaisons(DONNEES, 3).map((c) => c.cle), ['sante']); // aucune promesse : bilan seul
+});
+
 test('scénario 2 : seulement les thèmes qui ont au moins une mesure chiffrée', () => {
   const d = { themes: [...DONNEES.themes, { slug: 'europe', nom: 'Europe', bilan: false, candidats: [{ id: 'a', nom: 'A A' }, { id: 'b', nom: 'B B' }], chiffrees: [] }] };
   assert.ok(combinaisons(d, 2).every((c) => c.theme === 'sante'));
