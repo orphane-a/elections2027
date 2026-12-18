@@ -116,10 +116,10 @@ export function resumer(session, evenements = [], reponses = [], maintenant = Da
     const auto = ev.some((e) => e.type === 'task_success' && meta(e).task === t);
     const declare = ev.filter((e) => (e.type === 'task_done' || e.type === 'task_giveup') && meta(e).task === t).pop();
     let etat = 'non jouée';
-    if (auto && declare?.type === 'task_done') etat = 'réussie';
-    else if (auto) etat = 'réussie avec difficulté';
-    else if (declare?.type === 'task_done') etat = 'déclarée trouvée, non détectée';
+    // La réussite est détectée sur le site (le testeur est félicité) ; « Je n'y arrive pas » met fin au scénario.
+    if (auto) etat = 'réussie';
     else if (declare?.type === 'task_giveup') etat = 'abandonnée';
+    else if (declare?.type === 'task_done') etat = 'déclarée trouvée, non détectée';
     taches[t] = etat;
   }
   const debut = session.consent_at || session.created_at;

@@ -801,14 +801,7 @@ function listesTestsUtilisateurs() {
     return { slug: t.slug, nom: t.nom, bilan, bilan_maj: bilan ? d.date_maj : null, candidats: cands.map((c) => ({ id: c.id, nom: nomComplet(c) })) };
   });
   fs.writeFileSync(path.join(OUT, 'tests-utilisateurs.json'), JSON.stringify({ genere_le: AUJOURDHUI, themes }, null, 2) + '\n');
-  pageTexte('donnees-tests.html', 'Vos données pendant un test', "Ce qui est enregistré quand vous testez la version bêta du site, pourquoi, et combien de temps.", '#D8E7FA',
-    'Vos données pendant un test <span aria-hidden="true">🔒</span>',
-    "Le test de la version bêta est facultatif et anonyme. Rien n'est enregistré avant que vous cliquiez sur « Oui, je veux bien aider ».", [
-      ['finalite', 'À quoi ça sert', '<p>Comprendre ce qui est clair ou difficile sur le site, pour l\'améliorer. Les réponses ne servent à rien d\'autre : elles ne sont ni vendues, ni partagées, ni utilisées pour de la publicité.</p><p>Aucune question ne porte sur votre vote. Le thème et les candidats de chaque consigne sont tirés au sort : ni vous ni nous ne les choisissons.</p>'],
-      ['enregistre', 'Ce qui est enregistré', '<ul><li>Les pages vues pendant le test, les clics sur le site (libellé court de l\'élément), les sources ouvertes, les étiquettes ouvertes et la profondeur de lecture des pages.</li><li>Vos réponses aux questions, telles que vous les écrivez.</li><li>Le type d\'appareil, la largeur de l\'écran, le navigateur et la langue.</li><li>Un identifiant de session tiré au hasard.</li></ul><p>Jamais : votre adresse IP, un cookie, votre identité, ni ce que vous tapez dans les champs du site en dehors des questions du test.</p>'],
-      ['conservation', 'Combien de temps', '<p>12 mois, puis suppression automatique. Les données sont stockées sur notre propre serveur, chez notre hébergeur OVH, sans aucun service tiers.</p>'],
-      ['choix', 'Vos choix', '<p>Vous pouvez quitter le test à tout moment, avec le bouton « Quitter le test » ou la touche Échap, et choisir de garder ou de supprimer vos réponses. « Non merci » est mémorisé dans votre navigateur et le test ne vous est plus proposé.</p><p>Une question ? <a class="lnk" href="signaler.html">Écrivez nous</a>.</p>'],
-    ]);
+  // Le détail « vos données » s'affiche dans la popin elle-même (src/tests-utilisateurs.js), sans page dédiée.
 }
 
 // ---------- Export Markdown (02_themes, 03_bilan_mandat) ----------

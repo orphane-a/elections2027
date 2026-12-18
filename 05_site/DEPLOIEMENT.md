@@ -98,7 +98,7 @@ sudo docker run --rm --network none -v /srv/elections2027-prod/logs:/logs -v /sr
 
 Spécification : `docs/tests-utilisateurs/SPEC.md`. En préprod, chaque page propose une popin « version bêta » qui invite à jouer un scénario de test.
 
-- Côté site : `src/tests-utilisateurs.js` et `src/tests-utilisateurs.css`, ajoutés par `node build.mjs --preprod` (ou `--tests-utilisateurs`), avec `public/tests-utilisateurs.json` (listes du tirage au sort) et la page `donnees-tests.html`. La prod ne les contient pas.
+- Côté site : `src/tests-utilisateurs.js` et `src/tests-utilisateurs.css`, ajoutés par `node build.mjs --preprod` (ou `--tests-utilisateurs`), avec `public/tests-utilisateurs.json` (listes du tirage au sort). Le détail « vos données » s'ouvre dans la popin. La prod ne les contient pas.
 - Côté serveur : un second conteneur `elections2027-preprod-api` (Node, sans dépendance, fichiers dans `feedback/`). La base SQLite est dans `/srv/elections2027-preprod/donnees/retours.sqlite`, conservée d'une publication à l'autre. Les sessions de plus de 12 mois sont effacées automatiquement.
 - Nginx relaie `/api/feedback/` et `/admin/retours` vers ce conteneur.
 

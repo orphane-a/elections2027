@@ -156,7 +156,7 @@ test('API : session complète, de la création à l\'export', async () => {
   assert.equal(s.statut, 'terminée');
   assert.equal(s.nps, 9);
   assert.equal(s.un_mot, '<script>alert(1)</script>'); // stocké tel quel, échappé à l'affichage (textContent)
-  assert.equal(s.taches.T1, 'réussie avec difficulté');
+  assert.equal(s.taches.T1, 'réussie');
   const exp = await admin('/export.json');
   assert.match(exp.headers.get('content-disposition'), /attachment/);
   const tout = await exp.json();
@@ -193,7 +193,8 @@ test('site : l\'assistant est présent en préprod, absent de la prod', () => {
   const preprod = generer(tmp, '--preprod');
   assert.match(preprod['sante.html'], /<script src="tests-utilisateurs.js" defer><\/script>/);
   assert.match(preprod['sante.html'], /tests-utilisateurs.css/);
-  assert.ok(preprod['donnees-tests.html'].includes('12 mois'));
+  assert.equal(preprod['donnees-tests.html'], undefined); // détail des données dans la popin
+  assert.ok(fs.readFileSync(path.join(SITE, 'src', 'tests-utilisateurs.js'), 'utf8').includes('12 mois, puis suppression automatique'));
   const pub = path.join(tmp, '05_site', 'public');
   const listes = JSON.parse(fs.readFileSync(path.join(pub, 'tests-utilisateurs.json'), 'utf8'));
   assert.ok(listes.themes.length > 0);
@@ -201,7 +202,6 @@ test('site : l\'assistant est présent en préprod, absent de la prod', () => {
   const prod = generer(tmp);
   assert.doesNotMatch(prod['sante.html'], /tests-utilisateurs/);
   assert.equal(fs.existsSync(path.join(pub, 'tests-utilisateurs.js')), false);
-  assert.equal(prod['donnees-tests.html'], undefined);
 });
 
 test('site : une candidature retirée n\'est jamais tirée au sort', () => {
@@ -214,6 +214,13 @@ test('site : une candidature retirée n\'est jamais tirée au sort', () => {
 });
 
 // ---------- Panneau (navigateur) ----------
+test('panneau : ni tirage au sort affiché, ni nombre de scénarios, « Je n\'y arrive pas » après 2 minutes', () => {
+  const src = fs.readFileSync(path.join(SITE, 'src', 'tests-utilisateurs.js'), 'utf8');
+  assert.doesNotMatch(src, /Tiré au sort pour vous|sur 3, environ|scénario' \+ \(joues|J\\'ai trouvé/);
+  assert.match(src, /DELAI_AIDE = 2 \* 60 \* 1000/);
+  assert.doesNotMatch(fs.readFileSync(path.join(SITE, 'src', 'tests-utilisateurs.css'), 'utf8'), /padding-right:420px/);
+});
+
 test('panneau : la date de mise à jour saisie est comparée à la date affichée', () => {
   const ctx = { window: { __TU_TEST__: true }, document: { addEventListener() {} } };
   vm.runInNewContext(fs.readFileSync(path.join(SITE, 'src', 'tests-utilisateurs.js'), 'utf8'), ctx);

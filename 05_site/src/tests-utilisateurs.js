@@ -179,11 +179,20 @@
     var avant = document.activeElement;
     var fermer = function () { popin.remove(); popin = null; if (avant && avant.focus) avant.focus(); };
     var plusTard = function () { ecrire('sessionStorage', SS.plusTard, true); fermer(); afficherBoutonAide(true); };
+    // « En savoir plus sur vos données » : le détail s'ouvre dans la popin, sans quitter la page.
+    var info = blocDonnees();
+    var lienInfo = bouton('En savoir plus sur vos données', 'tu-lien', function () {
+      var ouvrir = info.hidden;
+      info.hidden = !ouvrir;
+      lienInfo.setAttribute('aria-expanded', String(ouvrir));
+      lienInfo.textContent = ouvrir ? 'Masquer le détail sur vos données' : 'En savoir plus sur vos données';
+    }, { 'aria-expanded': 'false', 'aria-controls': 'tu-info' });
     var boite = el('div', { class: 'tu-popin', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'tu-popin-t', 'aria-describedby': 'tu-popin-d' }, [
       el('p', { class: 'tu-surtitre', text: 'Version bêta' }),
       el('h2', { id: 'tu-popin-t', text: 'Ce site est en version bêta, pouvez vous nous aider à l\'améliorer ?' }),
       el('p', { id: 'tu-popin-d', text: 'Un test d\'environ 5 minutes : on vous propose une situation à jouer sur le site, puis quelques questions. C\'est anonyme, seuls votre parcours sur le site et vos réponses sont enregistrés.' }),
-      el('p', {}, [el('a', { class: 'lnk', href: 'donnees-tests.html', text: 'En savoir plus sur vos données' })]),
+      lienInfo,
+      info,
       el('div', { class: 'tu-actions' }, [
         bouton('Oui, je veux bien aider', 'tu-btn tu-plein', function () { fermer(); demarrer(); }),
         bouton('Plus tard', 'tu-btn', plusTard),
@@ -197,14 +206,33 @@
     boite.querySelector('.tu-plein').focus();
   }
 
+  function blocDonnees() {
+    var titre = function (t) { return el('h3', { text: t }); };
+    return el('div', { id: 'tu-info', class: 'tu-info', hidden: true }, [
+      titre('À quoi ça sert'),
+      el('p', { text: 'Comprendre ce qui est clair ou difficile sur le site, pour l\'améliorer. Les réponses ne servent à rien d\'autre : elles ne sont ni vendues, ni partagées, ni utilisées pour de la publicité. Aucune question ne porte sur votre vote.' }),
+      titre('Ce qui est enregistré'),
+      el('ul', {}, [
+        el('li', { text: 'Les pages vues pendant le test, les clics sur le site, les sources et les étiquettes ouvertes, la profondeur de lecture des pages.' }),
+        el('li', { text: 'Vos réponses aux questions, telles que vous les écrivez.' }),
+        el('li', { text: 'Le type d\'appareil, la largeur de l\'écran, le navigateur et la langue, avec un identifiant de session tiré au hasard.' }),
+      ]),
+      el('p', { text: 'Jamais : votre adresse IP, un cookie, votre identité, ni ce que vous tapez dans les champs du site en dehors des questions du test.' }),
+      titre('Combien de temps'),
+      el('p', { text: '12 mois, puis suppression automatique. Les données restent sur notre propre serveur, chez notre hébergeur OVH, sans aucun service tiers.' }),
+      titre('Vos choix'),
+      el('p', { text: 'Vous pouvez quitter le test à tout moment, avec le bouton « Quitter le test » ou la touche Échap, et choisir de garder ou de supprimer vos réponses. « Non merci » est mémorisé dans votre navigateur et le test ne vous est plus proposé.' }),
+    ]);
+  }
+
   // ---------- 2. Démarrage : création de la session (premier envoi au serveur) ----------
-  function demarrer() {
+  function demarrer(exclure) {
     ecrire('sessionStorage', SS.plusTard, null);
     ecrire('sessionStorage', SS.quitte, null);
     ecrire('sessionStorage', SS.fini, null);
     etat = { etape: 'chargement' };
     afficherPanneau();
-    appel('POST', '/sessions', Object.assign({ joues: lire('localStorage', LS.joues, []) }, contexte())).then(function (r) {
+    appel('POST', '/sessions', Object.assign({ joues: lire('localStorage', LS.joues, []).concat(typeof exclure === 'number' ? [exclure] : []) }, contexte())).then(function (r) {
       etat = { id: r.id, scenario: r.propose, etape: 'chargement', tache: 0, question: 0, reussites: {}, vus: {}, reponses: {}, redraw: false };
       sauver();
       noter('step', 'consentement');
@@ -232,33 +260,34 @@
 
   // ---------- 3. Panneau latéral ----------
   function etapeLib() {
-    return { chargement: 'chargement', consigne: 'consigne', tache: 'tache ' + ((etat.tache || 0) + 1), questions: 'question ' + ((etat.question || 0) + 1), finales: 'question finale ' + ((etat.question || 0) + 1), merci: 'remerciement' }[etat.etape] || etat.etape;
+    return { chargement: 'chargement', consigne: 'consigne', bloque: 'je n\'y arrive pas', tache: 'tache ' + ((etat.tache || 0) + 1), questions: 'question ' + ((etat.question || 0) + 1), finales: 'question finale ' + ((etat.question || 0) + 1), merci: 'remerciement' }[etat.etape] || etat.etape;
   }
   function afficherPanneau(focus) {
     if (!panneau) {
       panneau = el('aside', { class: 'tu-panneau', 'aria-label': 'Test de la version bêta' });
       document.body.appendChild(panneau);
     }
-    var reduit = etat.etape === 'tache';
+    // Le panneau se pose par dessus la page : la page ne bouge jamais (ni l'en-tête, ni la position de lecture).
+    var y = window.scrollY;
+    var reduit = etat.etape === 'tache' || etat.etape === 'bloque';
     panneau.className = 'tu-panneau' + (reduit ? ' tu-reduit' : '');
-    document.documentElement.classList.toggle('tu-ouvert', !reduit);
     panneau.textContent = '';
-    var titre = { consigne: 'Test de la version bêta', tache: 'Scénario ' + etat.scenario + ', tâche ' + ((etat.tache || 0) + 1) + ' sur ' + (etat.scenario ? SCENARIOS[etat.scenario].taches.length : ''), questions: 'Quelques questions', finales: 'Dernières questions', merci: 'Terminé' }[etat.etape] || 'Test de la version bêta';
+    var titre = { consigne: 'Test de la version bêta', tache: 'Votre mission, étape ' + ((etat.tache || 0) + 1) + ' sur ' + (etat.scenario ? SCENARIOS[etat.scenario].taches.length : ''), bloque: 'Votre mission', questions: 'Quelques questions', finales: 'Dernières questions', merci: 'Terminé' }[etat.etape] || 'Test de la version bêta';
     var tete = el('div', { class: 'tu-tete' }, [el('p', { class: 'tu-tete-t', text: titre })]);
     if (etat.etape !== 'merci') tete.appendChild(bouton('Quitter le test', 'tu-quitter', ouvrirConfirmation, { 'aria-haspopup': 'dialog' }));
     else tete.appendChild(bouton('Fermer', 'tu-quitter', fermerApresMerci));
     var corps = el('div', { class: 'tu-corps' });
     panneau.appendChild(tete);
     panneau.appendChild(corps);
-    ({ chargement: vueChargement, erreur: vueErreur, consigne: vueConsigne, tache: vueTache, questions: vueQuestion, finales: vueFinale, merci: vueMerci }[etat.etape] || vueChargement)(corps);
+    ({ chargement: vueChargement, erreur: vueErreur, consigne: vueConsigne, tache: vueTache, bloque: vueBloque, questions: vueQuestion, finales: vueFinale, merci: vueMerci }[etat.etape] || vueChargement)(corps);
     if (focus) {
       var cible = corps.querySelector('h2, h3, [data-focus]');
       if (cible) { cible.setAttribute('tabindex', '-1'); cible.focus({ preventScroll: true }); }
     }
+    if (Math.abs(window.scrollY - y) > 1) window.scrollTo(window.scrollX, y);
   }
   function fermerPanneau() {
     if (panneau) { panneau.remove(); panneau = null; }
-    document.documentElement.classList.remove('tu-ouvert');
   }
   function vueChargement(c) { c.appendChild(el('p', { text: 'Préparation du test…' })); }
   function vueErreur(c) {
@@ -270,9 +299,9 @@
   // Consigne du scénario
   function vueConsigne(c) {
     var s = SCENARIOS[etat.scenario], n = noms();
-    c.appendChild(el('p', { class: 'tu-surtitre', text: 'Scénario ' + etat.scenario + ' sur 3, environ ' + s.minutes + ' minutes' }));
+    c.appendChild(el('p', { class: 'tu-surtitre', text: 'Environ ' + s.minutes + ' minutes' }));
     c.appendChild(el('h2', { text: s.titre }));
-    var tirage = el('div', { class: 'tu-tirage' }, [el('p', { class: 'tu-mini', text: 'Tiré au sort pour vous' }), el('span', { class: 'tu-puce', text: 'Thème : ' + n.t })]);
+    var tirage = el('div', { class: 'tu-tirage' }, [el('p', { class: 'tu-mini', text: 'Votre sujet' }), el('span', { class: 'tu-puce', text: 'Thème : ' + n.t })]);
     n.c.forEach(function (x) { tirage.appendChild(el('span', { class: 'tu-puce', text: x })); });
     c.appendChild(tirage);
     c.appendChild(el('p', { class: 'tu-consigne', text: s.consigne(n) }));
@@ -280,7 +309,7 @@
     c.appendChild(el('ol', { class: 'tu-mission' }, s.taches.map(function (t) { return el('li', { text: t.texte(n) }); })));
     c.appendChild(el('div', { class: 'tu-actions' }, [
       bouton('Commencer le scénario', 'tu-btn tu-plein', function () {
-        etat.etape = 'tache'; etat.tache = 0; sauver();
+        etat.etape = 'tache'; etat.tache = 0; etat.debut = Date.now(); sauver();
         noter('step', 'debut_scenario', { scenario: etat.scenario });
         afficherPanneau(true); dire('Tâche 1 : ' + s.taches[0].texte(n));
         verifierPage();
@@ -294,42 +323,112 @@
     c.appendChild(el('p', { class: 'tu-mini', text: 'Vous pouvez quitter le test à tout moment avec le bouton en haut, ou la touche Échap.' }));
   }
 
-  // Tâche en cours : panneau réduit avec le rappel de la tâche
+  // Tâche en cours : panneau réduit avec le rappel de la tâche.
+  // La réussite est détectée sur la page : le panneau félicite (confettis) et propose la suite, sans aucun doute possible.
+  // « Je n'y arrive pas » n'apparaît qu'au bout de 2 minutes de scénario, et met fin au scénario.
+  var DELAI_AIDE = 2 * 60 * 1000, minuteurAide = null;
   function vueTache(c) {
     var s = SCENARIOS[etat.scenario], n = noms(), t = s.taches[etat.tache];
+    if (etat.reussites[t.id]) { vueBravo(c, s, n); return; }
     c.appendChild(el('p', { class: 'tu-tache', 'data-focus': true, text: t.texte(n) }));
-    var champ = null;
+    var actions = el('div', { class: 'tu-actions' });
     if (t.champ) {
       var id = 'tu-champ-' + t.champ.cle;
-      var valeur = etat.reponses[t.champ.cle] || '';
-      champ = t.champ.long ? el('textarea', { id: id, rows: '3', maxlength: String(MAX) }) : el('input', { id: id, type: 'text', maxlength: '60', autocomplete: 'off' });
-      champ.value = valeur;
+      var champ = t.champ.long ? el('textarea', { id: id, rows: '3', maxlength: String(MAX) }) : el('input', { id: id, type: 'text', maxlength: '60', autocomplete: 'off' });
+      champ.value = etat.reponses[t.champ.cle] || '';
       champ.addEventListener('input', function () { etat.reponses[t.champ.cle] = champ.value; sauver(); });
+      var retour = el('p', { class: 'tu-retour', role: 'status' });
+      var valider = function () {
+        var v = champ.value.trim();
+        if (!v) { retour.textContent = 'Écrivez quelques mots avant de valider.'; return; }
+        repondre(t.champ.cle, t.texte(n), v);
+        if (etat.scenario === 3 && t.id === 'T3' && !dateCorrespond(v, etat.tirage.bilan_maj)) {
+          noter('step', 'date_incorrecte', { saisie: v.slice(0, 60) });
+          retour.textContent = 'Ce n\'est pas encore la bonne date. Cherchez la date de mise à jour du bilan sur la page du thème ' + n.t + '.';
+          return;
+        }
+        reussir(t.id);
+      };
+      champ.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !t.champ.long) { e.preventDefault(); valider(); } });
       c.appendChild(el('label', { class: 'tu-label', for: id, text: t.champ.label }));
       c.appendChild(champ);
+      c.appendChild(retour);
+      actions.appendChild(bouton('Valider', 'tu-btn tu-plein', valider));
     }
-    var rappel = el('details', { class: 'tu-rappel' }, [el('summary', { text: 'Revoir la consigne' }), el('p', { text: s.consigne(n) })]);
-    c.appendChild(rappel);
-    var suite = function (type) {
-      if (champ) {
-        var v = champ.value.trim();
-        if (v) {
-          repondre(t.champ.cle, t.texte(n), v);
-          if (t.id === 'T2' && etat.scenario === 2) reussir('T2');
-          if (t.id === 'T3' && etat.scenario === 3 && dateCorrespond(v, etat.tirage.bilan_maj)) reussir('T3');
-        }
-      }
-      noter(type, t.id, { task: t.id });
-      etat.tache++;
-      if (etat.tache >= s.taches.length) { etat.etape = 'questions'; etat.question = 0; }
-      sauver(); vider(false);
-      afficherPanneau(true);
-      if (etat.etape === 'tache') dire('Tâche ' + (etat.tache + 1) + ' : ' + s.taches[etat.tache].texte(n));
+    c.appendChild(el('details', { class: 'tu-rappel' }, [el('summary', { text: 'Revoir la consigne' }), el('p', { text: s.consigne(n) })]));
+    if (actions.firstChild) c.appendChild(actions);
+    var aide = el('div', { class: 'tu-aide-bloque' });
+    c.appendChild(aide);
+    var montrer = function () {
+      if (!aide.isConnected || aide.firstChild) return;
+      aide.appendChild(el('p', { class: 'tu-mini', text: 'Vous cherchez depuis un moment ?' }));
+      aide.appendChild(bouton('Je n\'y arrive pas', 'tu-btn', abandonnerScenario));
     };
-    c.appendChild(el('div', { class: 'tu-actions' }, [
-      bouton('J\'ai trouvé', 'tu-btn tu-plein', function () { suite('task_done'); }),
-      bouton('Je n\'y arrive pas', 'tu-btn', function () { suite('task_giveup'); }),
+    clearTimeout(minuteurAide);
+    var reste = DELAI_AIDE - (Date.now() - (etat.debut || Date.now()));
+    if (reste <= 0) montrer(); else minuteurAide = setTimeout(montrer, reste);
+  }
+  function vueBravo(c, s, n) {
+    var dernier = etat.tache >= s.taches.length - 1;
+    c.appendChild(el('p', { class: 'tu-bravo', 'data-focus': true }, [
+      el('span', { class: 'tu-coche', 'aria-hidden': 'true', text: '✓' }), dernier ? 'Bravo, mission accomplie !' : 'Bravo, c\'est trouvé !',
     ]));
+    c.appendChild(el('p', { class: 'tu-mini', text: dernier ? 'Il reste quelques questions et c\'est fini.' : 'Vous avez trouvé ce qui était demandé. On passe à l\'étape suivante ?' }));
+    c.appendChild(el('div', { class: 'tu-actions' }, [bouton(dernier ? 'Passer aux questions' : 'Étape suivante', 'tu-btn tu-plein', tacheSuivante)]));
+  }
+  function tacheSuivante() {
+    var s = SCENARIOS[etat.scenario], n = noms(), t = s.taches[etat.tache];
+    noter('task_done', t.id, { task: t.id });
+    etat.tache++;
+    if (etat.tache >= s.taches.length) { etat.etape = 'questions'; etat.question = 0; clearTimeout(minuteurAide); }
+    sauver(); vider(false);
+    afficherPanneau(true);
+    if (etat.etape === 'tache') {
+      var suivante = s.taches[etat.tache];
+      if (etat.reussites[suivante.id]) confettis();
+      else dire('Étape ' + (etat.tache + 1) + ' : ' + suivante.texte(n));
+    }
+  }
+  function abandonnerScenario() {
+    var t = SCENARIOS[etat.scenario].taches[etat.tache];
+    noter('task_giveup', t.id, { task: t.id });
+    noter('step', 'abandon_scenario');
+    clearTimeout(minuteurAide);
+    etat.etape = 'bloque'; sauver(); vider(false);
+    afficherPanneau(true);
+  }
+  function vueBloque(c) {
+    c.appendChild(el('h2', { text: 'Pas de souci, merci d\'avoir essayé !' }));
+    c.appendChild(el('p', { text: 'Ce n\'est pas vous : c\'est justement ce que ce test nous aide à repérer. Que voulez vous faire ?' }));
+    c.appendChild(el('div', { class: 'tu-actions tu-colonne' }, [
+      bouton('Répondre à quelques questions', 'tu-btn tu-plein', function () { etat.etape = 'questions'; etat.question = 0; sauver(); afficherPanneau(true); }),
+      bouton('Essayer une autre situation', 'tu-btn', function () {
+        // La session de ce scénario est close (abandonnée, réponses gardées), puis une nouvelle session démarre.
+        var id = etat.id, ancien = etat.scenario;
+        vider(false).then(function () { return appel('POST', '/sessions/' + id + '/quit', { step: 'je n\'y arrive pas' }); }).catch(function () {});
+        demarrer(ancien);
+      }),
+    ]));
+  }
+  // Petite pluie de confettis autour du panneau (rien si l'appareil demande moins d'animations).
+  function confettis() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var r = panneau ? panneau.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0 };
+    var couleurs = ['#3A35C8', '#F2B705', '#E4572E', '#17A398', '#F28AB2', '#23267A'];
+    var pluie = el('div', { class: 'tu-confettis', 'aria-hidden': 'true' });
+    for (var i = 0; i < 70; i++) {
+      var p = document.createElement('i');
+      p.style.left = (r.left + r.width / 2) + 'px';
+      p.style.top = Math.max(40, r.top + 20) + 'px';
+      p.style.background = couleurs[i % couleurs.length];
+      p.style.setProperty('--dx', Math.round((Math.random() - 0.5) * 520) + 'px');
+      p.style.setProperty('--dy', Math.round(-120 - Math.random() * 260) + 'px');
+      p.style.setProperty('--rot', Math.round((Math.random() - 0.5) * 1080) + 'deg');
+      p.style.animationDelay = Math.round(Math.random() * 150) + 'ms';
+      pluie.appendChild(p);
+    }
+    document.body.appendChild(pluie);
+    setTimeout(function () { pluie.remove(); }, 2600);
   }
 
   // Une question par écran, réponse libre, note en premier
@@ -409,10 +508,10 @@
     var joues = lire('localStorage', LS.joues, []);
     var reste = 3 - joues.length;
     c.appendChild(el('h2', { text: 'Merci, votre avis compte vraiment.' }));
-    c.appendChild(el('p', { text: 'Vos réponses vont nous aider à rendre le site plus clair pour tout le monde. Vous avez joué ' + joues.length + ' scénario' + (joues.length > 1 ? 's' : '') + ' sur 3.' }));
-    if (reste > 0) c.appendChild(el('p', { text: 'Il vous reste ' + reste + ' scénario' + (reste > 1 ? 's' : '') + ' de 4 à 5 minutes si vous avez envie d\'en faire un autre.' }));
+    c.appendChild(el('p', { text: 'Vos réponses vont nous aider à rendre le site plus clair pour tout le monde.' }));
+    if (reste > 0) c.appendChild(el('p', { text: 'Si vous avez encore quelques minutes, vous pouvez jouer une autre situation.' }));
     var actions = el('div', { class: 'tu-actions' });
-    if (reste > 0) actions.appendChild(bouton('Jouer un autre scénario', 'tu-btn tu-plein', demarrer));
+    if (reste > 0) actions.appendChild(bouton('Jouer un autre scénario', 'tu-btn tu-plein', function () { demarrer(); }));
     actions.appendChild(bouton('Retourner sur le site', 'tu-btn' + (reste > 0 ? '' : ' tu-plein'), fermerApresMerci));
     c.appendChild(actions);
   }
@@ -471,6 +570,13 @@
     if (!etat || etat.reussites[tache]) return;
     etat.reussites[tache] = true; sauver();
     noter('task_success', tache, { task: tache });
+    var s = SCENARIOS[etat.scenario];
+    if (etat.etape === 'tache' && s.taches[etat.tache] && s.taches[etat.tache].id === tache) {
+      // Le focus reste où il est sur la page : le message est annoncé, le panneau se met à jour.
+      afficherPanneau(document.activeElement && panneau && panneau.contains(document.activeElement));
+      confettis();
+      dire('Bravo, c\'est trouvé !');
+    }
   }
   // Compare la date saisie à la date du bilan (AAAA-MM-JJ) : jour, mois en chiffres ou en lettres, année.
   var MOIS = ['janvier', 'fevrier', 'mars', 'avril', 'mai', 'juin', 'juillet', 'aout', 'septembre', 'octobre', 'novembre', 'decembre'];
@@ -491,6 +597,14 @@
     if (etat.scenario === 3 && page === th) visibleUneSeconde(document.getElementById('vote'), 0.25, function () { reussir('T1'); });
     // Scénario 1, tâche 1, depuis la fiche du candidat : le bloc du thème tiré est resté visible une seconde.
     if (etat.scenario === 1 && page === 'candidat-' + cands[0]) visibleUneSeconde(document.getElementById('theme-' + th), 0.4, function () { reussir('T1'); });
+    // Scénario 2, tâche 1, depuis les fiches des deux candidats : le bloc du thème tiré vu sur chacune.
+    if (etat.scenario === 2 && cands.indexOf(page.replace(/^candidat-/, '')) > -1) {
+      var cid = page.replace(/^candidat-/, '');
+      visibleUneSeconde(document.getElementById('theme-' + th), 0.4, function () {
+        etat.vus[cid] = true; sauver();
+        if (cands.every(function (c) { return etat.vus[c]; })) reussir('T1');
+      });
+    }
   }
   // Élément visible à l'écran (au moins la part demandée de sa hauteur, ou tout l'écran) pendant une seconde :
   // simple contrôle de position toutes les 250 ms, qui marche partout, puis s'arrête.
