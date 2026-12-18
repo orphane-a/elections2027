@@ -61,6 +61,7 @@ Identifiants des groupes à l'Assemblée nationale (clé `groupe_an` et clés de
 }
 ```
 - 3 mesures maximum par thème. Les 10 clés de thème sont toujours présentes ; un tableau vide = « non communiqué ».
+- `sous_theme` : exactement un libellé de `sous_themes` du fichier du thème (`data/themes/<slug>.json`), recopié à l'identique, accents compris. On choisit toujours dans cette liste, sans jamais en créer un nouveau. Si la mesure touche deux sous thèmes, on retient celui qui décrit l'effet principal annoncé par le candidat (règle et exemples dans `00_cadrage/sous_themes_correspondance.md`). Si aucun ne convient, on prend le plus proche et on le signale à Anne. La génération du site refuse un sous thème vide ou hors liste (« Points à vérifier » et test en échec).
 - `chiffrage: null` (ou un texte sans aucun nombre) → le site affiche l'étiquette « Mesure non chiffrée par le parti » (même forme que les niveaux, mais ce n'est pas un niveau).
 - Sources acceptées, par ordre de priorité : programme officiel, site de campagne, déclaration publique datée (interview, discours, tribune) rapportée par un média identifié. Pas de mesure prêtée au candidat par un tiers, pas de rumeur.
 - Une mesure annoncée pour la campagne 2027 (ou depuis la déclaration de candidature). Les programmes de 2022 ne comptent pas.
@@ -72,7 +73,7 @@ Identifiants des groupes à l'Assemblée nationale (clé `groupe_an` et clés de
   "slug": "education",
   "date_maj": "2026-11-09",
   "en_bref": "2 ou 3 phrases, 60 mots max : l'enjeu du thème, sans jugement.",
-  "sous_themes": ["École", "Enseignants", "Enseignement supérieur"],
+  "sous_themes": ["École", "Enseignants", "Orientation et formation professionnelle", "Enseignement supérieur et recherche"],
   "faits": [
     {
       "date": "2023-09",
@@ -95,9 +96,41 @@ Identifiants des groupes à l'Assemblée nationale (clé `groupe_an` et clés de
   "liens": [ { "titre": "...", "url": "https://...", "type": "PDF|Site officiel|Site externe" } ]
 }
 ```
+- `sous_themes` : liste fermée de 2 à 4 sous thèmes, libellés courts (5 mots au plus), sans jugement, les mêmes pour tous les candidats. L'ordre de la liste est l'ordre des boutons du filtre. Elle ne change qu'avec l'accord d'Anne, et `00_cadrage/themes.md` est mis à jour en même temps.
 - `faits` : 3 à 5. `contestee` : `null` ou `{ "objet": "objet du désaccord en une phrase", "source_retenue": "organisme", "autre": { "titre": "...", "url": "https://..." } }`.
 - `votes` : 2 ou 3 grandes lois du thème votées pendant le mandat 2022-2027. Position = position majoritaire du groupe lors du scrutin public final à l'Assemblée (`pour|contre|abstention|partage`), `partage` si le groupe s'est divisé sans majorité (décompte dans `phrase`), `null` si le groupe n'existait pas lors de cette législature. Vérifiée sur la page du scrutin (assemblee-nationale.fr, onglet analyse par groupe). Si la page n'est pas vérifiable, ne pas inclure la loi.
 - `liens` : 5 à 10 liens « pour aller plus loin ».
+
+### `promesses` (facultatif) : ce qui avait été promis en 2022 (ticket 120)
+
+Engagements du parti sortant sur le thème, affichés en tête de la section « Bilan du mandat », avant les votes.
+Parti sortant : la majorité présidentielle élue en 2022, Emmanuel Macron et la coalition Ensemble (Renaissance, MoDem, Horizons).
+Texte de référence : le programme présidentiel 2022 « Avec vous », complété si besoin par le programme législatif d'Ensemble de juin 2022.
+
+```json
+"promesses": [
+  {
+    "texte": "Engagement reformulé de façon neutre, au plus près du texte d'origine (25 mots max).",
+    "source": { "titre": "Programme présidentiel « Avec vous », 2022", "url": "https://...", "date": "2022-03-17", "section": "page ou section", "consulte": "2026-12-18" },
+    "etat": "realisee|partielle|en_cours|non_realisee|abandonnee|non_evaluable",
+    "constat": "Ce qui s'est passé : texte voté, date, chiffre. Une phrase, 160 caractères max, sans adjectif qui juge.",
+    "preuve": [ { "titre": "Légifrance, loi n° ...", "url": "https://www.legifrance.gouv.fr/...", "consulte": "2026-12-18" } ],
+    "vote_lie": "https://www.assemblee-nationale.fr/dyn/16/scrutins/1240",
+    "contestee": null,
+    "relu": false
+  }
+]
+```
+- Champ absent : le bloc n'est pas affiché (thème pas encore traité). Tableau vide : le programme 2022 ne contient aucun engagement sur le thème, le bloc affiche « Aucun engagement relevé dans le programme 2022 sur ce thème ». On ne devine jamais une promesse.
+- 2 ou 3 promesses par thème. Au delà de 3, seules les 3 premières sont affichées et l'écart est signalé.
+- `source` : obligatoirement primaire (programme 2022 ou déclaration datée du candidat pendant la campagne 2022). Seuls les engagements de la campagne 2022 comptent.
+- `etat` : libellés affichés « Réalisé », « Réalisé en partie », « En cours », « Non réalisé », « Abandonné », « Pas assez d'éléments pour conclure ». Les définitions sont sur la page Méthode. Un état inconnu est affiché « Pas assez d'éléments pour conclure ».
+- `preuve` : une liste (ou un seul objet) de sources officielles. Seules comptent les URL de Légifrance, Vie publique, INSEE, Cour des comptes, d'un ministère ou d'un service de l'État (`*.gouv.fr`) et de l'Assemblée nationale. Un état autre que `non_evaluable` sans preuve officielle est affiché « Pas assez d'éléments pour conclure ». La première preuve officielle sert au lien « Voir la preuve ».
+- `vote_lie` : URL du scrutin d'une loi présente dans `votes` (même URL que `scrutin.url`), sinon `null`. Si la loi est affichée sur la fiche, un lien « Voir le vote » descend jusqu'à sa carte.
+- `contestee` : même format que pour les faits, ou `null`.
+- `relu` : `false` à la création. En production, seules les promesses `relu: true` s'affichent ; en préproduction, les brouillons s'affichent avec la mention « À relire ». Sans promesse relue, le bloc n'est pas affiché en production.
+- La mise à jour hebdomadaire ne touche pas aux promesses : les états sont revus à la main, et la date de vérification du bloc est `date_maj` du thème.
+- Chaque écart (nombre, état, preuve, URL, longueurs, `vote_lie` inconnu) apparaît dans les « Points à vérifier » de `build.mjs`.
 
 ## 4. `data/explications/<slug>.json` (un par thème) : pourquoi chaque groupe a voté ainsi
 

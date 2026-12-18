@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
-import { lireJournal, phrase, finPhrase } from './maj/lib.mjs';
+import { lireJournal, phrase, finPhrase, problemesSousThemes } from './maj/lib.mjs';
 // Mélange de Fisher Yates, le même que celui du navigateur (ticket 109)
 const { melanger } = createRequire(import.meta.url)('./src/app.js');
 
@@ -375,7 +375,8 @@ ${puce('plus', "Une carte par candidat, avec jusqu'à 3 mesures clefs. Dépliez 
 ${puce('entonnoir', "Un filtre par sous thème pour ne garder qu'un sujet.")}
 ${puce('horloge', 'Les candidats sans proposition publiée sont listés à part.')}
 </ul>`)}
-${carte(HEMICYCLE, 'Bilan du mandat : deux votes', `<ul>
+${carte(HEMICYCLE, 'Bilan du mandat', `<ul>
+${puce('document', 'Ce qui avait été promis en 2022 par la majorité sortante, avec un état factuel et une preuve officielle.')}
 ${puce('colonnes', 'Deux lois votées pendant le mandat 2022-2027, les mêmes pour tous les groupes.')}
 ${puce('personnes', "Pour chaque loi, la position majoritaire de chaque groupe à l'Assemblée nationale.")}
 ${puce('bulle', "Touchez un groupe pour lire la raison qu'il a donnée et voir ses candidats. Un lien mène au scrutin public.")}
@@ -486,9 +487,9 @@ function blocVote(v, k, slug) {
     return `<li class="gchip"><button type="button" class="gbtn" aria-expanded="false" aria-controls="${id}">${esc(GROUPES_COURTS[g] || g)}${e ? '<span class="ginfo" aria-hidden="true">i</span>' : ''}<span class="sr">, ${esc(GROUPES[g])}${e ? ', pourquoi ce vote' : ''}</span></button>
 <div class="bulle" id="${id}"><p class="b-nom">${svg(I.bulle, { t: 16, trait: '#3A35C8' })}${esc(GROUPES[g])}</p>${raison}<p class="b-cands">${svg(I.personnes, { t: 15, trait: '#3B4656', style: 'flex:none;margin-top:2px' })}<span>${rattaches}</span></p></div></li>`;
   };
-  return `<article class="vcarte">
+  return `<article class="vcarte" id="vote-${k + 1}">
 <div class="vtete"><span class="vic" aria-hidden="true">${svg(iconeVote(v), { trait: '#fff', ep: 1.8 })}</span>
-<div class="vtxt"><p class="vnum">Vote ${k + 1}</p><h3>${esc(v.titre)}</h3><p class="vdate">${svg(I.calendrier, { t: 14, trait: '#3B4656' })}<span>${dateFr(v.date)}</span></p></div></div>
+<div class="vtxt"><p class="vnum">Vote ${k + 1}</p><h4>${esc(v.titre)}</h4><p class="vdate">${svg(I.calendrier, { t: 14, trait: '#3B4656' })}<span>${dateFr(v.date)}</span></p></div></div>
 <p class="vphrase">${esc(v.phrase)}</p>
 <div><div class="vbarre" aria-hidden="true">${barre}</div><p class="vresume">${resume}</p></div>
 ${parPos.map((p) => `<div class="vrow vrow-${p.cle || 'nr'}"><p class="vpos">${icPos(p)}<span>${p.mot}</span><span class="vnb">${pluriel(p.gs.length, 'groupe')}</span></p>
@@ -496,11 +497,129 @@ ${parPos.map((p) => `<div class="vrow vrow-${p.cle || 'nr'}"><p class="vpos">${i
 <p class="vscrutin"><a class="lnk" href="${url(v.scrutin?.url)}"${ext}>${esc(v.scrutin?.titre || 'Scrutin public')}, Assemblée nationale${ICONE_EXT}</a>${NOUVEL_ONGLET}</p>
 </article>`;
 }
-// Filtre : liste fermée des sous-thèmes du thème, le reste va dans « Autres sujets »
-const norm = (x) => normaliser(x || '').replace(/s/g, '').trim();
+// ---------- Promesses 2022 du parti sortant (ticket 120) ----------
+// Engagements de la majorité sortante sur le thème, avec un état factuel et sourcé.
+// Les couleurs sont neutres pour tous les états : le sens est porté par l'icône et le mot.
+const PARTI_SORTANT = 'Emmanuel Macron et la coalition Ensemble (Renaissance, MoDem, Horizons)';
+const MAX_PROMESSES = 3;
+const MAX_MOTS_PROMESSE = 25;
+const MAX_CONSTAT = 160;
+const ETATS = {
+  realisee: { mot: 'Réalisé', pl: 'réalisés', def: "L'engagement a été traduit dans un texte entré en vigueur (loi, décret ou budget voté), tel qu'il était annoncé.",
+    ic: '<circle cx="12" cy="12" r="10" fill="#14202E"/><path d="M7.2 12.4l3.1 3.1 6.4-6.6" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>' },
+  partielle: { mot: 'Réalisé en partie', pl: 'réalisés en partie', def: "Un texte est entré en vigueur, mais il ne couvre qu'une partie de l'engagement, ou avec un objectif chiffré différent.",
+    ic: '<circle cx="12" cy="12" r="9.2" fill="#fff" stroke="#14202E" stroke-width="1.8"/><path d="M12 2.8a9.2 9.2 0 0 1 0 18.4z" fill="#14202E"/>' },
+  en_cours: { mot: 'En cours', pl: 'en cours', def: "Un texte a été adopté ou un dispositif lancé, mais il n'est pas encore entièrement appliqué à la date de vérification.",
+    ic: '<circle cx="12" cy="12" r="9.2" fill="#fff" stroke="#14202E" stroke-width="1.8"/><path d="M12 6.8V12l3.6 2.2" fill="none" stroke="#14202E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' },
+  non_realisee: { mot: 'Non réalisé', pl: 'non réalisés', def: "Aucun texte entré en vigueur ne correspond à l'engagement à la date de vérification.",
+    ic: '<circle cx="12" cy="12" r="9.2" fill="#fff" stroke="#14202E" stroke-width="1.8"/><path d="M8 12h8" stroke="#14202E" stroke-width="2" stroke-linecap="round"/>' },
+  abandonnee: { mot: 'Abandonné', pl: 'abandonnés', def: "Le gouvernement a annoncé publiquement renoncer à l'engagement, ou le texte a été retiré.",
+    ic: '<circle cx="12" cy="12" r="9.2" fill="#fff" stroke="#14202E" stroke-width="1.8"/><path d="M5.6 18.4L18.4 5.6" stroke="#14202E" stroke-width="2" stroke-linecap="round"/>' },
+  non_evaluable: { mot: "Pas assez d'éléments pour conclure", pl: "pas assez d'éléments pour conclure", def: "Les sources officielles ne permettent pas de trancher, ou aucune preuve officielle n'a été trouvée.",
+    ic: '<circle cx="12" cy="12" r="9.2" fill="#fff" stroke="#14202E" stroke-width="1.8" stroke-dasharray="3 2.6"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.6" fill="none" stroke="#14202E" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="17.1" r="1.15" fill="#14202E"/>' },
+};
+const iconeEtat = (k, t = 20) => `<svg width="${t}" height="${t}" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="flex:none">${ETATS[k].ic}</svg>`;
+// Preuve officielle : Légifrance, Vie publique, INSEE, Cour des comptes, ministères (gouv.fr), Assemblée nationale.
+const DOMAINES_OFFICIELS = /(^|\.)(gouv\.fr|vie-publique\.fr|insee\.fr|ccomptes\.fr|assemblee-nationale\.fr)$/i;
+const estUrl = (u) => typeof u === 'string' && /^https?:\/\/\S+$/i.test(u);
+function preuveOfficielle(p) {
+  if (!estUrl(p?.url)) return false;
+  try { return DOMAINES_OFFICIELS.test(new URL(p.url).hostname); } catch { return false; }
+}
+const nbMots = (s) => String(s || '').trim().split(/\s+/).filter(Boolean).length;
+const extraitPromesse = (s) => { const m = String(s || '').trim().split(/\s+/); return m.length > 5 ? `${m.slice(0, 5).join(' ')}…` : m.join(' '); };
+
+// Analyse une promesse : état affiché, preuves retenues, constat affiché et écarts à signaler.
+// Utilisée à la fois pour le rendu de la fiche et pour les « Points à vérifier ».
+function analyserPromesse(p, k, votesData = []) {
+  const pb = [];
+  const nom = `promesse ${k + 1}${p?.texte ? ` « ${extraitPromesse(p.texte)} »` : ''}`;
+  const preuves = (Array.isArray(p?.preuve) ? p.preuve : p?.preuve ? [p.preuve] : []);
+  const officielles = preuves.filter(preuveOfficielle);
+  if (preuves.length > officielles.length) pb.push(`${nom} : ${preuves.length - officielles.length} preuve(s) sans URL officielle (ignorée)`);
+  officielles.forEach((x) => { if (!x.consulte) pb.push(`${nom} : preuve sans date de consultation`); });
+  let etat = p?.etat;
+  if (typeof etat !== 'string' || !Object.hasOwn(ETATS, etat)) {
+    pb.push(`${nom} : état inconnu « ${etat ?? 'absent'} », affichée « Pas assez d'éléments pour conclure »`);
+    etat = 'non_evaluable';
+  } else if (etat !== 'non_evaluable' && !officielles.length) {
+    pb.push(`${nom} : état ${etat} sans preuve officielle, affichée « Pas assez d'éléments pour conclure »`);
+    etat = 'non_evaluable';
+  }
+  if (!p?.texte) pb.push(`${nom} : texte absent`);
+  else if (nbMots(p.texte) > MAX_MOTS_PROMESSE) pb.push(`${nom} : texte de ${nbMots(p.texte)} mots (${MAX_MOTS_PROMESSE} au maximum)`);
+  let constat = p?.constat ? String(p.constat) : '';
+  if (!constat) pb.push(`${nom} : constat absent`);
+  else if (constat.length > MAX_CONSTAT) { pb.push(`${nom} : constat de ${constat.length} caractères (${MAX_CONSTAT} au maximum, texte tronqué)`); constat = constat.slice(0, MAX_CONSTAT - 1).trimEnd() + '…'; }
+  if (!estUrl(p?.source?.url)) pb.push(`${nom} : source du programme 2022 sans URL (lien masqué)`);
+  if (!p?.source?.consulte) pb.push(`${nom} : source sans date de consultation`);
+  let voteLie = null;
+  if (p?.vote_lie != null) {
+    voteLie = votesData.findIndex((v) => v.scrutin?.url === p.vote_lie);
+    if (voteLie === -1) { pb.push(`${nom} : vote_lie inconnu ${p.vote_lie}`); voteLie = null; }
+  }
+  if (typeof p?.relu !== 'boolean') pb.push(`${nom} : champ relu absent (traitée comme non relue)`);
+  const c = p?.contestee;
+  if (c && (!c.objet || !estUrl(c.autre?.url))) pb.push(`${nom} : source contestée incomplète (objet ou lien manquant)`);
+  return { etat, preuve: officielles[0] || null, constat, voteLie, relu: p?.relu === true, pb };
+}
+
+// Promesses retenues pour l'affichage : les 3 premières, puis en production seules les relues.
+function promessesAffichees(d) {
+  if (!Array.isArray(d?.promesses)) return null;
+  return d.promesses.slice(0, MAX_PROMESSES)
+    .map((p, k) => ({ p, ...analyserPromesse(p, k, d.votes || []) }))
+    .filter((x) => x.relu || PREPROD);
+}
+
+const decompteEtats = (liste) => {
+  const n = liste.length;
+  const parts = Object.keys(ETATS).map((k) => [k, liste.filter((x) => x.etat === k).length]).filter(([, m]) => m)
+    .map(([k, m]) => `${m} ${m > 1 ? ETATS[k].pl : ETATS[k].mot.toLowerCase()}`);
+  return `<strong>${n} engagement${n > 1 ? 's' : ''}</strong> : ${parts.join(', ')}.`;
+};
+
+function cartePromesse(x, k, nbVotesAffiches) {
+  const { p } = x;
+  const lien = (href, texte, externe) => `<a class="lnk" href="${href}"${externe ? ext : ''}>${texte}${externe ? `${ICONE_EXT}${NOUVEL_ONGLET}` : ''}</a>`;
+  const liens = [
+    estUrl(p.source?.url) ? lien(url(p.source.url), 'Voir le programme 2022', true) : '',
+    x.preuve ? lien(url(x.preuve.url), 'Voir la preuve', true) : '',
+    x.voteLie != null && x.voteLie < nbVotesAffiches ? lien(`#vote-${x.voteLie + 1}`, 'Voir le vote', false) : '',
+  ].filter(Boolean);
+  const c = p.contestee;
+  const conteste = c && c.objet ? `<div class="conteste"><p class="t">Source contestée</p><p>Désaccord : ${esc(c.objet)}${c.source_retenue ? ` Source retenue : ${esc(c.source_retenue)}.` : ''}</p>${estUrl(c.autre?.url) ? lien(url(c.autre.url), "Voir l'autre analyse", true) : ''}</div>` : '';
+  return `<li class="pcarte" id="engagement-${k + 1}">
+<p class="pnum">Engagement ${k + 1}</p>
+<p class="ptexte">${x.relu ? '' : '<span class="brouillon">À relire</span> '}${esc(p.texte || '')}</p>
+<p class="etat">${iconeEtat(x.etat)}<span><span class="sr">État : </span>${ETATS[x.etat].mot}</span></p>
+${x.constat ? `<p class="pconstat">${esc(x.constat)}</p>` : ''}
+${conteste}${liens.length ? `<p class="pliens">${liens.join('')}</p>` : ''}
+</li>`;
+}
+
+// Bloc « Ce qui avait été promis en 2022 », placé dans #vote avant les votes.
+// Vide si le thème n'a pas de champ promesses, ou si aucune promesse relue en production.
+function blocPromesses(d, nbVotesAffiches) {
+  const liste = promessesAffichees(d);
+  if (!liste) return '';
+  const vide = d.promesses.length === 0;
+  if (!vide && !liste.length) return '';
+  const corps = vide
+    ? '<p class="prom-vide">Aucun engagement relevé dans le programme 2022 sur ce thème.</p>'
+    : `<p class="prom-compte">${decompteEtats(liste)}</p>
+<ol class="prom-liste">${liste.map((x, k) => cartePromesse(x, k, nbVotesAffiches)).join('\n')}</ol>`;
+  return `<div class="prom" role="group" aria-labelledby="prom-t">
+<h3 class="sous-t" id="prom-t">Ce qui avait été promis en 2022</h3>
+<p class="prom-def">Engagements d'${PARTI_SORTANT}, tirés du programme présidentiel « Avec vous » de 2022. <a class="lnk" href="methode.html#bilan">Comment nous les choisissons</a></p>
+${corps}
+</div>`;
+}
+
+// Filtre (ticket 110) : liste fermée des sous thèmes du thème, comparaison exacte (accents compris).
+// Une mesure hors liste ou sans sous thème n'a pas de catégorie : elle est signalée dans « Points à vérifier ».
 function categorie(slug, sub) {
-  const ref = themesData[slug]?.sous_themes || [];
-  return ref.find((r) => norm(r) === norm(sub) || norm(sub).includes(norm(r))) || 'Autres sujets';
+  return (themesData[slug]?.sous_themes || []).includes(sub) ? sub : null;
 }
 // Repère du parti sur la carte : logo officiel, sinon pastille couleur avec le sigle officiel, sinon un drapeau.
 // Jamais de sigle fabriqué à partir du nom du parti.
@@ -518,10 +637,11 @@ function carteCandidat(c, slug, col2 = false) {
     const id = `m-${esc(c.id)}-${k + 1}`;
     const s = x.source || {};
     const dates = [s.date ? `Publiée le ${dateFr(s.date)}.` : '', s.consulte ? `Consultée le ${dateFr(s.consulte)}.` : ''].filter(Boolean).join(' ');
-    return `<li class="mes" data-sub="${esc(categorie(slug, x.sous_theme))}">
+    const sub = categorie(slug, x.sous_theme);
+    return `<li class="mes" data-sub="${esc(sub || '')}">
 <button type="button" class="mbtn" aria-expanded="false" aria-controls="${id}">${PLUS}<span class="mt">${esc(x.texte)}</span></button>
 <div class="mdet" id="${id}">
-${x.sous_theme ? `<p><span class="tag">${esc(x.sous_theme)}</span></p>` : ''}
+${sub ? `<p><span class="tag">${esc(sub)}</span></p>` : ''}
 ${x.chiffrage && /\d/.test(x.chiffrage) ? `<p class="chiffre">Chiffrage annoncé : ${esc(x.chiffrage)}</p>` : ''}${etiquette(x, c.id, slug)}
 <p class="msource">Source : <a class="lnk" href="${url(s.url)}"${ext}>${esc(s.titre)}${ICONE_EXT}</a>${NOUVEL_ONGLET}${dates ? `<span class="mdates">${dates}</span>` : ''}</p>
 </div></li>`;
@@ -559,7 +679,7 @@ function ficheTheme(t) {
   const enAttente = melanger(candidats.filter((c) => !aPublie(c)));
   const toutes = publies.flatMap((c) => mesures[c.id].themes[t.slug].slice(0, 3));
   const compte = {};
-  toutes.forEach((x) => { const s = categorie(t.slug, x.sous_theme); compte[s] = (compte[s] || 0) + 1; });
+  toutes.forEach((x) => { const s = categorie(t.slug, x.sous_theme); if (s) compte[s] = (compte[s] || 0) + 1; });
   // Deux colonnes : la coupure est fixée à la génération (hauteur estimée, mesures repliées),
   // pour qu'une carte ne change jamais de colonne quand on déplie une mesure.
   // Estimation : en-tête de carte 108 px (marge comprise), puis 24 px de padding et 22,5 px par ligne d'environ 60 caractères par mesure.
@@ -568,7 +688,8 @@ function ficheTheme(t) {
   let cumul = 0, iCol2 = -1, ecart = Infinity;
   poids.forEach((p, i) => { cumul += p; const e = Math.abs(totalPoids - 2 * cumul); if (i < poids.length - 1 && e < ecart) { ecart = e; iCol2 = i + 1; } });
   const debutCol2 = iCol2 > 0 && iCol2 < publies.length ? publies[iCol2] : null;
-  const subs = [...(d?.sous_themes || []), 'Autres sujets'].filter((s) => compte[s]);
+  // Ordre des boutons = ordre de la liste du thème ; un sous thème sans mesure n'a pas de bouton.
+  const subs = (d?.sous_themes || []).filter((s) => compte[s]);
   const sansGroupe = candidats.filter((c) => !c.groupe_an || !GROUPES[c.groupe_an]);
   const verif = DATE_VERIF;
   const votes = (d?.votes || []).slice(0, NB_VOTES);
@@ -592,12 +713,13 @@ function ficheTheme(t) {
 </section>` : '';
   const posPresentes = POSITIONS.filter((p) => votes.some((v) => Object.values(v.positions || {}).some((x) => clePosition(x) === p.cle)));
   const bilan = votes.length
-    ? `<div class="vlegende">${posPresentes.map((p) => `<span>${icPos(p, 18)}${p.mot}</span>`).join('')}</div>
+    ? `<div class="vote-tete vote-sous"><div class="vote-sous-t"><h3 class="sous-t" id="votes-t">Deux votes du mandat</h3>
+<p class="vote-intro">Position majoritaire de chaque groupe à l'Assemblée nationale. Touchez un groupe pour lire la raison qu'il a donnée et voir ses candidats.</p></div>
+<div class="vlegende">${posPresentes.map((p) => `<span>${icPos(p, 18)}${p.mot}</span>`).join('')}</div>
 </div>
 <div class="votes2">${votes.map((v, k) => blocVote(v, k, t.slug)).join('\n')}</div>
 ${sansGroupe.length ? `<p class="sans-groupe">${svg(I.info, { t: 16, trait: '#4A5666', style: 'flex:none;margin-top:3px' })}<span>Sans groupe à l'Assemblée, donc sans vote : ${esc(sansGroupe.map(nomComplet).join(', '))}.</span></p>` : ''}`
-    : `</div>
-<div class="fait"><p class="txt" style="margin:0 0 6px;font-weight:600">Le bilan du dernier mandat est en cours de rédaction.</p><p class="small" style="margin:0">Il ne dépend pas des programmes de 2027 : il sera publié en premier.</p></div>`;
+    : `<div class="fait"><p class="txt" style="margin:0 0 6px;font-weight:600">Le bilan du dernier mandat est en cours de rédaction.</p><p class="small" style="margin:0">Il ne dépend pas des programmes de 2027 : il sera publié en premier.</p></div>`;
 
   page({
     fichier: `${t.slug}.html`, titre: `${t.nom} : bilan et propositions 2027`, courant: 'themes.html', scripts: true,
@@ -625,8 +747,8 @@ ${programmes}
 </section>
 ${attente}
 <section id="vote" class="sect" aria-labelledby="vote-t">
-<div class="vote-tete"><div class="titre-ic">${HEMICYCLE}<div><h2 id="vote-t">Bilan du mandat : deux votes</h2>
-<p class="vote-intro">Position majoritaire de chaque groupe à l'Assemblée nationale. Touchez un groupe pour lire la raison qu'il a donnée et voir ses candidats.</p></div></div>
+<div class="vote-tete"><div class="titre-ic">${HEMICYCLE}<h2 id="vote-t">Bilan du mandat</h2></div></div>
+${blocPromesses(d, votes.length)}
 ${bilan}
 </section>
 <section id="plus" class="sect deux t-deux" aria-labelledby="plus-t">
@@ -718,11 +840,12 @@ function pagesTexte() {
       ['candidats', 'Quels candidats', `<p>Tous les candidats qui ont déclaré leur candidature, quel que soit leur score dans les sondages. Quand une candidature n'est confirmée que par une seule source, ou que les sources divergent, nous l'indiquons avec l'étiquette « Candidature à confirmer ». La liste est revérifiée régulièrement jusqu'à la publication officielle de la liste du Conseil constitutionnel.</p>`],
       ['principes', 'Nos principes', `<p><strong>Mêmes règles pour tous.</strong> Même gabarit, même nombre de mesures, même ton. Sur les fiches thème, les candidats sont présentés dans un ordre aléatoire, différent à chaque visite. Sur la liste des candidats, ils sont dans l'ordre alphabétique.</p><p><strong>Sources primaires d'abord.</strong> Programme officiel, site de campagne, puis déclarations publiques datées (interview, discours, tribune) rapportées par un média identifié. Pour le bilan : textes de loi, rapports officiels et statistiques publiques (INSEE, Cour des comptes, ministères, Assemblée nationale).</p><p><strong>Des faits, pas de jugements.</strong> Aucun adjectif qui juge, aucun classement, aucune recommandation de vote.</p><p><strong>Pas de source, pas d'affirmation.</strong> Si une position n'est pas publiée, nous écrivons « Non communiqué ». Nous ne devinons jamais.</p>`],
       ['mesures', 'Choix des mesures clefs', `<p>Une mesure est retenue si le candidat la présente comme prioritaire, ou si elle a un impact concret sur la vie quotidienne. Le même critère s'applique à tous : 3 mesures au maximum par candidat et par thème. Chaque mesure renvoie vers sa source et sa date.</p><p>Si le candidat ne donne pas le coût d'une mesure, l'étiquette « Mesure non chiffrée par le parti » l'indique, sans commentaire. Nous ne produisons pas nos propres estimations : quand une mesure est chiffrée, nous comparons le chiffre aux travaux publics d'institutions indépendantes (voir le bloc suivant).</p>`],
+      ['sous-themes', 'Un rangement par sous thème identique pour tous', `<p>Chaque thème a au plus 4 sous thèmes, fixés à l'avance. Chaque mesure est rangée dans un seul sous thème, celui qui décrit l'effet principal annoncé par le candidat, avec la même règle pour tous.</p><p>Le filtre de chaque fiche thème affiche ces sous thèmes dans le même ordre sur toutes les pages, avec le nombre de mesures de chacun. Un sous thème sans mesure n'a pas de bouton.</p>`],
       ['chiffrage', 'Les chiffres des mesures', `<p>Quand un candidat chiffre une mesure, une étiquette indique si ce chiffre est cohérent avec les estimations publiques d'institutions indépendantes. Elle juge la solidité du chiffre, jamais l'intérêt de la mesure. Aucune note globale, aucun classement des candidats.</p><ul class="plus">${['non_chiffree', ...ORDRE_NIVEAUX].map((k) => `<li><span class="niv-chip">${iconeNiveau(k)}${NIVEAUX[k].titre}</span><span class="m" style="margin-top:6px">${NIVEAUX[k].def}</span></li>`).join('')}</ul><p>Un niveau est attribué seulement si au moins deux institutions différentes du panel se prononcent, dont au moins une du premier cercle hors Cour des comptes et Haut Conseil des finances publiques (qui ne se cumulent pas). Sinon, la mesure reste « Mesure chiffrée non évaluable ». Deux notes d'une même institution comptent pour une seule. La même grille et le même seuil s'appliquent à tous les candidats.</p><p>Quand on déplie une mesure avec le bouton « + », on voit tout de suite si elle est chiffrée par le parti, son niveau, ce qu'il veut dire et pourquoi il a été attribué. Le lien « Voir les sources du chiffrage » donne ensuite le chiffre annoncé, les estimations, les sources (y compris celles qui ne vont pas dans le même sens) et la date de vérification. Chaque niveau est relu par une personne avant publication. Une mesure sans chiffre reçoit l'étiquette « Mesure non chiffrée par le parti », qui a la même forme mais n'est pas un niveau : il n'y a rien à comparer.</p><p><a class="lnk" href="panel-sources.html">Voir le panel de sources</a></p>`],
-      ['bilan', 'Bilan du mandat et votes', `<p>Le bilan présente, pour chaque thème, 3 à 5 faits du mandat 2022-2027 : lois votées, budgets, résultats mesurés par des organismes publics, avec leur date, leur source et leur origine (gouvernement, Parlement ou facteur extérieur). Il ne désigne ni coupable ni gagnant.</p><p>Pour les votes, nous retenons 2 ou 3 grandes lois du thème et affichons, pour les mêmes lois et pour tous les groupes, la position majoritaire de chaque groupe à l'Assemblée nationale lors du scrutin public, avec le lien vers ce scrutin. Le mandat couvre deux législatures (2022-2024 puis depuis 2024) : un groupe qui n'existait pas encore apparaît « Non représenté ». Chaque candidat est rattaché au groupe où siègent les députés de son parti, ou indiqué « Sans groupe à l'Assemblée ».</p><p>Pour chaque groupe, une phrase de 160 caractères au plus résume la raison que le groupe a lui-même donnée pour son vote, en priorité lors des explications de vote en séance (compte rendu de l'Assemblée nationale), avec le lien vers cette source. Chaque phrase est relue avant publication. Sans source trouvée, nous écrivons « Explication non disponible ».</p><p>Quand des sources sérieuses se contredisent, nous retenons la plus consensuelle et nous signalons la contestation, avec l'objet du désaccord et le lien vers l'autre analyse.</p>`],
+      ['bilan', 'Bilan du mandat et votes', `<p>Le bilan présente, pour chaque thème, 3 à 5 faits du mandat 2022-2027 : lois votées, budgets, résultats mesurés par des organismes publics, avec leur date, leur source et leur origine (gouvernement, Parlement ou facteur extérieur). Il ne désigne ni coupable ni gagnant.</p><p><strong>Ce qui avait été promis en 2022.</strong> Le parti sortant est la majorité présidentielle élue en 2022 : ${PARTI_SORTANT}. Nous partons de son programme présidentiel « Avec vous », complété si besoin par le programme législatif d'Ensemble de juin 2022. Seuls les engagements de la campagne de 2022 comptent.</p><p>Pour chaque thème, nous retenons 2 ou 3 engagements, les plus précis et vérifiables, en priorité ceux qui correspondent aux lois affichées dans les votes. Chaque engagement est reformulé au plus près du texte d'origine, avec le lien vers la page du programme. Si le programme ne dit rien sur un thème, nous l'écrivons.</p><p>L'état de chaque engagement s'appuie sur au moins une preuve officielle (Légifrance, Vie publique, INSEE, Cour des comptes, ministère, Assemblée nationale). Sans preuve, l'état est « Pas assez d'éléments pour conclure ». Une loi et un décret comptent de la même façon. Chaque engagement est relu avant publication. Nous ne donnons ni note, ni pourcentage, ni classement.</p><dl class="defs">${Object.keys(ETATS).map((k) => `<div><dt>${iconeEtat(k, 18)}${ETATS[k].mot}</dt><dd>${ETATS[k].def}</dd></div>`).join('')}</dl><p>Pour les votes, nous retenons 2 ou 3 grandes lois du thème et affichons, pour les mêmes lois et pour tous les groupes, la position majoritaire de chaque groupe à l'Assemblée nationale lors du scrutin public, avec le lien vers ce scrutin. Le mandat couvre deux législatures (2022-2024 puis depuis 2024) : un groupe qui n'existait pas encore apparaît « Non représenté ». Chaque candidat est rattaché au groupe où siègent les députés de son parti, ou indiqué « Sans groupe à l'Assemblée ».</p><p>Pour chaque groupe, une phrase de 160 caractères au plus résume la raison que le groupe a lui-même donnée pour son vote, en priorité lors des explications de vote en séance (compte rendu de l'Assemblée nationale), avec le lien vers cette source. Chaque phrase est relue avant publication. Sans source trouvée, nous écrivons « Explication non disponible ».</p><p>Quand des sources sérieuses se contredisent, nous retenons la plus consensuelle et nous signalons la contestation, avec l'objet du désaccord et le lien vers l'autre analyse.</p>`],
       ['etiquettes', 'Comprendre les étiquettes', `<dl class="glo" style="padding:0">${GLOSSAIRE.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`],
       ['logos', 'Repères et couleurs des partis', `<p>Chaque parti a un repère (son sigle) et une couleur, identiques sur toutes les pages. Les couleurs sont réparties automatiquement, avec la même intensité pour tous : elles servent à repérer un parti d'un coup d'œil, jamais à le classer. Le nom du parti est toujours écrit à côté.</p><p><strong>Photos et logos.</strong> Nous utilisons uniquement des images publiées sous licence libre ou dans le domaine public sur Wikimedia Commons, avec le nom de l'auteur et la licence. Les photos sont recadrées sur le visage, au même format pour tous. Quand aucune photo libre n'existe, nous affichons les initiales du candidat ; quand aucun logo libre n'existe, le repère du site (sigle et couleur). Un candidat ou son équipe peut nous proposer une photo libre de droits.</p><details><summary class="lnk" style="cursor:pointer">Crédits des images</summary><ul class="plus">${candidats.map((c) => `<li>${esc(nomComplet(c))}<span class="m">${IMAGES.photos[c.id] ? `Photo : ${credit(IMAGES.photos[c.id])}` : 'Photo : non disponible'}. ${logoDe(c) ? `Logo : ${credit(IMAGES.logos[logoDe(c)])}` : 'Logo : repère du site'}.</span></li>`).join('')}${Object.entries(IMAGES.logos).filter(([, v]) => !v.candidats.length).map(([k, v]) => `<li>Logo ${esc(k === 'MODEM' ? 'du MoDem' : k === 'UDR' ? "de l'UDR" : k)} (votes à l'Assemblée)<span class="m">${credit(v)}.</span></li>`).join('')}</ul><p>Dans les votes à l'Assemblée, chaque groupe est repéré par le logo du parti dont il est issu (par exemple le logo du Parti socialiste pour le groupe Socialistes et apparentés). Le groupe LIOT, qui ne correspond à aucun parti, garde son sigle.</p></details>`],
-      ['gabarit', "Le gabarit d'une fiche", `<p style="margin:0 0 10px">Chaque fiche thème suit le même ordre, pour tous les candidats.</p><ol class="gabarit"><li><strong>En bref</strong> : l'enjeu du thème en quelques phrases.</li><li><strong>Programmes 2027</strong> : une carte par candidat, jusqu'à 3 mesures clefs à déplier, avec la source et ses dates. Un filtre par sous thème.</li><li><strong>Pas encore de proposition publiée sur ce thème</strong> : les candidats sans mesure publiée, dans un ordre aléatoire.</li><li><strong>Bilan du mandat : deux votes</strong> : la position majoritaire de chaque groupe à l'Assemblée nationale sur deux lois du mandat 2022-2027, la raison donnée par le groupe, ses candidats et le lien vers le scrutin public.</li><li><strong>Pour aller plus loin</strong> : 5 à 10 liens.</li><li><strong>Vérification</strong> : dates, relecture, signalement d'erreur et historique.</li></ol>`],
+      ['gabarit', "Le gabarit d'une fiche", `<p style="margin:0 0 10px">Chaque fiche thème suit le même ordre, pour tous les candidats.</p><ol class="gabarit"><li><strong>En bref</strong> : l'enjeu du thème en quelques phrases.</li><li><strong>Programmes 2027</strong> : une carte par candidat, jusqu'à 3 mesures clefs à déplier, avec la source et ses dates. Un filtre par sous thème.</li><li><strong>Pas encore de proposition publiée sur ce thème</strong> : les candidats sans mesure publiée, dans un ordre aléatoire.</li><li><strong>Bilan du mandat</strong> : ce qui avait été promis en 2022 par la majorité sortante sur le thème, 3 engagements au maximum avec leur état et leurs sources, puis la position majoritaire de chaque groupe à l'Assemblée nationale sur deux lois du mandat 2022-2027, la raison donnée par le groupe, ses candidats et le lien vers le scrutin public.</li><li><strong>Pour aller plus loin</strong> : 5 à 10 liens.</li><li><strong>Vérification</strong> : dates, relecture, signalement d'erreur et historique.</li></ol>`],
       ['production', 'Comment les fiches sont produites', `<p>Cette version (V0) a été préparée avec l'aide d'un assistant d'intelligence artificielle, chargé de rechercher et de résumer les sources publiques selon les règles ci-dessus. Chaque information renvoie vers sa source pour pouvoir être vérifiée. Les fiches sont en cours de relecture humaine.</p>`],
       ['corrections', 'Mises à jour et corrections', `<p>Les programmes évoluent pendant la campagne. Les fiches sont vérifiées chaque lundi et chaque jeudi matin. La date « Dernière vérification » affichée en bas de chaque page est celle de la dernière vérification faite. Chaque fiche candidat porte en plus sa propre date de vérification. Une erreur repérée ? <a class="lnk" href="signaler.html">Signalez-la</a> : réponse sous 72 heures, correction publique dans l'<a class="lnk" href="historique.html">historique des corrections</a>. Un candidat ou son équipe peut aussi demander la correction d'une erreur factuelle.</p><p><strong>Nouveauté.</strong> Sur les fiches thème, les candidats apparaissent désormais dans un ordre aléatoire, différent à chaque visite.</p>`],
     ]);
@@ -834,6 +957,20 @@ function exportMarkdown() {
     if (d) {
       const b = [`# ${t.emoji} Bilan du mandat 2022-2027 : ${t.nom}`, '', `Thème : ${t.nom}`, `Date de mise à jour : ${d.date_maj}`, 'Fichier généré par 05_site/build.mjs.', '', '## En bref', '', d.en_bref, '', '## Faits', ''];
       d.faits.forEach((f, k) => { b.push(`${k + 1}. ${f.date} (${ORIGINES[f.origine] || f.origine}) : ${f.texte} Source : ${f.source?.titre}, ${f.source?.url} (consulté le ${f.source?.consulte})`); if (f.contestee) b.push(`   Source contestée : ${f.contestee.objet} Source retenue : ${f.contestee.source_retenue}. Autre analyse : ${f.contestee.autre?.url}`); });
+      if (Array.isArray(d.promesses)) {
+        const relues = d.promesses.slice(0, MAX_PROMESSES).map((p, k) => ({ p, ...analyserPromesse(p, k, d.votes || []) })).filter((x) => x.relu);
+        if (!d.promesses.length || relues.length) {
+          b.push('', '## Promesses 2022', '', `Parti sortant : ${PARTI_SORTANT}. Programme présidentiel « Avec vous », 2022.`, '');
+          if (!d.promesses.length) b.push('Aucun engagement relevé dans le programme 2022 sur ce thème.');
+          relues.forEach(({ p, etat, constat, preuve }) => {
+            b.push(`- ${p.texte}`, `  État : ${ETATS[etat].mot}.${constat ? ` ${constat}` : ''}`,
+              `  Programme : ${[p.source?.titre, p.source?.section].filter(Boolean).join(', ')}${p.source?.consulte ? `, consulté le ${p.source.consulte}` : ''}. ${p.source?.url || 'URL manquante'}`);
+            if (preuve) b.push(`  Preuve : ${preuve.titre || 'source officielle'}${preuve.consulte ? `, consultée le ${preuve.consulte}` : ''}. ${preuve.url}`);
+            if (p.vote_lie) b.push(`  Vote lié : ${p.vote_lie}`);
+            if (p.contestee?.objet) b.push(`  Source contestée : ${p.contestee.objet} Autre analyse : ${p.contestee.autre?.url}`);
+          });
+        }
+      }
       b.push('', '## Votes', '');
       (d.votes || []).forEach((v) => { b.push(`- ${v.titre} (${v.date}, ${v.legislature}) : ${Object.entries(v.positions || {}).map(([g, p]) => `${g} ${p ?? 'non représenté'}`).join(', ')}. ${v.scrutin?.url}`);
         for (const g of Object.keys(v.positions || {})) {
@@ -858,6 +995,13 @@ function controles() {
       else { if (l.length > 3) pb.push(`${c.id}/${t.slug} : plus de 3 mesures`); l.forEach((x) => { if (!/^https?:/.test(x.source?.url || '')) pb.push(`${c.id}/${t.slug} : mesure sans URL`); }); }
     }
   }
+  // Sous thèmes (ticket 110) : liste de 2 à 4 par thème, chaque mesure dans la liste de son thème.
+  const NOMS_THEMES = Object.fromEntries(THEMES.map((t) => [t.slug, t.nom]));
+  const pbSous = problemesSousThemes(themesData, Object.values(mesures), NOMS_THEMES);
+  const nbMesures = Object.values(mesures).reduce((n, m) => n + Object.values(m.themes || {}).reduce((a, l) => a + (l?.length || 0), 0), 0);
+  const nbHors = pbSous.filter((p) => p.startsWith('sous thème ')).length;
+  console.log(`🗂️  Sous thèmes : ${nbMesures - nbHors} mesures rangées, ${nbHors} hors liste`);
+  pb.push(...pbSous);
   for (const t of Object.values(themesData)) {
     if (t.faits?.length < 3 || t.faits?.length > 5) pb.push(`${t.slug} : ${t.faits?.length} faits (attendu 3 à 5)`);
     t.faits?.forEach((f) => { if (!/^https?:/.test(f.source?.url || '')) pb.push(`${t.slug} : fait sans URL`); });
@@ -878,6 +1022,19 @@ function controles() {
       if ((e.texte || '').length > MAX_EXPLI) pb.push(`explications/${t.slug}/${g} : ${e.texte.length} caractères (max ${MAX_EXPLI}, texte tronqué)`);
       if (!/^https?:/.test(e.source?.url || '')) pb.push(`explications/${t.slug}/${g} : explication sans source (masquée)`);
     }
+  }
+  // Promesses 2022 du parti sortant (ticket 120)
+  let pRelues = 0, pBrouillons = 0, pThemes = 0;
+  for (const t of Object.values(themesData)) {
+    if (t.promesses === undefined) continue;
+    if (!Array.isArray(t.promesses)) { pb.push(`${t.slug} : promesses n'est pas une liste (bloc masqué)`); continue; }
+    pThemes++;
+    if (t.promesses.length > MAX_PROMESSES) pb.push(`${t.slug} : ${t.promesses.length} promesses, ${MAX_PROMESSES} au maximum, ${t.promesses.length === MAX_PROMESSES + 1 ? 'la 4e n\'est pas affichée' : `les suivantes ne sont pas affichées`}`);
+    t.promesses.forEach((p, k) => {
+      const a = analyserPromesse(p, k, t.votes || []);
+      if (k < MAX_PROMESSES) { if (a.relu) pRelues++; else pBrouillons++; }
+      pb.push(...a.pb.map((x) => `${t.slug} : ${x}`));
+    });
   }
   // Étiquettes de viabilité : suivi interne de la répartition des niveaux par candidat (alarme, pas objectif)
   let nChiffrees = 0;
@@ -900,6 +1057,7 @@ function controles() {
   console.log(`🏷️  Étiquettes de viabilité : ${nChiffrees} mesures chiffrées. Répartition par candidat (validé / discuté / non évaluable / hors cadre) :`);
   for (const [id, r] of Object.entries(repart)) console.log(`   ${id} : ${ORDRE_NIVEAUX.map((k) => r[k]).join(' / ')}`);
   console.log(`🗳️  Explications de vote : ${nRelues} relues, ${nBrouillons} brouillons à relire, ${nPositions - nRelues - nBrouillons} non disponibles (sur ${nPositions} positions).`);
+  console.log(`📜 Promesses 2022 : ${pRelues} relues, ${pBrouillons} brouillons à relire, sur ${pluriel(pThemes, 'thème')}. ${pluriel(THEMES.length - pThemes, 'thème')} sans engagement saisi.`);
   return pb;
 }
 

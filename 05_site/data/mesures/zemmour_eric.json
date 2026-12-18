@@ -12,13 +12,13 @@
       },
       {
         "texte": "Faire du français et des mathématiques les matières principales, avec davantage d'heures.",
-        "sous_theme": "Programmes",
+        "sous_theme": "École",
         "chiffrage": null,
         "source": { "titre": "CNews, Éric Zemmour invité de CNews (13 octobre 2026)", "url": "https://www.cnews.fr/france/2026-10-13/niveau-scolaire-francais-que-propose-eric-zemmour-pour-retablir-la-meilleure", "date": "2026-10-13", "type": "declaration", "consulte": "2026-11-09" }
       },
       {
         "texte": "Donner aux chefs d'établissement le pouvoir de sanctionner, d'exclure les élèves violents et de choisir leurs professeurs.",
-        "sous_theme": "Discipline",
+        "sous_theme": "École",
         "chiffrage": null,
         "source": { "titre": "CNews, Éric Zemmour invité de CNews (13 octobre 2026)", "url": "https://www.cnews.fr/france/2026-10-13/niveau-scolaire-francais-que-propose-eric-zemmour-pour-retablir-la-meilleure", "date": "2026-10-13", "type": "declaration", "consulte": "2026-11-09" }
       }
@@ -27,19 +27,19 @@
     "pouvoir_achat": [
       {
         "texte": "Supprimer la CSG sur les revenus du travail pour augmenter de 10 % le salaire net.",
-        "sous_theme": "Salaires",
+        "sous_theme": "Salaires et revenus",
         "chiffrage": null,
         "source": { "titre": "Éric Zemmour, Nos priorités pour les Français, priorité 4", "url": "https://www.ericzemmour.fr/priorites", "date": null, "type": "site", "consulte": "2026-11-20" }
       },
       {
         "texte": "Baisser de 40 centimes par litre les taxes sur les carburants.",
-        "sous_theme": "Carburants",
+        "sous_theme": "Prix et énergie",
         "chiffrage": null,
         "source": { "titre": "Éric Zemmour, Nos priorités pour les Français, priorité 4", "url": "https://www.ericzemmour.fr/priorites", "date": null, "type": "site", "consulte": "2026-11-20" }
       },
       {
         "texte": "Supprimer les droits de succession et l'impôt sur la fortune.",
-        "sous_theme": "Fiscalité",
+        "sous_theme": "Impôts et taxes",
         "chiffrage": null,
         "source": { "titre": "Éric Zemmour, Nos priorités pour les Français, priorité 4", "url": "https://www.ericzemmour.fr/priorites", "date": null, "type": "site", "consulte": "2026-11-20" }
       }
@@ -47,13 +47,13 @@
     "travail": [
       {
         "texte": "Investir dans l'automatisation et la robotique pour remplacer la main-d'œuvre immigrée dans certains métiers.",
-        "sous_theme": "Emploi",
+        "sous_theme": "Emploi et chômage",
         "chiffrage": null,
         "source": { "titre": "Public Sénat, interview d'Éric Zemmour sur BFMTV (17 septembre 2026)", "url": "https://www.publicsenat.fr/actualites/politique/eric-zemmour-officialise-sa-candidature-a-la-presidentielle-2027", "date": "2026-09-18", "type": "presse", "consulte": "2026-11-09" }
       },
       {
         "texte": "Limiter la durée pendant laquelle une personne peut toucher le RSA.",
-        "sous_theme": "Minima sociaux",
+        "sous_theme": "Emploi et chômage",
         "chiffrage": null,
         "source": { "titre": "Var Actu, Éric Zemmour à Toulon : les annonces à retenir de son premier meeting pour 2027 (meeting du 21 novembre 2026)", "url": "https://www.varactu.fr/eric-zemmour-a-toulon-les-annonces-a-retenir-de-son-premier-meeting-pour-2027/", "date": "2026-11-22", "type": "presse", "consulte": "2026-11-26" }
       }
@@ -75,7 +75,7 @@
     "logement": [
       {
         "texte": "Réserver le logement social aux Français.",
-        "sous_theme": "Logement social",
+        "sous_theme": "Construction et logement social",
         "chiffrage": null,
         "source": { "titre": "Éric Zemmour, Nos priorités pour les Français, priorité 2", "url": "https://www.ericzemmour.fr/priorites", "date": null, "type": "site", "consulte": "2026-11-20" }
       }
@@ -89,13 +89,13 @@
       },
       {
         "texte": "Instaurer des peines planchers et une loi anti-casseurs.",
-        "sous_theme": "Justice pénale",
+        "sous_theme": "Justice",
         "chiffrage": null,
         "source": { "titre": "Éric Zemmour, Nos priorités pour les Français, priorité 3", "url": "https://www.ericzemmour.fr/priorites", "date": null, "type": "site", "consulte": "2026-11-20" }
       },
       {
         "texte": "Supprimer les aménagements de peine et l'excuse de minorité (peine réduite pour les mineurs).",
-        "sous_theme": "Justice pénale",
+        "sous_theme": "Justice",
         "chiffrage": null,
         "source": { "titre": "Éric Zemmour, Nos priorités pour les Français, priorité 3", "url": "https://www.ericzemmour.fr/priorites", "date": null, "type": "site", "consulte": "2026-11-20" }
       }
@@ -103,19 +103,19 @@
     "immigration": [
       {
         "texte": "Expulser un étranger en situation régulière après un an de chômage.",
-        "sous_theme": "Expulsions",
+        "sous_theme": "Frontières et éloignements",
         "chiffrage": null,
         "source": { "titre": "Public Sénat, interview d'Éric Zemmour sur BFMTV (17 septembre 2026)", "url": "https://www.publicsenat.fr/actualites/politique/eric-zemmour-officialise-sa-candidature-a-la-presidentielle-2027", "date": "2026-09-18", "type": "presse", "consulte": "2026-11-09" }
       },
       {
         "texte": "Expulser les étrangers détenus, en situation irrégulière, condamnés ou vivant uniquement d'aides sociales.",
-        "sous_theme": "Expulsions",
+        "sous_theme": "Frontières et éloignements",
         "chiffrage": null,
         "source": { "titre": "Public Sénat, interview d'Éric Zemmour sur BFMTV (17 septembre 2026)", "url": "https://www.publicsenat.fr/actualites/politique/eric-zemmour-officialise-sa-candidature-a-la-presidentielle-2027", "date": "2026-09-18", "type": "presse", "consulte": "2026-11-09" }
       },
       {
         "texte": "Réserver aux Français les aides sociales non contributives et les allocations familiales.",
-        "sous_theme": "Préférence nationale",
+        "sous_theme": "Intégration et droits",
         "chiffrage": null,
         "source": { "titre": "Éric Zemmour, Nos priorités pour les Français, priorité 2", "url": "https://www.ericzemmour.fr/priorites", "date": null, "type": "site", "consulte": "2026-11-20" }
       }
@@ -123,19 +123,19 @@
     "institutions": [
       {
         "texte": "Supprimer l'Arcom (régulateur de l'audiovisuel et du numérique) et privatiser l'audiovisuel public.",
-        "sous_theme": "Médias",
+        "sous_theme": "État et collectivités",
         "chiffrage": null,
         "source": { "titre": "Var Actu, Éric Zemmour à Toulon : les annonces à retenir de son premier meeting pour 2027 (meeting du 21 novembre 2026)", "url": "https://www.varactu.fr/eric-zemmour-a-toulon-les-annonces-a-retenir-de-son-premier-meeting-pour-2027/", "date": "2026-11-22", "type": "presse", "consulte": "2026-11-26" }
       },
       {
         "texte": "Préserver l'anonymat des utilisateurs sur Internet.",
-        "sous_theme": "Libertés numériques",
+        "sous_theme": "Constitution et élections",
         "chiffrage": null,
         "source": { "titre": "Var Actu, Éric Zemmour à Toulon : les annonces à retenir de son premier meeting pour 2027", "url": "https://www.varactu.fr/eric-zemmour-a-toulon-les-annonces-a-retenir-de-son-premier-meeting-pour-2027/", "date": "2026-11-22", "type": "presse", "consulte": "2026-12-03" }
       },
       {
         "texte": "Supprimer de nombreuses agences publiques.",
-        "sous_theme": "Administration",
+        "sous_theme": "État et collectivités",
         "chiffrage": null,
         "source": { "titre": "Var Actu, Éric Zemmour à Toulon : les annonces à retenir de son premier meeting pour 2027", "url": "https://www.varactu.fr/eric-zemmour-a-toulon-les-annonces-a-retenir-de-son-premier-meeting-pour-2027/", "date": "2026-11-22", "type": "presse", "consulte": "2026-12-03" }
       }

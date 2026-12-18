@@ -2,7 +2,7 @@
   "slug": "travail",
   "date_maj": "2026-11-16",
   "en_bref": "Le thème couvre l'accès à l'emploi, l'indemnisation des personnes au chômage et l'âge de départ à la retraite. Pendant le mandat, les règles de l'assurance chômage, l'accompagnement des demandeurs d'emploi et le calendrier des retraites ont été modifiés plusieurs fois.",
-  "sous_themes": ["Chômage et emploi", "Assurance chômage", "Retraites", "Accompagnement vers l'emploi"],
+  "sous_themes": ["Retraites", "Emploi et chômage", "Temps et conditions de travail", "Entreprises et industrie"],
   "faits": [
     {
       "date": "2023-02",
@@ -38,6 +38,45 @@
       "origine": "exterieur",
       "source": { "titre": "INSEE, Informations rapides n° 192, chômage au 2e trimestre 2026, 7 août 2026", "url": "https://www.insee.fr/fr/statistiques/9032359", "consulte": "2026-11-09" },
       "contestee": null
+    }
+  ],
+  "promesses": [
+    {
+      "texte": "Relever progressivement l'âge légal de départ à la retraite jusqu'à 65 ans.",
+      "source": {"titre": "Programme présidentiel d'Emmanuel Macron « Avec vous », 2022", "url": null, "date": "2022-03-17", "section": "Travail, retraites", "consulte": null},
+      "etat": "partielle",
+      "constat": "La loi du 14 avril 2023 porte l'âge légal à 64 ans. La loi de financement de la sécurité sociale pour 2026 suspend cette hausse jusqu'en 2028.",
+      "preuve": [
+        {"titre": "Légifrance, loi n° 2023-270 du 14 avril 2023 de financement rectificative de la sécurité sociale pour 2023", "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000047445077", "consulte": "2026-11-09"},
+        {"titre": "Service-public.gouv.fr, « Suspension de la réforme des retraites : qui est concerné ? »", "url": "https://www.service-public.gouv.fr/particuliers/actualites/A18825", "consulte": "2026-11-16"}
+      ],
+      "vote_lie": "https://www.assemblee-nationale.fr/dyn/16/scrutins/1240",
+      "contestee": null,
+      "relu": false
+    },
+    {
+      "texte": "Transformer Pôle emploi en France Travail, un guichet unique pour accompagner les demandeurs d'emploi.",
+      "source": {"titre": "Programme présidentiel d'Emmanuel Macron « Avec vous », 2022", "url": null, "date": "2022-03-17", "section": "Travail, plein emploi", "consulte": null},
+      "etat": "realisee",
+      "constat": "La loi du 18 décembre 2023 pour le plein emploi crée France Travail, qui remplace Pôle emploi depuis le 1er janvier 2024.",
+      "preuve": [
+        {"titre": "Assemblée nationale, scrutin public sur le projet de loi pour le plein emploi", "url": "https://www.assemblee-nationale.fr/dyn/16/scrutins/2965", "consulte": "2026-11-16"}
+      ],
+      "vote_lie": "https://www.assemblee-nationale.fr/dyn/16/scrutins/2965",
+      "contestee": null,
+      "relu": false
+    },
+    {
+      "texte": "Demander aux allocataires du RSA 15 à 20 heures d'activité par semaine pour favoriser leur insertion.",
+      "source": {"titre": "Programme présidentiel d'Emmanuel Macron « Avec vous », 2022", "url": null, "date": "2022-03-17", "section": "Travail, RSA", "consulte": null},
+      "etat": "en_cours",
+      "constat": "Depuis le 1er janvier 2025, la loi pour le plein emploi prévoit 15 heures d'activité par semaine, sauf exceptions, dans un contrat signé avec France Travail.",
+      "preuve": [
+        {"titre": "Assemblée nationale, scrutin public sur le projet de loi pour le plein emploi", "url": "https://www.assemblee-nationale.fr/dyn/16/scrutins/2965", "consulte": "2026-11-16"}
+      ],
+      "vote_lie": "https://www.assemblee-nationale.fr/dyn/16/scrutins/2965",
+      "contestee": null,
+      "relu": false
     }
   ],
   "votes": [

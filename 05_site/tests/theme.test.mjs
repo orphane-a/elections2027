@@ -1,4 +1,4 @@
-// Tests de la page thème générée (ticket 89 : programmes en tête, deux votes du mandat).
+// Tests de la page thème générée (ticket 89 : programmes en tête, deux votes du mandat ; ticket 120 : titre « Bilan du mandat »).
 // Le site est généré dans un dossier temporaire pour ne pas toucher à public/.
 // Lancement : npm test (depuis 05_site)
 import { test, before, after } from 'node:test';
@@ -109,8 +109,9 @@ for (const slug of THEMES) {
   test(`${slug} : les 2 votes du thème avec la position de chaque groupe`, () => {
     const html = base.page(slug);
     const votes = bloc(html, 'vote');
-    assert.match(votes, /<h2 id="vote-t">Bilan du mandat : deux votes<\/h2>/);
-    const articles = [...votes.matchAll(/<article class="vcarte">[\s\S]*?<\/article>/g)].map((m) => m[0]);
+    assert.match(votes, /<h2 id="vote-t">Bilan du mandat<\/h2>/);
+    assert.match(votes, /<h3 class="sous-t" id="votes-t">Deux votes du mandat<\/h3>/);
+    const articles = [...votes.matchAll(/<article class="vcarte" id="vote-\d">[\s\S]*?<\/article>/g)].map((m) => m[0]);
     const data = lire(path.join(SITE, 'data', 'themes', `${slug}.json`)).votes.slice(0, 2);
     assert.equal(articles.length, 2);
     const MOTS = { pour: 'pour', contre: 'contre', abstention: 'abstention', partage: 'partage' };
@@ -141,8 +142,8 @@ test('institutions : le compteur et le filtre par sous thème affichent le nombr
   assert.ok(qpq.includes(`<strong>${pub.length} candidats sur ${candidats.length}</strong> ont publié sur ce thème, soit ${total} mesures clefs.`));
   assert.match(qpq, /Filtrer par sous thème/);
   assert.match(qpq, new RegExp(`data-sub="tous" aria-pressed="true">Tous<span class="nb" aria-hidden="true">${total}</span>`));
-  const ref = (qpq.match(/data-sub="Référendum" aria-pressed="false">Référendum<span class="nb" aria-hidden="true">(\d+)<\/span>/) || [])[1];
-  assert.equal(+ref, (qpq.match(/<li class="mes" data-sub="Référendum">/g) || []).length);
+  const ref = (qpq.match(/data-sub="Référendum et participation" aria-pressed="false">Référendum et participation<span class="nb" aria-hidden="true">(\d+)<\/span>/) || [])[1];
+  assert.equal(+ref, (qpq.match(/<li class="mes" data-sub="Référendum et participation">/g) || []).length);
 });
 
 test('la mention « Mesure non chiffrée par le parti » est conservée', () => {

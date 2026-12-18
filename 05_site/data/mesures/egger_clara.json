@@ -6,19 +6,19 @@
     "education": [
       {
         "texte": "Créer une commission de spécialistes français et étrangers chargée de proposer des réformes de l'enseignement supérieur.",
-        "sous_theme": "Enseignement supérieur",
+        "sous_theme": "Enseignement supérieur et recherche",
         "chiffrage": null,
         "source": { "titre": "Solution démocratique, communiqué de lancement du programme présidentiel 2027", "url": "https://solutiondemocratique.fr/presidentielle-2027-solution-democratique-devoile-son-programme-pour-rendre-aux-francais-le-pouvoir-de-decider/", "date": "2026-11-05", "type": "programme", "consulte": "2026-11-09" }
       },
       {
         "texte": "Consulter les élus locaux sur le partage des compétences entre territoires, avec l'éducation comme sujet prioritaire.",
-        "sous_theme": "Organisation",
+        "sous_theme": "École",
         "chiffrage": null,
         "source": { "titre": "Solution démocratique, communiqué de lancement du programme présidentiel 2027", "url": "https://solutiondemocratique.fr/presidentielle-2027-solution-democratique-devoile-son-programme-pour-rendre-aux-francais-le-pouvoir-de-decider/", "date": "2026-11-05", "type": "programme", "consulte": "2026-11-09" }
       },
       {
         "texte": "Améliorer les outils d'évaluation des politiques éducatives : collecte des données, transparence, comparaisons internationales.",
-        "sous_theme": "Évaluation",
+        "sous_theme": "École",
         "chiffrage": null,
         "source": { "titre": "Programme de Solution Démocratique à l'élection présidentielle 2027 (PDF)", "url": "https://solutiondemocratique.fr/wp-content/uploads/2026/11/Programme-de-Solution-Democratique-a-lelection-presidentielle-2027.pdf", "date": null, "type": "programme", "consulte": "2026-11-20" }
       }
@@ -26,13 +26,13 @@
     "ecologie": [
       {
         "texte": "Soumettre systématiquement à référendum les grandes politiques et les traités environnementaux.",
-        "sous_theme": "Démocratie environnementale",
+        "sous_theme": "Climat et biodiversité",
         "chiffrage": null,
         "source": { "titre": "Solution démocratique, communiqué de lancement du programme présidentiel 2027", "url": "https://solutiondemocratique.fr/presidentielle-2027-solution-democratique-devoile-son-programme-pour-rendre-aux-francais-le-pouvoir-de-decider/", "date": "2026-11-05", "type": "programme", "consulte": "2026-11-09" }
       },
       {
         "texte": "Dresser un bilan des politiques environnementales : efficacité, qui en supporte les coûts, compatibilité avec la croissance.",
-        "sous_theme": "Évaluation",
+        "sous_theme": "Climat et biodiversité",
         "chiffrage": null,
         "source": { "titre": "Programme de Solution Démocratique à l'élection présidentielle 2027 (PDF)", "url": "https://solutiondemocratique.fr/wp-content/uploads/2026/11/Programme-de-Solution-Democratique-a-lelection-presidentielle-2027.pdf", "date": null, "type": "programme", "consulte": "2026-11-20" }
       },
@@ -59,7 +59,7 @@
       },
       {
         "texte": "Lancer des études puis des consultations sur le vieillissement de la population et la faible natalité.",
-        "sous_theme": "Démographie",
+        "sous_theme": "Retraites",
         "chiffrage": null,
         "source": { "titre": "Programme de Solution Démocratique à l'élection présidentielle 2027 (PDF)", "url": "https://solutiondemocratique.fr/wp-content/uploads/2026/11/Programme-de-Solution-Democratique-a-lelection-presidentielle-2027.pdf", "date": null, "type": "programme", "consulte": "2026-11-20" }
       }
@@ -67,19 +67,19 @@
     "sante": [
       {
         "texte": "Publier un bilan régulier du système de santé : accès aux soins, prévention, délais, répartition des soignants.",
-        "sous_theme": "Évaluation",
+        "sous_theme": "Prévention et santé publique",
         "chiffrage": null,
         "source": { "titre": "Programme de Solution Démocratique à l'élection présidentielle 2027 (PDF)", "url": "https://solutiondemocratique.fr/wp-content/uploads/2026/11/Programme-de-Solution-Democratique-a-lelection-presidentielle-2027.pdf", "date": null, "type": "programme", "consulte": "2026-11-20" }
       },
       {
         "texte": "Expliquer publiquement les décisions sanitaires, surtout en crise, et rendre accessibles leurs fondements scientifiques.",
-        "sous_theme": "Transparence",
+        "sous_theme": "Prévention et santé publique",
         "chiffrage": null,
         "source": { "titre": "Programme de Solution Démocratique à l'élection présidentielle 2027 (PDF)", "url": "https://solutiondemocratique.fr/wp-content/uploads/2026/11/Programme-de-Solution-Democratique-a-lelection-presidentielle-2027.pdf", "date": null, "type": "programme", "consulte": "2026-11-20" }
       },
       {
         "texte": "Soumettre à référendum les décisions de santé les plus importantes, notamment l'investissement dans le système de santé.",
-        "sous_theme": "Démocratie sanitaire",
+        "sous_theme": "Prévention et santé publique",
         "chiffrage": null,
         "source": { "titre": "Programme de Solution Démocratique à l'élection présidentielle 2027 (PDF)", "url": "https://solutiondemocratique.fr/wp-content/uploads/2026/11/Programme-de-Solution-Democratique-a-lelection-presidentielle-2027.pdf", "date": null, "type": "programme", "consulte": "2026-11-26" }
       }
@@ -88,19 +88,19 @@
     "securite": [
       {
         "texte": "Rendre transparentes les décisions de défense et d'intervention armée ; celles prises en urgence peuvent être remises en cause par un vote populaire.",
-        "sous_theme": "Défense",
+        "sous_theme": "Police et gendarmerie",
         "chiffrage": null,
         "source": { "titre": "Programme de Solution Démocratique à l'élection présidentielle 2027 (PDF)", "url": "https://solutiondemocratique.fr/wp-content/uploads/2026/11/Programme-de-Solution-Democratique-a-lelection-presidentielle-2027.pdf", "date": null, "type": "programme", "consulte": "2026-11-20" }
       },
       {
         "texte": "Établir un plan qui identifie les crises à venir, estime chaque année leur probabilité et prépare le pays.",
-        "sous_theme": "Gestion de crise",
+        "sous_theme": "Police et gendarmerie",
         "chiffrage": null,
         "source": { "titre": "Programme de Solution Démocratique à l'élection présidentielle 2027 (PDF)", "url": "https://solutiondemocratique.fr/wp-content/uploads/2026/11/Programme-de-Solution-Democratique-a-lelection-presidentielle-2027.pdf", "date": null, "type": "programme", "consulte": "2026-11-20" }
       },
       {
         "texte": "Justifier publiquement les nominations aux emplois civils et militaires selon des critères connus de tous.",
-        "sous_theme": "Transparence",
+        "sous_theme": "Justice",
         "chiffrage": null,
         "source": { "titre": "Programme de Solution Démocratique à l'élection présidentielle 2027 (PDF)", "url": "https://solutiondemocratique.fr/wp-content/uploads/2026/11/Programme-de-Solution-Democratique-a-lelection-presidentielle-2027.pdf", "date": null, "type": "programme", "consulte": "2026-11-20" }
       }
@@ -108,13 +108,13 @@
     "immigration": [
       {
         "texte": "Dresser dès la première année un bilan des politiques migratoires des trente dernières années.",
-        "sous_theme": "Évaluation",
+        "sous_theme": "Séjour et nationalité",
         "chiffrage": null,
         "source": { "titre": "Programme de Solution Démocratique à l'élection présidentielle 2027 (PDF)", "url": "https://solutiondemocratique.fr/wp-content/uploads/2026/11/Programme-de-Solution-Democratique-a-lelection-presidentielle-2027.pdf", "date": null, "type": "programme", "consulte": "2026-11-20" }
       },
       {
         "texte": "Soumettre à référendum les décisions migratoires les plus importantes si suffisamment de Français le demandent.",
-        "sous_theme": "Référendum",
+        "sous_theme": "Séjour et nationalité",
         "chiffrage": null,
         "source": { "titre": "Programme de Solution Démocratique à l'élection présidentielle 2027 (PDF)", "url": "https://solutiondemocratique.fr/wp-content/uploads/2026/11/Programme-de-Solution-Democratique-a-lelection-presidentielle-2027.pdf", "date": null, "type": "programme", "consulte": "2026-11-20" }
       },
@@ -128,19 +128,19 @@
     "institutions": [
       {
         "texte": "Réviser par référendum l'article 89 de la Constitution pour ouvrir la voie au référendum d'initiative citoyenne (RIC).",
-        "sous_theme": "Démocratie directe",
+        "sous_theme": "Référendum et participation",
         "chiffrage": null,
         "source": { "titre": "Solution démocratique, communiqué de lancement du programme présidentiel 2027", "url": "https://solutiondemocratique.fr/presidentielle-2027-solution-democratique-devoile-son-programme-pour-rendre-aux-francais-le-pouvoir-de-decider/", "date": "2026-11-05", "type": "programme", "consulte": "2026-11-09" }
       },
       {
         "texte": "Instaurer un référendum obligatoire et un référendum de veto sur les décisions importantes.",
-        "sous_theme": "Démocratie directe",
+        "sous_theme": "Référendum et participation",
         "chiffrage": null,
         "source": { "titre": "Solution démocratique, communiqué de lancement du programme présidentiel 2027", "url": "https://solutiondemocratique.fr/presidentielle-2027-solution-democratique-devoile-son-programme-pour-rendre-aux-francais-le-pouvoir-de-decider/", "date": "2026-11-05", "type": "programme", "consulte": "2026-11-09" }
       },
       {
         "texte": "Soumettre chaque année la loi de finances à référendum ; aucun déficit sans accord explicite des électeurs.",
-        "sous_theme": "Budget de l'État",
+        "sous_theme": "État et collectivités",
         "chiffrage": null,
         "source": { "titre": "Solution démocratique, communiqué de lancement du programme présidentiel 2027", "url": "https://solutiondemocratique.fr/presidentielle-2027-solution-democratique-devoile-son-programme-pour-rendre-aux-francais-le-pouvoir-de-decider/", "date": "2026-11-05", "type": "programme", "consulte": "2026-11-09" }
       }
@@ -148,19 +148,19 @@
     "europe": [
       {
         "texte": "Négocier des clauses de retrait pour les engagements européens rejetés par les électeurs.",
-        "sous_theme": "Traités européens",
+        "sous_theme": "Union européenne",
         "chiffrage": null,
         "source": { "titre": "Solution démocratique, communiqué de lancement du programme présidentiel 2027", "url": "https://solutiondemocratique.fr/presidentielle-2027-solution-democratique-devoile-son-programme-pour-rendre-aux-francais-le-pouvoir-de-decider/", "date": "2026-11-05", "type": "programme", "consulte": "2026-11-09" }
       },
       {
         "texte": "Négocier la sortie de l'Union européenne si les électeurs la choisissent par vote.",
-        "sous_theme": "Appartenance à l'UE",
+        "sous_theme": "Union européenne",
         "chiffrage": null,
         "source": { "titre": "Solution démocratique, communiqué de lancement du programme présidentiel 2027", "url": "https://solutiondemocratique.fr/presidentielle-2027-solution-democratique-devoile-son-programme-pour-rendre-aux-francais-le-pouvoir-de-decider/", "date": "2026-11-05", "type": "programme", "consulte": "2026-11-09" }
       },
       {
         "texte": "Défendre dans l'Union européenne un modèle où les peuples décident eux-mêmes de la coopération qu'ils souhaitent.",
-        "sous_theme": "Fonctionnement de l'UE",
+        "sous_theme": "Union européenne",
         "chiffrage": null,
         "source": { "titre": "Programme de Solution Démocratique à l'élection présidentielle 2027 (PDF)", "url": "https://solutiondemocratique.fr/wp-content/uploads/2026/11/Programme-de-Solution-Democratique-a-lelection-presidentielle-2027.pdf", "date": null, "type": "programme", "consulte": "2026-11-20" }
       }

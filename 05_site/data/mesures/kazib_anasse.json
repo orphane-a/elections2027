@@ -6,7 +6,7 @@
     "education": [
       {
         "texte": "Verser aux étudiants un revenu égal au SMIC, financé par le patronat.",
-        "sous_theme": "Enseignement supérieur",
+        "sous_theme": "Enseignement supérieur et recherche",
         "chiffrage": null,
         "source": { "titre": "anasse2027.fr, Programme, partie « Vivre, et plus survivre »", "url": "https://anasse2027.fr/programme", "date": null, "type": "programme", "consulte": "2026-11-09" }
       },
@@ -18,7 +18,7 @@
       },
       {
         "texte": "Créer dans les lieux d'études et de travail des commissions contre les violences sexistes et sexuelles, indépendantes des directions.",
-        "sous_theme": "Violences sexistes et sexuelles",
+        "sous_theme": "École",
         "chiffrage": null,
         "source": { "titre": "anasse2027.fr, Programme", "url": "https://anasse2027.fr/programme", "date": null, "type": "programme", "consulte": "2026-11-26" }
       }
@@ -26,13 +26,13 @@
     "ecologie": [
       {
         "texte": "Créer des comités de travailleurs, de scientifiques et de riverains pour coordonner la dépollution des sols et de l'eau.",
-        "sous_theme": "Pollution",
+        "sous_theme": "Climat et biodiversité",
         "chiffrage": null,
         "source": { "titre": "anasse2027.fr, Programme, partie « Face au capitalisme, un horizon communiste »", "url": "https://anasse2027.fr/programme", "date": null, "type": "programme", "consulte": "2026-11-09" }
       },
       {
         "texte": "Planifier la production de façon démocratique, selon les besoins et dans le respect de l'environnement.",
-        "sous_theme": "Planification",
+        "sous_theme": "Climat et biodiversité",
         "chiffrage": null,
         "source": { "titre": "anasse2027.fr, Programme", "url": "https://anasse2027.fr/programme", "date": null, "type": "programme", "consulte": "2026-11-26" }
       }
@@ -40,13 +40,13 @@
     "pouvoir_achat": [
       {
         "texte": "Porter le SMIC à 2 000 euros nets, augmenter les salaires de 500 euros et indexer salaires et allocations sur l'inflation.",
-        "sous_theme": "Salaires",
+        "sous_theme": "Salaires et revenus",
         "chiffrage": null,
         "source": { "titre": "anasse2027.fr, Programme, partie « Vivre, et plus survivre »", "url": "https://anasse2027.fr/programme", "date": null, "type": "programme", "consulte": "2026-11-09" }
       },
       {
         "texte": "Exproprier les groupes bancaires, proposer des prêts à taux zéro et supprimer les agios (frais de découvert).",
-        "sous_theme": "Banques",
+        "sous_theme": "Prix et énergie",
         "chiffrage": null,
         "source": { "titre": "anasse2027.fr, Programme, partie « Vivre, et plus survivre »", "url": "https://anasse2027.fr/programme", "date": null, "type": "programme", "consulte": "2026-11-09" }
       }
@@ -54,13 +54,13 @@
     "travail": [
       {
         "texte": "Interdire les licenciements.",
-        "sous_theme": "Emploi",
+        "sous_theme": "Emploi et chômage",
         "chiffrage": null,
         "source": { "titre": "anasse2027.fr, Programme, partie « Confisquer le pouvoir aux patrons »", "url": "https://anasse2027.fr/programme", "date": null, "type": "programme", "consulte": "2026-11-09" }
       },
       {
         "texte": "Répartir le travail pour passer à une semaine de 28 heures sans baisse de salaire.",
-        "sous_theme": "Temps de travail",
+        "sous_theme": "Temps et conditions de travail",
         "chiffrage": null,
         "source": { "titre": "anasse2027.fr, Programme, partie « Confisquer le pouvoir aux patrons »", "url": "https://anasse2027.fr/programme", "date": null, "type": "programme", "consulte": "2026-11-09" }
       },
@@ -80,7 +80,7 @@
       },
       {
         "texte": "Exproprier les secteurs stratégiques, dont la santé, et les placer sous le contrôle des travailleurs.",
-        "sous_theme": "Organisation des soins",
+        "sous_theme": "Hôpital",
         "chiffrage": null,
         "source": { "titre": "anasse2027.fr, Programme (premières mesures)", "url": "https://anasse2027.fr/programme", "date": null, "type": "programme", "consulte": "2026-11-20" }
       }
@@ -88,7 +88,7 @@
     "logement": [
       {
         "texte": "Exproprier les logements vides, plafonner et geler les loyers.",
-        "sous_theme": "Location",
+        "sous_theme": "Location et loyers",
         "chiffrage": null,
         "source": { "titre": "anasse2027.fr, Programme, partie « Vivre, et plus survivre »", "url": "https://anasse2027.fr/programme", "date": null, "type": "programme", "consulte": "2026-11-09" }
       }
@@ -96,7 +96,7 @@
     "securite": [
       {
         "texte": "Abroger les lois sécuritaires et la loi de 2004 sur les signes religieux à l'école.",
-        "sous_theme": "Libertés publiques",
+        "sous_theme": "Justice",
         "chiffrage": null,
         "source": { "titre": "anasse2027.fr, Programme, partie « Affronter l'autoritarisme et le racisme d'État »", "url": "https://anasse2027.fr/programme", "date": null, "type": "programme", "consulte": "2026-11-09" }
       },
@@ -108,7 +108,7 @@
       },
       {
         "texte": "Dissoudre les corps spéciaux de police.",
-        "sous_theme": "Police",
+        "sous_theme": "Police et gendarmerie",
         "chiffrage": null,
         "source": { "titre": "anasse2027.fr, Programme, partie « Affronter l'autoritarisme et le racisme d'État »", "url": "https://anasse2027.fr/programme", "date": null, "type": "programme", "consulte": "2026-11-09" }
       }
@@ -116,7 +116,7 @@
     "immigration": [
       {
         "texte": "Régulariser tous les sans-papiers et instaurer la liberté de circulation et d'installation.",
-        "sous_theme": "Régularisation",
+        "sous_theme": "Séjour et nationalité",
         "chiffrage": null,
         "source": { "titre": "anasse2027.fr, Programme, partie « Unifier la nouvelle classe ouvrière »", "url": "https://anasse2027.fr/programme", "date": null, "type": "programme", "consulte": "2026-11-09" }
       }
@@ -124,7 +124,7 @@
     "institutions": [
       {
         "texte": "Mettre fin à la Ve République, supprimer le Sénat et la fonction de président de la République.",
-        "sous_theme": "Constitution",
+        "sous_theme": "Constitution et élections",
         "chiffrage": null,
         "source": { "titre": "anasse2027.fr, Programme, partie « Affronter l'autoritarisme et le racisme d'État »", "url": "https://anasse2027.fr/programme", "date": null, "type": "programme", "consulte": "2026-11-09" }
       }
@@ -144,7 +144,7 @@
       },
       {
         "texte": "Soutenir la libération de la Palestine et de la Kanaky et l'autodétermination des peuples.",
-        "sous_theme": "International",
+        "sous_theme": "Diplomatie",
         "chiffrage": null,
         "source": { "titre": "anasse2027.fr, Programme", "url": "https://anasse2027.fr/programme", "date": null, "type": "programme", "consulte": "2026-11-26" }
       }
