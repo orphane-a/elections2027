@@ -93,3 +93,25 @@ sudo docker run --rm --network none -v /srv/elections2027-prod/logs:/logs -v /sr
 
 - Journaux bruts (avec les adresses IP) : 7 jours, puis suppression automatique par le calcul de la nuit.
 - Totaux anonymes par jour : 25 mois au plus, puis suppression automatique. Ils ne sont pas publiés.
+
+## 🧪 Assistant de tests utilisateurs (préprod seulement)
+
+Spécification : `docs/tests-utilisateurs/SPEC.md`. En préprod, chaque page propose une popin « version bêta » qui invite à jouer un scénario de test.
+
+- Côté site : `src/tests-utilisateurs.js` et `src/tests-utilisateurs.css`, ajoutés par `node build.mjs --preprod` (ou `--tests-utilisateurs`), avec `public/tests-utilisateurs.json` (listes du tirage au sort) et la page `donnees-tests.html`. La prod ne les contient pas.
+- Côté serveur : un second conteneur `elections2027-preprod-api` (Node, sans dépendance, fichiers dans `feedback/`). La base SQLite est dans `/srv/elections2027-preprod/donnees/retours.sqlite`, conservée d'une publication à l'autre. Les sessions de plus de 12 mois sont effacées automatiquement.
+- Nginx relaie `/api/feedback/` et `/admin/retours` vers ce conteneur.
+
+### Lire les retours
+
+Page admin : https://preprod.demandez-le-programme.fr/admin/retours. Elle demande le jeton admin, créé au hasard lors de la première publication et rangé sur le serveur seulement. Pour l'afficher (sur le poste qui a la clé SSH du serveur) :
+
+```bash
+ssh ubuntu@148.113.144.242 "sudo cat /srv/elections2027-preprod/feedback.env"
+```
+
+Le bouton « Télécharger export.json » de la page admin donne tout le détail, à confier à Claude pour un récapitulatif rédigé.
+
+### Tester en local
+
+Lancer l'API (`node --env-file=feedback/.env.local feedback/server.mjs`, le fichier `.env.local` contient `ADMIN_TOKEN=...` et n'est pas versionné), puis `node build.mjs --preprod --sans-md` et `node serve.mjs` : le serveur local relaie l'API comme Nginx.

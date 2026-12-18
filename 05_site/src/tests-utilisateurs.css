@@ -1,0 +1,67 @@
+/* Assistant de tests utilisateurs (version bêta) : popin, panneau guide, confirmation pour quitter. */
+.tu-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tu-voile{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(20,32,46,.45)}
+.tu-popin{width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--carte,#fff);color:var(--texte,#14202E);border-radius:16px;padding:28px;box-shadow:0 16px 48px rgba(20,32,46,.28)}
+.tu-popin.tu-petit{width:min(460px,100%)}
+.tu-popin h2,.tu-panneau h2{margin:0 0 12px;font-family:var(--titre);font-size:24px;line-height:1.2}
+.tu-popin p{margin:0 0 14px}
+.tu-surtitre{margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent,#3A35C8)}
+.tu-mini{font-size:14px;color:var(--doux2,#4A5666)}
+.tu-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.tu-actions.tu-colonne{flex-direction:column}
+.tu-actions.tu-colonne .tu-btn{justify-content:center}
+.tu-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;background:#fff;color:var(--texte,#14202E);border:1.5px solid var(--texte,#14202E);border-radius:8px;font:600 15px var(--corps);cursor:pointer;text-align:center}
+.tu-btn.tu-plein{background:var(--accent,#3A35C8);border-color:var(--accent,#3A35C8);color:#fff}
+.tu-btn.tu-plein:hover{background:var(--hero,#23267A);border-color:var(--hero,#23267A)}
+.tu-btn.tu-lien,.tu-lien{background:none;border:0;padding:0 4px;min-height:44px;color:var(--accent,#3A35C8);text-decoration:underline;text-underline-offset:3px;font:600 15px var(--corps);cursor:pointer}
+.tu-btn:focus-visible,.tu-lien:focus-visible,.tu-quitter:focus-visible,.tu-note:focus-visible,.tu-aide:focus-visible,.tu-panneau textarea:focus-visible,.tu-panneau input:focus-visible,.tu-panneau [tabindex="-1"]:focus-visible{outline:3px solid var(--accent,#3A35C8);outline-offset:2px}
+.tu-panneau [tabindex="-1"]:focus{outline:none}
+.tu-liens{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:6px}
+
+/* Petit bouton « Aider à améliorer » */
+.tu-aide{position:fixed;right:16px;bottom:16px;z-index:60;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--texte,#14202E);color:#fff;font:600 15px var(--corps);box-shadow:0 6px 18px rgba(20,32,46,.25);cursor:pointer}
+
+/* Panneau latéral */
+.tu-panneau{position:fixed;z-index:70;top:16px;right:16px;bottom:16px;width:min(400px,calc(100vw - 32px));display:flex;flex-direction:column;background:var(--carte,#fff);color:var(--texte,#14202E);border:1.5px solid var(--texte,#14202E);border-radius:16px;box-shadow:0 12px 40px rgba(20,32,46,.22);overflow:hidden}
+.tu-tete{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 18px;background:var(--fond,#F7F6FC);border-bottom:1px solid var(--trait,#D5DBE3)}
+.tu-tete-t{margin:0;font-size:14px;font-weight:700}
+.tu-quitter{min-height:44px;padding:0 12px;background:#fff;border:1.5px solid var(--gris-bord,#6B7788);border-radius:8px;color:var(--texte,#14202E);font:600 14px var(--corps);cursor:pointer;white-space:nowrap}
+.tu-corps{padding:20px 18px 22px;overflow:auto;flex:1}
+.tu-corps h3{margin:18px 0 6px;font-size:16px;font-family:var(--corps)}
+.tu-tirage{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 14px;padding:12px;background:var(--ambre,#FFF1CC);color:var(--ambre-texte,#4A3000);border-radius:10px}
+.tu-tirage .tu-mini{flex-basis:100%;margin:0;color:inherit;font-weight:600}
+.tu-puce{display:inline-block;padding:4px 10px;background:#fff;border-radius:999px;font-weight:600;font-size:15px}
+.tu-consigne{margin:0 0 6px}
+.tu-mission{margin:0;padding-left:22px}
+.tu-mission li{margin-bottom:4px}
+.tu-label{display:block;margin:14px 0 6px;font-weight:600}
+.tu-panneau textarea,.tu-panneau input[type=text]{width:100%;min-height:44px;padding:10px 12px;border:1.5px solid var(--texte,#14202E);border-radius:8px;font:16px/1.45 var(--corps);color:var(--texte,#14202E);background:#fff;resize:vertical}
+.tu-notes{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.tu-note{width:48px;height:48px;border:1.5px solid var(--texte,#14202E);border-radius:10px;background:#fff;font:700 17px var(--corps);color:var(--texte,#14202E);cursor:pointer}
+.tu-nps .tu-note{width:40px;height:44px}
+.tu-note[aria-pressed=true]{background:var(--accent,#3A35C8);border-color:var(--accent,#3A35C8);color:#fff}
+.tu-bornes{display:flex;justify-content:space-between;margin-top:6px;font-size:14px;color:var(--doux2,#4A5666)}
+.tu-rappel{margin-top:12px;font-size:15px}
+.tu-rappel summary{cursor:pointer;min-height:32px;color:var(--accent,#3A35C8);font-weight:600}
+
+/* Tâche en cours : panneau réduit en bas à droite, le site reste utilisable */
+.tu-panneau.tu-reduit{top:auto;width:min(360px,calc(100vw - 32px));max-height:calc(100vh - 32px)}
+.tu-reduit .tu-corps{padding:14px 16px 16px}
+.tu-reduit .tu-tache{margin:0;font-weight:600;font-size:17px;line-height:1.35}
+.tu-reduit .tu-actions{margin-top:12px}
+
+/* Ordinateur : le contenu laisse la place au panneau ouvert */
+@media (min-width:1100px){html.tu-ouvert body{padding-right:420px}}
+
+/* Téléphone : panneau en bas de l'écran */
+@media (max-width:639px){
+  .tu-popin{padding:22px 18px}
+  .tu-voile{align-items:flex-end;padding:0}
+  .tu-voile .tu-popin{border-radius:16px 16px 0 0;max-height:92vh}
+  .tu-panneau{top:auto;left:0;right:0;bottom:0;width:100%;max-height:78vh;border-radius:16px 16px 0 0;border-width:1.5px 0 0}
+  .tu-panneau.tu-reduit{width:100%;max-height:50vh}
+  .tu-reduit .tu-actions .tu-btn{flex:1 1 0}
+  .tu-aide{right:12px;bottom:12px}
+}
+@media print{.tu-panneau,.tu-voile,.tu-aide{display:none!important}}
+@media (prefers-reduced-motion:no-preference){.tu-panneau,.tu-popin{animation:tu-entree .18s ease-out}@keyframes tu-entree{from{transform:translateY(8px)}}}

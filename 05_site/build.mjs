@@ -15,6 +15,9 @@ const RACINE = path.resolve(ICI, '..');
 const DATA = path.join(ICI, 'data');
 const OUT = path.join(ICI, 'public');
 const PREPROD = process.argv.includes('--preprod');
+// Assistant de tests utilisateurs (docs/tests-utilisateurs/SPEC.md) : actif en préprod, ou en prod avec --tests-utilisateurs
+// (la prod demande alors l'API des retours sur le serveur, voir DEPLOIEMENT.md).
+const TESTS = PREPROD || process.argv.includes('--tests-utilisateurs');
 const AUJOURDHUI = new Date().toISOString().slice(0, 10);
 // Adresse publique du site (sert aux balises canonical, au sitemap et au robots.txt).
 const SITE_URL = PREPROD ? 'https://preprod.demandez-le-programme.fr' : 'https://demandez-le-programme.fr';
@@ -270,7 +273,7 @@ function page({ fichier, titre, description, courant, corps, scripts = false }) 
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${urlPage(fichier)}">
 <meta property="og:url" content="${urlPage(fichier)}">
-${PREPROD ?'<meta name="robots" content="noindex, nofollow">\n' : ''}<link rel="stylesheet" href="style.css">
+${PREPROD ?'<meta name="robots" content="noindex, nofollow">\n' : ''}<link rel="stylesheet" href="style.css">${TESTS ? '\n<link rel="stylesheet" href="tests-utilisateurs.css">' : ''}
 <script>document.documentElement.classList.add('js')</script>
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent(LOGO_SVG.replace('aria-hidden="true"', 'xmlns="http://www.w3.org/2000/svg"'))}">
 </head>
@@ -295,7 +298,7 @@ ${corps}
 <div class="liens"><a class="lnk" href="methode.html">Méthode complète</a><a class="lnk" href="panel-sources.html">Panel de sources</a><a class="lnk" href="qui-sommes-nous.html">Qui sommes nous ?</a><a class="lnk" href="nouveautes.html">Mises à jour</a><a class="lnk" href="signaler.html">Signaler une erreur</a><a class="lnk" href="historique.html">Historique des corrections</a></div>
 </footer>
 </div>
-<script src="app.js" defer></script>
+<script src="app.js" defer></script>${TESTS ? '\n<script src="tests-utilisateurs.js" defer></script>' : ''}
 </body>
 </html>
 `;
@@ -786,6 +789,28 @@ function pagePanel() {
     ]);
 }
 
+// ---------- Assistant de tests utilisateurs ----------
+// Listes du tirage au sort, lues par l'API des retours : thèmes publiés, et pour chacun les candidats
+// qui ont au moins une mesure avec une source (jamais de page vide pour le testeur).
+function listesTestsUtilisateurs() {
+  const themes = THEMES.filter((t) => etatTheme(t.slug).publie).map((t) => {
+    const d = themesData[t.slug];
+    // Candidats déclarés seulement : une candidature retirée n'est jamais tirée au sort.
+    const cands = candidats.filter((c) => !/retir/i.test(c.statut || '')).filter((c) => (mesures[c.id]?.themes?.[t.slug] || []).slice(0, 3).some((x) => /^https?:\/\//.test(x.source?.url || '')));
+    const bilan = Boolean((d?.votes || []).length && d?.date_maj);
+    return { slug: t.slug, nom: t.nom, bilan, bilan_maj: bilan ? d.date_maj : null, candidats: cands.map((c) => ({ id: c.id, nom: nomComplet(c) })) };
+  });
+  fs.writeFileSync(path.join(OUT, 'tests-utilisateurs.json'), JSON.stringify({ genere_le: AUJOURDHUI, themes }, null, 2) + '\n');
+  pageTexte('donnees-tests.html', 'Vos données pendant un test', "Ce qui est enregistré quand vous testez la version bêta du site, pourquoi, et combien de temps.", '#D8E7FA',
+    'Vos données pendant un test <span aria-hidden="true">🔒</span>',
+    "Le test de la version bêta est facultatif et anonyme. Rien n'est enregistré avant que vous cliquiez sur « Oui, je veux bien aider ».", [
+      ['finalite', 'À quoi ça sert', '<p>Comprendre ce qui est clair ou difficile sur le site, pour l\'améliorer. Les réponses ne servent à rien d\'autre : elles ne sont ni vendues, ni partagées, ni utilisées pour de la publicité.</p><p>Aucune question ne porte sur votre vote. Le thème et les candidats de chaque consigne sont tirés au sort : ni vous ni nous ne les choisissons.</p>'],
+      ['enregistre', 'Ce qui est enregistré', '<ul><li>Les pages vues pendant le test, les clics sur le site (libellé court de l\'élément), les sources ouvertes, les étiquettes ouvertes et la profondeur de lecture des pages.</li><li>Vos réponses aux questions, telles que vous les écrivez.</li><li>Le type d\'appareil, la largeur de l\'écran, le navigateur et la langue.</li><li>Un identifiant de session tiré au hasard.</li></ul><p>Jamais : votre adresse IP, un cookie, votre identité, ni ce que vous tapez dans les champs du site en dehors des questions du test.</p>'],
+      ['conservation', 'Combien de temps', '<p>12 mois, puis suppression automatique. Les données sont stockées sur notre propre serveur, chez notre hébergeur OVH, sans aucun service tiers.</p>'],
+      ['choix', 'Vos choix', '<p>Vous pouvez quitter le test à tout moment, avec le bouton « Quitter le test » ou la touche Échap, et choisir de garder ou de supprimer vos réponses. « Non merci » est mémorisé dans votre navigateur et le test ne vous est plus proposé.</p><p>Une question ? <a class="lnk" href="signaler.html">Écrivez nous</a>.</p>'],
+    ]);
+}
+
 // ---------- Export Markdown (02_themes, 03_bilan_mandat) ----------
 function exportMarkdown() {
   const stamp = AUJOURDHUI.slice(0, 7).replace('-', '_');
@@ -884,6 +909,8 @@ fs.mkdirSync(path.join(OUT, 'fonts'), { recursive: true });
 for (const f of fs.readdirSync(OUT)) if (f.endsWith('.html')) fs.rmSync(path.join(OUT, f));
 fs.copyFileSync(path.join(ICI, 'src', 'style.css'), path.join(OUT, 'style.css'));
 fs.copyFileSync(path.join(ICI, 'src', 'app.js'), path.join(OUT, 'app.js'));
+for (const f of ['tests-utilisateurs.js', 'tests-utilisateurs.css', 'tests-utilisateurs.json']) fs.rmSync(path.join(OUT, f), { force: true });
+if (TESTS) for (const f of ['tests-utilisateurs.js', 'tests-utilisateurs.css']) fs.copyFileSync(path.join(ICI, 'src', f), path.join(OUT, f));
 fs.rmSync(path.join(OUT, 'img'), { recursive: true, force: true });
 for (const d of ['photos', 'logos']) fs.cpSync(path.join(DATA, 'images', d), path.join(OUT, 'img', d), { recursive: true });
 fs.copyFileSync(path.join(ICI, 'node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2'), path.join(OUT, 'fonts', 'bricolage.woff2'));
@@ -893,6 +920,7 @@ pageThemes();
 THEMES.forEach(ficheTheme);
 pageCandidats();
 pagesTexte();
+if (TESTS) listesTestsUtilisateurs();
 robotsEtSitemap();
 if (!process.argv.includes('--sans-md')) exportMarkdown();
 const pb = controles();

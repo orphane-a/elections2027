@@ -15,7 +15,8 @@ export function copierSite() {
   fs.mkdirSync(dossier);
   fs.copyFileSync(path.join(SITE, 'build.mjs'), path.join(dossier, 'build.mjs'));
   for (const d of ['data', 'src', 'maj']) fs.cpSync(path.join(SITE, d), path.join(dossier, d), { recursive: true });
-  fs.symlinkSync(path.join(SITE, 'node_modules'), path.join(dossier, 'node_modules'));
+  // Jonction sous Windows : pas besoin de droits administrateur.
+  fs.symlinkSync(path.join(SITE, 'node_modules'), path.join(dossier, 'node_modules'), process.platform === 'win32' ? 'junction' : 'dir');
   fs.cpSync(path.join(RACINE, '01_candidats'), path.join(tmp, '01_candidats'), { recursive: true });
   for (const d of ['02_themes', '03_bilan_mandat']) fs.mkdirSync(path.join(tmp, d));
   return tmp;

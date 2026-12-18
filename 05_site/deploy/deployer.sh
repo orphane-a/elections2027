@@ -42,6 +42,14 @@ if [ "$ENV" = "prod" ]; then
   ssh "$SERVEUR" "sudo install -o root -g root -m 644 /tmp/elections2027-visites /etc/cron.d/elections2027-visites && rm -f /tmp/elections2027-visites"
 fi
 
+# 2 ter. PRÉPROD seulement : API des retours testeurs (assistant de tests utilisateurs).
+# Dossier de la base (utilisateur 1000 = node dans l'image), jeton admin tiré au hasard une seule fois
+# et gardé dans feedback.env sur le serveur (lisible par root seulement), puis le code de l'API.
+if [ "$ENV" = "preprod" ]; then
+  ssh "$SERVEUR" "sudo mkdir -p $DOSSIER/donnees $DOSSIER/feedback && sudo chown 1000:1000 $DOSSIER/donnees && sudo chmod 700 $DOSSIER/donnees && sudo chown ubuntu:ubuntu $DOSSIER/feedback && { sudo test -f $DOSSIER/feedback.env || printf 'ADMIN_TOKEN=%s\\n' \$(openssl rand -hex 32) | sudo tee $DOSSIER/feedback.env >/dev/null; } && sudo chown root:root $DOSSIER/feedback.env && sudo chmod 600 $DOSSIER/feedback.env"
+  tar -czf - -C feedback server.mjs lib.mjs admin.html admin.js | ssh "$SERVEUR" "rm -rf $DOSSIER/feedback/* && tar -xzf - -C $DOSSIER/feedback && chmod -R a+rX $DOSSIER/feedback"
+fi
+
 # 3. Configuration Docker + Nginx, puis (re)démarrage
 scp "deploy/docker-compose.$ENV.yml" "$SERVEUR:$DOSSIER/docker-compose.yml"
 scp "deploy/nginx.$ENV.conf" "$SERVEUR:$DOSSIER/nginx.conf"
