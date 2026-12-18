@@ -1,9 +1,20 @@
-# Pipeline lancé par le kanban Spec to prod, jamais à la main.
-# Préprod : fusionne main dans la branche du ticket et pousse la branche à jour, puis la publie
-#   avec 05_site/deploy/deployer.sh preprod. La préprod teste ainsi exactement ce qui partira en prod.
-# Prod : fusionne la branche du ticket dans main, puis publie avec deployer.sh prod --oui.
-# Un conflit avec main est signalé au kanban comme tel : en préprod, Relancer renvoie le ticket au dev.
-# Dans les deux cas, le pipeline attend que version.txt affiche le bon commit, puis prévient le kanban.
+# Pipeline lancé par le kanban Spec to prod, jamais à la main. Il a deux modes.
+#
+# Par ticket (projet non basculé, entrées branche et ticket) :
+#   Préprod : fusionne main dans la branche du ticket et pousse la branche à jour, puis la publie
+#     avec 05_site/deploy/deployer.sh preprod. La préprod teste ainsi exactement ce qui partira en prod.
+#   Prod : fusionne la branche du ticket dans main, puis publie avec deployer.sh prod --oui.
+#   Un conflit avec main est signalé au kanban comme tel : en préprod, Relancer renvoie le ticket au dev.
+#
+# Par livraison (projet basculé en livraisons groupées, entrée tickets) :
+#   Préprod : reconstruit la branche livraison/preprod depuis main avec toutes les branches des tickets,
+#     dans l'ordre donné. Une branche en conflit est écartée, les autres sont assemblées. Les tests
+#     tournent sur la version assemblée, qui est publiée en préprod ; le kanban reçoit la version,
+#     les tickets inclus et les tickets écartés avec leur motif.
+#   Prod : main avance jusqu'au commit testé en préprod, sans nouvelle fusion, avec le tag
+#     livraison-<numéro>, puis ce commit est publié. Refusé si main a bougé depuis l'assemblage.
+#
+# Dans tous les cas, le pipeline attend que version.txt affiche le bon commit, puis prévient le kanban.
 #
 # Réglages du dépôt (Settings, Secrets and variables, Actions) :
 #   secret   SPEC_TO_PROD_SECRET  secret partagé avec le kanban (WEBHOOK_SECRET)
@@ -22,13 +33,35 @@ on:
         type: choice
         options: [preprod, prod]
       branche:
-        description: Branche du ticket, claude/...
-        required: true
+        description: Par ticket, branche du ticket
+        required: false
         type: string
+        default: ''
       ticket:
-        description: Numéro du ticket
-        required: true
+        description: Par ticket, numéro du ticket
+        required: false
         type: string
+        default: ''
+      tickets:
+        description: Par livraison, tickets et branches en JSON
+        required: false
+        type: string
+        default: ''
+      livraison:
+        description: Par livraison, identifiant (préprod) ou numéro (prod)
+        required: false
+        type: string
+        default: ''
+      version:
+        description: Par livraison, prod, commit testé en préprod
+        required: false
+        type: string
+        default: ''
+      base:
+        description: Par livraison, prod, commit de main au moment de l'assemblage
+        required: false
+        type: string
+        default: ''
       run_id:
         description: Identifiant du run côté kanban
         required: true
@@ -52,9 +85,13 @@ jobs:
     timeout-minutes: 30
     env:
       # Les entrées passent par l'environnement, jamais directement dans les scripts.
+      MODE: ${{ inputs.tickets != '' && 'livraison' || 'ticket' }}
       ENVIRONNEMENT: ${{ inputs.environnement }}
       BRANCHE: ${{ inputs.branche }}
       TICKET: ${{ inputs.ticket }}
+      TICKETS: ${{ inputs.tickets }}
+      LIVRAISON: ${{ inputs.livraison }}
+      BRANCHE_PRINCIPALE: main
       RUN_ID: ${{ inputs.run_id }}
       WEBHOOK: ${{ inputs.webhook }}
       SPEC_TO_PROD_SECRET: ${{ secrets.SPEC_TO_PROD_SECRET }}
@@ -65,8 +102,13 @@ jobs:
     steps:
       - name: Vérifier les entrées
         run: |
-          [[ "$BRANCHE" =~ ^claude/[a-z0-9][a-z0-9-]*$ ]] || { echo "Branche refusée : $BRANCHE"; exit 1; }
-          [[ "$TICKET" =~ ^[0-9]+$ ]] || { echo "Ticket refusé : $TICKET"; exit 1; }
+          if [ "$MODE" = livraison ]; then
+            # Chaque branche de TICKETS est validée par l'outil du kanban avant toute fusion.
+            [[ "$LIVRAISON" =~ ^[0-9]+$ ]] || { echo "Livraison refusée : $LIVRAISON"; exit 1; }
+          else
+            [[ "$BRANCHE" =~ ^claude/[a-z0-9][a-z0-9-]*$ ]] || { echo "Branche refusée : $BRANCHE"; exit 1; }
+            [[ "$TICKET" =~ ^[0-9]+$ ]] || { echo "Ticket refusé : $TICKET"; exit 1; }
+          fi
           [ -n "$SPEC_TO_PROD_URL" ] || { echo "La variable SPEC_TO_PROD_URL manque."; exit 1; }
 
       - uses: actions/checkout@v4
@@ -92,15 +134,15 @@ jobs:
         run: |
           git config user.name "Spec to prod"
           git config user.email "spec-to-prod@users.noreply.github.com"
-          git fetch origin "$BRANCHE"
+          if [ "$MODE" = ticket ]; then git fetch origin "$BRANCHE"; fi
           install -d -m 700 ~/.ssh
           printf '%s\n' "$SSH_CLE_PRIVEE" > ~/.ssh/id_ed25519
           chmod 600 ~/.ssh/id_ed25519
           printf '%s\n' "$SSH_HOTE_CONNU" > ~/.ssh/known_hosts
 
-      # ---------- Préprod ----------
+      # ---------- Préprod, par ticket ----------
       - name: Publier la préprod
-        if: inputs.environnement == 'preprod'
+        if: inputs.environnement == 'preprod' && env.MODE == 'ticket'
         run: |
           git checkout -B "$BRANCHE" "origin/$BRANCHE"
           if ! git merge --no-edit origin/main -m "Met à jour $BRANCHE avec main (ticket $TICKET)"; then
@@ -116,14 +158,41 @@ jobs:
           sh deploy/deployer.sh preprod
 
       - name: Vérifier la préprod et prévenir le kanban
-        if: inputs.environnement == 'preprod'
+        if: inputs.environnement == 'preprod' && env.MODE == 'ticket'
         run: |
           node "$OUTIL" attendre "$URL_PREPROD/version.txt" "$VERSION" --minutes 5
           node "$OUTIL" signaler PREPROD_DEPLOYEE "{\"urlPreprod\":\"$URL_PREPROD\",\"version\":\"${VERSION:0:7}\"}"
 
+      # ---------- Préprod, par livraison ----------
+      - name: Assembler la préprod
+        if: inputs.environnement == 'preprod' && env.MODE == 'livraison'
+        run: |
+          node "$OUTIL" assembler --sortie "$RUNNER_TEMP/assemblage.json"
+          cat "$RUNNER_TEMP/assemblage.json"
+
+      - name: Tester la version assemblée
+        if: inputs.environnement == 'preprod' && env.MODE == 'livraison'
+        working-directory: 05_site
+        run: |
+          npm ci
+          npm test
+
+      - name: Publier la préprod assemblée
+        if: inputs.environnement == 'preprod' && env.MODE == 'livraison'
+        run: |
+          git push --force origin "HEAD:refs/heads/livraison/preprod"
+          cd 05_site
+          sh deploy/deployer.sh preprod
+
+      - name: Vérifier la préprod assemblée et prévenir le kanban
+        if: inputs.environnement == 'preprod' && env.MODE == 'livraison'
+        run: |
+          node "$OUTIL" attendre "$URL_PREPROD/version.txt" "$VERSION" --minutes 5
+          node "$OUTIL" signaler-assemblage "$RUNNER_TEMP/assemblage.json" "$URL_PREPROD"
+
       # ---------- Prod ----------
       - name: Fusionner dans main
-        if: inputs.environnement == 'prod'
+        if: inputs.environnement == 'prod' && env.MODE == 'ticket'
         run: |
           node "$OUTIL" signaler ETAPE_DEPLOIEMENT '{"etapes":{"fusion":"en_cours","envoi":"en_attente","verification":"en_attente"}}'
           git checkout main
@@ -135,6 +204,15 @@ jobs:
           fi
           git push origin main
           echo "VERSION=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+          node "$OUTIL" signaler ETAPE_DEPLOIEMENT '{"etapes":{"fusion":"vert","envoi":"en_cours","verification":"en_attente"}}'
+
+      - name: Avancer main jusqu'au commit testé
+        if: inputs.environnement == 'prod' && env.MODE == 'livraison'
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          node "$OUTIL" signaler ETAPE_DEPLOIEMENT '{"etapes":{"fusion":"en_cours","envoi":"en_attente","verification":"en_attente"}}'
+          node "$OUTIL" livrer 2> >(tee "$RUNNER_TEMP/erreur.txt" >&2)
           node "$OUTIL" signaler ETAPE_DEPLOIEMENT '{"etapes":{"fusion":"vert","envoi":"en_cours","verification":"en_attente"}}'
 
       - name: Publier la prod
@@ -156,11 +234,12 @@ jobs:
         if: failure()
         run: |
           DETAIL="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          CAUSE=$(tail -n 1 "$RUNNER_TEMP/erreur.txt" 2>/dev/null || true)
           if [ "${CONFLIT:-}" = 1 ]; then
             MOTIF="La branche du ticket est en conflit avec la branche principale. Détail : $DETAIL"
             node "$OUTIL" signaler ECHEC "$(node -e 'console.log(JSON.stringify({ motif: process.argv[1], conflit: true }))' "$MOTIF")"
           else
-            MOTIF="Le pipeline $ENVIRONNEMENT a échoué. Détail : $DETAIL"
+            MOTIF="Le pipeline $ENVIRONNEMENT a échoué.${CAUSE:+ $CAUSE} Détail : $DETAIL"
             node "$OUTIL" signaler ECHEC "$(node -e 'console.log(JSON.stringify({ motif: process.argv[1] }))' "$MOTIF")"
           fi
 
