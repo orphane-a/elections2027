@@ -26,7 +26,8 @@ export function combinaisons(donnees, scenario) {
   for (const t of donnees?.themes || []) {
     const cands = (t.candidats || []).map((c) => c.id).sort();
     if (scenario === 1) for (const c of cands) out.push({ cle: `${t.slug}|${c}`, theme: t.slug, candidats: [c] });
-    if (scenario === 2) for (let i = 0; i < cands.length; i++) for (let j = i + 1; j < cands.length; j++) out.push({ cle: `${t.slug}|${cands[i]}+${cands[j]}`, theme: t.slug, candidats: [cands[i], cands[j]] });
+    // Scénario 2 : seulement les thèmes qui ont au moins une mesure chiffrée à montrer (étape « étiquette »).
+    if (scenario === 2 && (t.chiffrees || []).length) for (let i = 0; i < cands.length; i++) for (let j = i + 1; j < cands.length; j++) out.push({ cle: `${t.slug}|${cands[i]}+${cands[j]}`, theme: t.slug, candidats: [cands[i], cands[j]] });
     if (scenario === 3 && t.bilan) out.push({ cle: t.slug, theme: t.slug, candidats: [] });
   }
   return out;
@@ -100,7 +101,7 @@ export function nettoyerReponse(b = {}) {
 
 // ---------- Récapitulatif automatique ----------
 // Tâches de chaque scénario (même liste que le panneau du site).
-export const TACHES = { 1: ['T1', 'T2'], 2: ['T1', 'T2', 'T3'], 3: ['T1', 'T2', 'T3'] };
+export const TACHES = { 1: ['T1', 'T2'], 2: ['T1', 'T2'], 3: ['T1', 'T2', 'T3'] };
 const meta = (e) => { try { return e.meta ? JSON.parse(e.meta) : {}; } catch { return {}; } };
 
 // Résumé d'une session, sans aucune reformulation des réponses : seulement des comptes tirés des événements.

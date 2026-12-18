@@ -92,3 +92,8 @@
 .tu-panneau.tu-signal{animation:tu-signal .45s ease-in-out}
 @keyframes tu-signal{25%{transform:translateX(-8px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
 @media (prefers-reduced-motion:reduce){.tu-panneau.tu-signal{animation:none}}
+
+/* Scénario 2 : mesure chiffrée à ouvrir, mise en valeur sur la page du thème */
+.mes.tu-cible{position:relative;border-radius:10px;outline:3px solid #F2B705;outline-offset:3px;background:#FFF8DC;animation:tu-cible 1.6s ease-in-out 3}
+@keyframes tu-cible{50%{outline-color:rgba(242,183,5,.25)}}
+@media (prefers-reduced-motion:reduce){.mes.tu-cible{animation:none}}

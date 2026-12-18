@@ -798,7 +798,13 @@ function listesTestsUtilisateurs() {
     // Candidats déclarés seulement : une candidature retirée n'est jamais tirée au sort.
     const cands = candidats.filter((c) => !/retir/i.test(c.statut || '')).filter((c) => (mesures[c.id]?.themes?.[t.slug] || []).slice(0, 3).some((x) => /^https?:\/\//.test(x.source?.url || '')));
     const bilan = Boolean((d?.votes || []).length && d?.date_maj);
-    return { slug: t.slug, nom: t.nom, bilan, bilan_maj: bilan ? d.date_maj : null, candidats: cands.map((c) => ({ id: c.id, nom: nomComplet(c) })) };
+    // Mesures chiffrées affichées sur la page du thème (3 premières de chaque carte) : cible de l'étiquette du scénario 2.
+    // L'identifiant est celui du bouton de la mesure (m-<candidat>-<rang>, voir carteCandidat).
+    const chiffrees = cands.flatMap((c) => (mesures[c.id]?.themes?.[t.slug] || []).slice(0, 3)
+      .map((x, k) => ({ x, k }))
+      .filter(({ x }) => x.chiffrage && /\d/.test(x.chiffrage))
+      .map(({ x, k }) => ({ mesure: `m-${c.id}-${k + 1}`, candidat: c.id, nom: nomComplet(c), texte: x.texte })));
+    return { slug: t.slug, nom: t.nom, bilan, bilan_maj: bilan ? d.date_maj : null, candidats: cands.map((c) => ({ id: c.id, nom: nomComplet(c) })), chiffrees };
   });
   fs.writeFileSync(path.join(OUT, 'tests-utilisateurs.json'), JSON.stringify({ genere_le: AUJOURDHUI, themes }, null, 2) + '\n');
   // Le détail « vos données » s'affiche dans la popin elle-même (src/tests-utilisateurs.js), sans page dédiée.

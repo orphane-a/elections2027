@@ -12,12 +12,17 @@ import { copierSite, generer, SITE } from './outils.mjs';
 
 const DONNEES = {
   themes: [
-    { slug: 'sante', nom: 'Santé', bilan: true, bilan_maj: '2026-11-16', candidats: [{ id: 'a', nom: 'A A' }, { id: 'b', nom: 'B B' }, { id: 'c', nom: 'C C' }] },
+    { slug: 'sante', nom: 'Santé', bilan: true, bilan_maj: '2026-11-16', candidats: [{ id: 'a', nom: 'A A' }, { id: 'b', nom: 'B B' }, { id: 'c', nom: 'C C' }], chiffrees: [{ mesure: 'm-c-2', candidat: 'c', nom: 'C C', texte: 'Mesure chiffrée' }] },
     { slug: 'logement', nom: 'Logement', bilan: false, bilan_maj: null, candidats: [{ id: 'a', nom: 'A A' }] },
   ],
 };
 
 // ---------- Tirage au sort ----------
+test('scénario 2 : seulement les thèmes qui ont au moins une mesure chiffrée', () => {
+  const d = { themes: [...DONNEES.themes, { slug: 'europe', nom: 'Europe', bilan: false, candidats: [{ id: 'a', nom: 'A A' }, { id: 'b', nom: 'B B' }], chiffrees: [] }] };
+  assert.ok(combinaisons(d, 2).every((c) => c.theme === 'sante'));
+  assert.ok(combinaisons(d, 1).some((c) => c.theme === 'europe'));
+});
 test('combinaisons : 1 candidat, paires de candidats différents, thèmes avec bilan', () => {
   assert.equal(combinaisons(DONNEES, 1).length, 4);
   assert.deepEqual(combinaisons(DONNEES, 2).map((c) => c.cle), ['sante|a+b', 'sante|a+c', 'sante|b+c']);
@@ -132,6 +137,7 @@ test('API : session complète, de la création à l\'export', async () => {
   const t = await r.json();
   assert.equal(t.theme, 'sante');
   assert.equal(t.candidats.length, 2);
+  assert.deepEqual(t.chiffrees.map((m) => m.mesure), ['m-c-2']); // liste des mesures chiffrées du thème, pour l'étape « étiquette »
   assert.ok(t.candidats.every((c) => c.nom.endsWith(c.id.toUpperCase())));
   // « Tirer un autre sujet » : une fois, puis refusé
   r = await post(`/sessions/${id}/draw`, { scenario: 2, autre: true });
@@ -220,9 +226,9 @@ test('panneau : ni tirage au sort affiché, ni nombre de scénarios, « Je n\'y 
   assert.match(src, /DELAI_AIDE = 2 \* 60 \* 1000/);
   // Questions générales posées une seule fois par navigateur.
   assert.match(src, /if \(dejaFinales\) \{ terminer\(\); return; \}/);
-  // Étiquette : toujours faisable (très peu de mesures chiffrées), comptée seulement à l'étape 3, pour un des deux candidats tirés.
-  assert.doesNotMatch(src, /étiquette d\\'une mesure chiffrée/);
-  assert.match(src, /taches\[etat\.tache\]\.id === 'T3'/);
+  // Étiquette (scénario 2) : une mesure chiffrée choisie automatiquement, comptée seulement pendant son étape.
+  assert.match(src, /SCENARIOS\[2\]\.taches\[etat\.tache\]\.cible/);
+  assert.doesNotMatch(src, /s2_t2_difference/); // plus de différence à écrire
   assert.doesNotMatch(fs.readFileSync(path.join(SITE, 'src', 'tests-utilisateurs.css'), 'utf8'), /padding-right:420px/);
 });
 

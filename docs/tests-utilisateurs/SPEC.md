@@ -86,21 +86,19 @@ Questions d’entretien :
 - Qu’est ce qui vous ferait faire confiance à une information sur un programme ?
 - Quelle information vous a manqué pour bien comprendre une mesure ?
 ### 📗 Scénario 2 : je compare deux candidats
-Consigne lue par le testeur. « Un proche pense que {candidat A} et {candidat B} proposent à peu près la même chose sur le thème {thème}. Trouvez une différence importante entre eux, puis regardez l’étiquette affichée sous une de leurs mesures. »
+Consigne lue par le testeur. « Un proche pense que {candidat A} et {candidat B} proposent à peu près la même chose sur le thème {thème}. Comparez leurs propositions, puis découvrez l’étiquette d’une mesure chiffrée. »
 
-> Modifié le 18 décembre 2026 : les tâches où il faut trouver une mesure précisent « cliquez sur une des mesures phares » (scénario 1 tâche 1, scénario 2 tâches 1 et 3).
+> Modifié le 18 décembre 2026 : scénario 2 en 2 étapes. Plus de différence à écrire (trop compliqué, peu utile pour le site). Pour l’étiquette, le panneau choisit automatiquement une mesure chiffrée affichée sur la page du thème et pas encore ouverte par le testeur (de préférence chez un des deux candidats tirés), la met en valeur et propose « Me montrer cette mesure ». Le scénario 2 n’est tiré que sur les thèmes qui ont au moins une mesure chiffrée (9 thèmes sur 10, pas Éducation).
+
+> Modifié le 18 décembre 2026 : les tâches où il faut trouver une mesure précisent « cliquez sur une des mesures phares » (scénario 1 tâche 1, scénario 2 tâche 1).
 
 > Modifié le 18 décembre 2026 : les questions générales de fin ne sont posées qu’une fois par navigateur. Un testeur qui joue un autre scénario passe des questions du scénario directement au remerciement.
-
-> Modifié le 18 décembre 2026 : seules 39 mesures sur 696 sont chiffrées (aucune en Éducation), la tâche porte donc sur l’étiquette de n’importe quelle mesure des deux candidats tirés, y compris « Mesure non chiffrée par le parti ».
 Tâche
 Réussite détectée automatiquement
 T1. Afficher les deux candidats tirés sur le thème tiré
 Vue de la comparaison, ou ouverture des deux blocs candidat du thème tiré
-T2. Formuler une différence principale
-Champ texte libre dans le panneau
-T3. Comprendre l’étiquette d’une mesure (de l’un des deux candidats)
-Ouverture d’au moins une infobulle d’étiquette
+T2. Comprendre l’étiquette d’une mesure chiffrée, indiquée par le panneau
+Ouverture de la mesure indiquée (ou d’une autre mesure chiffrée) sur la page du thème, pendant cette étape
 Questions d’entretien :
 - Sur une échelle de 1 à 5, comment était cette comparaison ?
 - Avec vos mots, que signifie l’étiquette que vous avez vue sous la mesure ?

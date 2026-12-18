@@ -38,12 +38,15 @@
       ],
     },
     2: {
-      titre: 'Je compare deux candidats', minutes: 5,
-      consigne: function (t) { return 'Un proche pense que ' + t.c[0] + ' et ' + t.c[1] + ' proposent à peu près la même chose sur le thème ' + t.t + '. Trouvez une différence importante entre eux, puis regardez l\'étiquette affichée sous une de leurs mesures.'; },
+      titre: 'Je compare deux candidats', minutes: 4,
+      consigne: function (t) { return 'Un proche pense que ' + t.c[0] + ' et ' + t.c[1] + ' proposent à peu près la même chose sur le thème ' + t.t + '. Comparez leurs propositions, puis découvrez l\'étiquette d\'une mesure chiffrée.'; },
       taches: [
         { id: 'T1', texte: function (t) { return 'Affichez les propositions de ' + t.c[0] + ' et de ' + t.c[1] + ' sur le thème ' + t.t + ' : cliquez sur une des mesures phares de chacun.'; } },
-        { id: 'T2', texte: function () { return 'Écrivez avec vos mots une différence importante entre eux.'; }, champ: { cle: 's2_t2_difference', label: 'Une différence importante', long: true } },
-        { id: 'T3', texte: function (t) { return 'Cliquez sur une des mesures phares de ' + t.c[0] + ' ou de ' + t.c[1] + ' et regardez l\'étiquette affichée dessous : on vous demandera ensuite ce qu\'elle veut dire.'; } },
+        // La mesure chiffrée est choisie automatiquement au début de l'étape (voir choisirCible) : une mesure pas encore ouverte.
+        { id: 'T2', cible: true, texte: function (t) {
+          if (!t.m) return 'Ouvrez la mesure chiffrée que nous vous indiquerons et lisez son étiquette.';
+          return 'Sur la page ' + t.t + ', ouvrez cette mesure chiffrée ' + de(t.m.nom) + ' : « ' + court(t.m.texte).replace(/[.\s]+$/, '') + ' ». Lisez l\'étiquette affichée dessous : on vous demandera ensuite ce qu\'elle veut dire.';
+        } },
       ],
       questions: [
         'Sur une échelle de 1 (très difficile) à 5 (très facile), comment était cette comparaison ?',
@@ -93,7 +96,33 @@
     if (etat) etat.maj = Date.now();
     ecrire('localStorage', SS.etat, etat);
   }
-  var noms = function () { return { t: etat.tirage.theme_nom, c: etat.tirage.candidats.map(function (c) { return c.nom; }) }; };
+  var noms = function () { return { t: etat.tirage.theme_nom, c: etat.tirage.candidats.map(function (c) { return c.nom; }), m: etat.cible || null }; };
+  function de(nom) { return /^[aeiouyéèêàâîôû]/i.test(nom) ? 'd\'' + nom : 'de ' + nom; }
+  function court(t) { t = String(t || ''); return t.length > 110 ? t.slice(0, 107).replace(/\s+\S*$/, '') + '…' : t; }
+  // Scénario 2 : choisit la mesure chiffrée à ouvrir, parmi celles que le testeur n'a pas encore ouvertes,
+  // de préférence chez un des deux candidats tirés.
+  function choisirCible() {
+    var liste = (etat.tirage && etat.tirage.chiffrees) || [];
+    if (!liste.length) { etat.cible = null; return; }
+    var ouvertes = etat.ouvertes || [], cands = etat.tirage.candidats.map(function (c) { return c.id; });
+    var neuves = liste.filter(function (m) { return ouvertes.indexOf(m.mesure) < 0; });
+    var parmi = neuves.filter(function (m) { return cands.indexOf(m.candidat) > -1; });
+    if (!parmi.length) parmi = neuves.length ? neuves : liste;
+    etat.cible = parmi[Math.floor(Math.random() * parmi.length)];
+    noter('step', 'cible_etiquette', { mesure: etat.cible.mesure });
+    sauver();
+  }
+  // Met en valeur la mesure à ouvrir sur la page du thème ; avec defiler, la fait venir à l'écran.
+  function marquerCible(defiler, immediat) {
+    if (!etat || !etat.cible || slugPage() !== etat.tirage.theme) return false;
+    var btn = document.querySelector('.mbtn[aria-controls="' + etat.cible.mesure + '"]');
+    if (!btn) return false;
+    var li = btn.closest('.mes') || btn;
+    document.querySelectorAll('.tu-cible').forEach(function (x) { if (x !== li) x.classList.remove('tu-cible'); });
+    li.classList.add('tu-cible');
+    if (defiler) li.scrollIntoView({ block: 'center', behavior: immediat || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'instant' : 'smooth' });
+    return true;
+  }
   var suiviActif = function () { return !!(etat && etat.id && etat.etape !== 'merci' && etat.etape !== 'erreur'); };
 
   // ---------- Petits utilitaires d'interface ----------
@@ -352,8 +381,16 @@
   function vueTache(c) {
     var s = SCENARIOS[etat.scenario], n = noms(), t = s.taches[etat.tache];
     if (etat.reussites[t.id]) { vueBravo(c, s, n); return; }
+    if (t.cible && !etat.cible) { choisirCible(); n = noms(); }
     c.appendChild(el('p', { class: 'tu-tache', 'data-focus': true, text: t.texte(n) }));
     var actions = el('div', { class: 'tu-actions' });
+    if (t.cible && etat.cible) {
+      actions.appendChild(bouton('Me montrer cette mesure', 'tu-btn tu-plein', function () {
+        noter('click', 'me montrer la mesure', { type: 'aide' });
+        if (!marquerCible(true)) location.href = etat.tirage.theme + '.html#cand-' + etat.cible.candidat;
+      }));
+      setTimeout(function () { marquerCible(false); }, 0);
+    }
     if (t.champ) {
       var id = 'tu-champ-' + t.champ.cle;
       var champ = t.champ.long ? el('textarea', { id: id, rows: '3', maxlength: String(MAX) }) : el('input', { id: id, type: 'text', maxlength: '60', autocomplete: 'off' });
@@ -618,6 +655,15 @@
   }
   function verifierPage() {
     if (!etat || etat.etape !== 'tache' || !etat.tirage) return;
+    if (etat.scenario === 2 && SCENARIOS[2].taches[etat.tache] && SCENARIOS[2].taches[etat.tache].cible && !etat.reussites.T2) {
+      marquerCible(false);
+      // Arrivée par « Me montrer cette mesure » : on attend que la page ait placé les cartes (ordre tiré au hasard), puis on y va.
+      // Défilement immédiat (le site fait lui même un défilement doux vers la carte : deux défilements doux s'annulent).
+      if (/^#cand-/.test(location.hash)) {
+        var aller = function () { setTimeout(function () { marquerCible(true, true); }, 400); };
+        if (document.readyState === 'complete') aller(); else window.addEventListener('load', aller, { once: true });
+      }
+    }
     var page = slugPage(), th = etat.tirage.theme, cands = etat.tirage.candidats.map(function (c) { return c.id; });
     // Scénario 3, tâche 1 : la section bilan du thème tiré est restée visible une seconde.
     if (etat.scenario === 3 && page === th) visibleUneSeconde(document.getElementById('vote'), 0.25, function () { reussir('T1'); });
@@ -653,6 +699,11 @@
     var page = slugPage(), th = etat.tirage.theme, cands = etat.tirage.candidats.map(function (c) { return c.id; }), s = etat.scenario;
     var carte = cible.closest ? cible.closest('.pc') : null;
     var idCarte = carte ? carte.id.replace(/^cand-/, '') : null;
+    if (type === 'mesure' && page === th && cible.getAttribute) {
+      var idm = cible.getAttribute('aria-controls');
+      etat.ouvertes = etat.ouvertes || [];
+      if (idm && etat.ouvertes.indexOf(idm) < 0) { etat.ouvertes.push(idm); sauver(); }
+    }
     if (type === 'mesure' && page === th && carte) {
       if (s === 1 && idCarte === cands[0]) reussir('T1');
       if (s === 2 && cands.indexOf(idCarte) > -1) {
@@ -665,12 +716,15 @@
       if (s === 1 && page === 'candidat-' + cands[0] && cible.closest('#theme-' + th)) reussir('T2');
       if (s === 3 && page === th && cible.closest('#vote')) reussir('T2');
     }
-    // Étiquette d'une mesure d'un des deux candidats : sur la page du thème (leur carte) ou sur leur fiche (bloc du thème).
-    // Comptée seulement pendant l'étape 3 : les mesures ouvertes à l'étape 1 montrent déjà une étiquette, sans que ce soit le but.
-    if (type === 'etiquette' && s === 2 && SCENARIOS[2].taches[etat.tache].id === 'T3') {
-      var surCarte = page === th && cands.indexOf(idCarte) > -1;
-      var surFiche = cands.some(function (c) { return page === 'candidat-' + c; }) && cible.closest && cible.closest('#theme-' + th);
-      if (surCarte || surFiche) reussir('T3');
+    // Scénario 2, étape 2 : la mesure chiffrée indiquée (ou une autre mesure chiffrée) ouverte sur la page du thème.
+    // Comptée seulement pendant cette étape : les mesures ouvertes à l'étape 1 ne valent pas.
+    if (type === 'etiquette' && s === 2 && page === th && SCENARIOS[2].taches[etat.tache].cible) {
+      var idEt = cible.getAttribute && cible.getAttribute('aria-controls');
+      var det = idEt && document.getElementById(idEt);
+      if ((etat.cible && idEt === etat.cible.mesure) || (det && det.querySelector('.chiffre'))) {
+        document.querySelectorAll('.tu-cible').forEach(function (x) { x.classList.remove('tu-cible'); });
+        reussir('T2');
+      }
     }
   }
 

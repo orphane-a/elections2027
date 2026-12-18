@@ -183,6 +183,7 @@ async function router(req, res) {
       return envoyer(res, 200, {
         scenario, cle: t.cle, theme: t.theme, theme_nom: th?.nom || t.theme, bilan_maj: th?.bilan_maj || null, redraw_used: !!redraw,
         candidats: t.candidats.map((id) => ({ id, nom: th?.candidats.find((c) => c.id === id)?.nom || id })),
+        chiffrees: scenario === 2 ? (th?.chiffrees || []).slice(0, 200) : undefined,
       });
     }
     if (r[2] === 'complete') { q.terminer.run(Date.now(), s.id); return envoyer(res, 200, { ok: true }); }
