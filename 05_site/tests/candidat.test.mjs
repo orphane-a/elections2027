@@ -140,8 +140,9 @@ test('exigences 6 et 7, critère 4 : chiffrage annoncé et source datée visible
       mesuresBloc(b).forEach((m, k) => {
         const x = mes.themes[b.slug][k];
         const hors = decoder(m.replace(/<details class="niv">[\s\S]*<\/details>/, ''));
-        if (aUnNombre(x)) { vus++; assert.ok(hors.includes(`<p class="chiffre">Chiffrage annoncé : ${x.chiffrage}</p>`), `${cid} ${b.slug} ${k}`); }
-        else assert.ok(!hors.includes('Chiffrage annoncé'));
+        if (aUnNombre(x)) { vus++; assert.ok(hors.includes(`<p class="chiffre">${x.chiffrage}</p>`), `${cid} ${b.slug} ${k}`); }
+        else assert.ok(!hors.includes('<p class="chiffre">'));
+        assert.ok(!hors.includes('Chiffrage annoncé'), `${cid} ${b.slug} ${k} : ticket 124`);
         assert.match(hors, /<p class="msrc">Source : <a class="lnk" href="[^"]+" target="_blank" rel="noopener">/);
         if (x.source?.date) assert.match(hors, /, publiée le \d{1,2}(er)? [a-zéû]+ \d{4}<\/p>$/);
         else if (x.source?.consulte) assert.match(hors, /, consultée le \d{1,2}(er)? [a-zéû]+ \d{4}<\/p>$/);

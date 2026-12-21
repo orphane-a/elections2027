@@ -642,7 +642,7 @@ function carteCandidat(c, slug, col2 = false) {
 <button type="button" class="mbtn" aria-expanded="false" aria-controls="${id}">${PLUS}<span class="mt">${esc(x.texte)}</span></button>
 <div class="mdet" id="${id}">
 ${sub ? `<p><span class="tag">${esc(sub)}</span></p>` : ''}
-${x.chiffrage && /\d/.test(x.chiffrage) ? `<p class="chiffre">Chiffrage annoncé : ${esc(x.chiffrage)}</p>` : ''}${etiquette(x, c.id, slug)}
+${x.chiffrage && /\d/.test(x.chiffrage) ? `<p class="chiffre">${esc(x.chiffrage)}</p>` : ''}${etiquette(x, c.id, slug)}
 <p class="msource">Source : <a class="lnk" href="${url(s.url)}"${ext}>${esc(s.titre)}${ICONE_EXT}</a>${NOUVEL_ONGLET}${dates ? `<span class="mdates">${dates}</span>` : ''}</p>
 </div></li>`;
   }).join('\n');
@@ -790,7 +790,7 @@ function pageCandidats() {
         const s = x.source || {};
         const quand = s.date ? `, publiée le ${dateFr(s.date)}` : s.consulte ? `, consultée le ${dateFr(s.consulte)}` : '';
         return `<li class="mes"><p class="mt">${esc(x.texte)}</p>
-${x.chiffrage && /\d/.test(x.chiffrage) ? `<p class="chiffre">Chiffrage annoncé : ${esc(x.chiffrage)}</p>\n` : ''}${etiquetteDiscrete(x, c.id, t.slug)}
+${x.chiffrage && /\d/.test(x.chiffrage) ? `<p class="chiffre">${esc(x.chiffrage)}</p>\n` : ''}${etiquetteDiscrete(x, c.id, t.slug)}
 <p class="msrc">Source : <a class="lnk" href="${url(s.url)}"${ext}>${esc(s.titre || 'Source')}</a>${NOUVEL_ONGLET}${quand}</p></li>`;
       }).join('\n');
       return `<section class="tb" id="theme-${t.slug}" aria-labelledby="h-${t.slug}">
