@@ -203,3 +203,63 @@ test('contradiction : un candidat a_verifier est listé dans le rapport, avec la
     assert.match(t, /Candidatures à confirmer \(a_verifier\) : /);
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 });
+
+// ---------- Historique des corrections (ticket 126) ----------
+// Bug : la mise à jour du lundi et du jeudi ne touchait pas data/historique.json,
+// la page historique.html restait figée sur la première version.
+test('historique : chaque mise à jour ajoute une entrée datée dans data/historique.json', () => {
+  const tmp = copierSite();
+  try {
+    const fh = path.join(tmp, '05_site/data/historique.json');
+    const avant = lire(fh);
+    const { ecritures } = preparerMaj({ racine: tmp, date: RUN_MAJ, echecs: ['riner_teddy'], nouveautes: [{ type: 'candidat_declare', candidat: 'attal_gabriel', source: SOURCE }] });
+    appliquer(ecritures);
+    const h = lire(fh);
+    assert.equal(h.length, avant.length + 1);
+    assert.equal(h[0].date, RUN_MAJ); // la plus récente en premier
+    assert.equal(h[0].maj, true);
+    assert.match(h[0].texte, /^Mise à jour programmée : fiches candidats et mesures vérifiées \((\d+) sur (\d+)\)\./);
+    const [, v, t] = h[0].texte.match(/\((\d+) sur (\d+)\)/);
+    assert.equal(+v, +t - 1);
+    assert.match(h[0].texte, /Gabriel Attal \([^)]*\) a déclaré sa candidature\./);
+    // Les entrées écrites à la main sont gardées
+    for (const e of avant) assert.ok(h.some((x) => x.date === e.date && x.texte === e.texte));
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+});
+
+test('historique : sans nouveauté, l\'entrée le dit ; les corrections du run sont inscrites ; un second run le même jour remplace l\'entrée', () => {
+  const tmp = copierSite();
+  try {
+    const fh = path.join(tmp, '05_site/data/historique.json');
+    ecrire(fh, [{ date: '2026-11-09', texte: 'Première version.' }, { date: RUN_MAJ, texte: 'Correction écrite à la main.' }]);
+    appliquer(preparerMaj({ racine: tmp, date: RUN_MAJ }).ecritures);
+    let h = lire(fh);
+    const auto = h.filter((e) => e.maj);
+    assert.equal(auto.length, 1);
+    assert.match(auto[0].texte, /Aucun nouveau candidat ni nouveau programme\.$/);
+    appliquer(preparerMaj({ racine: tmp, date: RUN_MAJ, corrections: ['Fiche de Teddy Riner, thème santé : lien de source corrigé.'] }).ecritures);
+    h = lire(fh);
+    assert.equal(h.filter((e) => e.maj).length, 1);
+    assert.match(h.find((e) => e.maj).texte, /Corrections : Fiche de Teddy Riner, thème santé : lien de source corrigé\.$/);
+    assert.ok(h.some((e) => e.texte === 'Correction écrite à la main.'));
+    assert.deepEqual(h.map((e) => e.date), [RUN_MAJ, RUN_MAJ, '2026-11-09']);
+    // Correction vide ou historique illisible : rien n'est écrit
+    assert.throws(() => preparerMaj({ racine: tmp, date: RUN_MAJ, corrections: [''] }), /correction vide/);
+    fs.writeFileSync(fh, '{');
+    assert.throws(() => preparerMaj({ racine: tmp, date: RUN_MAJ }), /historique\.json/);
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+});
+
+test('historique : le script en ligne de commande met à jour la page historique.html, la plus récente en haut', () => {
+  const tmp = copierSite();
+  try {
+    const f = path.join(tmp, 'corr.json');
+    fs.writeFileSync(f, JSON.stringify(['Fiche de Teddy Riner : date de source corrigée.']));
+    execFileSync(process.execPath, ['maj/maj.mjs', '--date', RUN_MAJ, '--corrections', f], { cwd: path.join(tmp, '05_site'), encoding: 'utf8' });
+    const html = fs.readFileSync(path.join(tmp, '05_site/public/historique.html'), 'utf8');
+    const i = html.indexOf(`<strong>${RUN_MAJ_FR}</strong> : Mise à jour programmée`);
+    assert.ok(i > -1, 'entrée du run absente de historique.html');
+    assert.ok(i < html.indexOf('<strong>9 novembre 2026</strong>'), 'la plus récente doit être en haut');
+    assert.match(html, /Fiche de Teddy Riner : date de source corrigée\./);
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+});
