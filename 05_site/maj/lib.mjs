@@ -106,7 +106,8 @@ export function squeletteMesures(id, date) {
 //   verifies    : identifiants vérifiés ; par défaut tous les candidats sauf les échecs
 //   nouveautes  : grandes nouveautés du run [{ type, candidat, source: { titre, url, date } }]
 //   listesVerifiees : la liste des candidats et celle des prétendants ont été revérifiées (défaut : vrai)
-export function preparerMaj({ racine, date, echecs = [], verifies = null, nouveautes = [], listesVerifiees = true }) {
+//   corrections : phrases décrivant les erreurs corrigées pendant le run (vont dans l'historique des corrections)
+export function preparerMaj({ racine, date, echecs = [], verifies = null, nouveautes = [], listesVerifiees = true, corrections = [] }) {
   if (!DATE_RE.test(date || '')) throw new Error(`date invalide : ${date}`);
   const data = path.join(racine, '05_site', 'data');
   const dossierC = path.join(data, 'candidats');
@@ -152,6 +153,17 @@ export function preparerMaj({ racine, date, echecs = [], verifies = null, nouvea
   const entrees = [entree, ...journal.entrees.filter((e) => e.date !== date)].sort((a, b) => b.date.localeCompare(a.date));
   ecritures.push({ fichier: fj, contenu: JSON.stringify(entrees, null, 2) + '\n' });
 
+  // Historique des corrections (ticket 126) : une entrée par run, marquée maj: true.
+  // Un second run le même jour remplace l'entrée automatique du jour ; les entrées écrites à la main sont gardées.
+  const pbC = problemesCorrections(corrections);
+  if (pbC.length) throw new Error(`corrections invalides :\n - ${pbC.join('\n - ')}`);
+  const fh = path.join(data, 'historique.json');
+  const historique = fs.existsSync(fh) ? lireHistorique(fh) : { ok: true, entrees: [] };
+  if (!historique.ok) throw new Error(`data/historique.json : ${historique.erreur}`);
+  const entreeH = entreeHistorique({ date, verifies: aDater.length, total: ids.length, nouveautes: entree.nouveautes.map((n) => n.phrase), corrections });
+  const hist = [entreeH, ...historique.entrees.filter((e) => !(e.maj && e.date === date))].sort((a, b) => b.date.localeCompare(a.date));
+  ecritures.push({ fichier: fh, contenu: JSON.stringify(hist, null, 2) + '\n' });
+
   const rapport = {
     date,
     verifies: aDater.length,
@@ -161,6 +173,34 @@ export function preparerMaj({ racine, date, echecs = [], verifies = null, nouvea
     a_verifier: ids.filter((id) => candidats[id].a_verifier),
   };
   return { ecritures, rapport, entree };
+}
+
+// ---------- Historique des corrections (ticket 126) ----------
+// Lit data/historique.json : [{ date, texte, maj? }]. Renvoie { ok, entrees, erreur }, la plus récente en premier
+// (tri stable : à date égale, l'ordre du fichier est gardé).
+export function lireHistorique(fichier) {
+  if (!fs.existsSync(fichier)) return { ok: false, entrees: [], erreur: 'fichier absent' };
+  let brut;
+  try { brut = JSON.parse(fs.readFileSync(fichier, 'utf8')); } catch (e) { return { ok: false, entrees: [], erreur: `JSON illisible : ${e.message}` }; }
+  if (!Array.isArray(brut)) return { ok: false, entrees: [], erreur: 'le fichier doit contenir une liste' };
+  for (const e of brut) {
+    if (!e || !DATE_RE.test(e.date || '') || typeof e.texte !== 'string' || !e.texte.trim()) return { ok: false, entrees: [], erreur: 'entrée mal formée' };
+  }
+  return { ok: true, entrees: [...brut].sort((a, b) => b.date.localeCompare(a.date)), erreur: null };
+}
+
+export function problemesCorrections(corrections) {
+  if (!Array.isArray(corrections)) return ['les corrections doivent être une liste de phrases'];
+  return corrections.flatMap((c, i) => (typeof c === 'string' && c.trim() ? [] : [`correction vide ou mal formée (n° ${i + 1})`]));
+}
+
+// Entrée d'historique d'une mise à jour programmée : même gabarit à chaque run, sans adjectif.
+const point = (t) => (/[.!?…]$/.test(t) ? t : `${t}.`);
+export function entreeHistorique({ date, verifies, total, nouveautes = [], corrections = [] }) {
+  const morceaux = [`Mise à jour programmée : fiches candidats et mesures vérifiées${total != null ? ` (${verifies} sur ${total})` : ''}.`];
+  morceaux.push(nouveautes.length ? nouveautes.join(' ') : 'Aucun nouveau candidat ni nouveau programme.');
+  if (corrections.length) morceaux.push(`Corrections : ${corrections.map((c) => point(c.trim())).join(' ')}`);
+  return { date, texte: morceaux.join(' '), maj: true };
 }
 
 // Écrit toutes les écritures préparées : chaque fichier passe par un fichier temporaire, puis est renommé.
@@ -173,7 +213,7 @@ const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 
 const dateLongue = (d) => { const [a, m, j] = d.split('-'); return `${+j === 1 ? '1er' : +j} ${MOIS[+m - 1]} ${a}`; };
 
 // Rapport court de fin de run, pour Anne.
-export function texteRapport(r, { contradictions = [] } = {}) {
+export function texteRapport(r, { contradictions = [], corrections = [] } = {}) {
   return [
     `Mise à jour du ${dateLongue(r.date)}`,
     `Fiches vérifiées : ${r.verifies} sur ${r.total}`,
@@ -181,6 +221,7 @@ export function texteRapport(r, { contradictions = [] } = {}) {
     `Vérification échouée : ${r.echecs.length ? r.echecs.map((e) => `${e.id} (date gardée au ${dateLongue(e.date_gardee)})`).join(', ') : 'aucune'}`,
     `Candidatures à confirmer (a_verifier) : ${r.a_verifier.length ? r.a_verifier.join(', ') : 'aucune'}`,
     `Contradictions : ${contradictions.length ? contradictions.join(' ; ') : 'aucune'}`,
+    `Corrections inscrites à l'historique : ${corrections.length ? corrections.join(' ; ') : 'aucune'}`,
   ].join('\n');
 }
 

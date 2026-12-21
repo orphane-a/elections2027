@@ -199,3 +199,15 @@ Spec : « Étiquette de mesure chiffrée ». Le niveau juge la solidité du chif
 - `phrase` : gabarit unique, sans adjectif : « <Prénom Nom> (<parti>) a déclaré sa candidature. », « … a publié son programme. », « … a retiré sa candidature. ». Le site recalcule toujours la phrase avec ce gabarit.
 - La cloche de l'en-tête affiche la dernière entrée ; `nouveautes.html` affiche tout l'historique.
 - Dates : à chaque mise à jour réussie, `date_verif` (mesures) et `date_maj` (candidats) passent à la date du jour pour chaque fiche vérifiée, même sans changement. Une fiche dont la vérification a échoué garde son ancienne date.
+
+## 7. `data/historique.json` : historique des corrections (ticket 126)
+
+```json
+[
+  { "date": "2026-12-17", "texte": "Mise à jour programmée : fiches candidats et mesures vérifiées (38 sur 39). Marine Tondelier (Les Écologistes) a retiré sa candidature. Corrections : Fiche de X, thème santé : lien de source corrigé.", "maj": true },
+  { "date": "2026-11-09", "texte": "Première version (V0) en préproduction : ..." }
+]
+```
+- Affiché par `historique.html`, la plus récente en haut.
+- Chaque mise à jour programmée (lundi et jeudi) y ajoute une entrée `maj: true`, écrite par `maj/maj.mjs` avec un gabarit unique : fiches vérifiées, grandes nouveautés (mêmes phrases que la cloche), puis les corrections passées par `--corrections`. Un second run le même jour remplace l'entrée automatique du jour.
+- Une correction faite hors de la mise à jour (après un signalement par exemple) s'ajoute à la main, sans `maj`. Ces entrées ne sont jamais effacées par le script.
