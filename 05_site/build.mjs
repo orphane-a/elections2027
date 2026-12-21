@@ -259,6 +259,9 @@ ${contenu}
 }
 
 // ---------- Gabarit commun ----------
+// Typographie française (ticket 123) : une espace insécable après « et avant », pour que le
+// guillemet ne reste jamais seul en bout de ligne sur un petit écran.
+const guillemets = (html) => html.replace(/«[ \t\n]+/g, '«\u00a0').replace(/[ \t\n]+»/g, '\u00a0»');
 const LOGO_SVG = '<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="11" rx="2" fill="#3A35C8"/><rect x="1.75" y="16.75" width="24.5" height="9.5" rx="2" fill="none" stroke="#3A35C8" stroke-width="1.5" stroke-dasharray="4 3"/></svg>';
 function page({ fichier, titre, description, courant, corps, scripts = false }) {
   // Navigation principale : mêmes liens et mêmes emojis (décoratifs, masqués aux lecteurs d'écran) sur ordinateur et dans le menu mobile
@@ -291,7 +294,7 @@ ${cloche()}
 </details>
 </header>
 <main id="contenu">
-${corps}
+${guillemets(corps)}
 </main>
 <footer class="pied">
 <p>Ce site ne recommande aucun vote. Aucun cookie, aucun service tiers : les visites sont comptées de façon anonyme par notre serveur. Dernière vérification : ${dateFr(DATE_VERIF)}.</p>

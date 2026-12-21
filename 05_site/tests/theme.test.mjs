@@ -14,7 +14,8 @@ const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const THEMES = ['education', 'ecologie', 'pouvoir_achat', 'travail', 'sante', 'logement', 'securite', 'immigration', 'institutions', 'europe'];
 const lire = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const normaliser = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-const decoder = (s) => s.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+// L'espace insécable autour des guillemets (ticket 123) est lue comme une espace simple.
+const decoder = (s) => s.replace(/\u00a0/g, ' ').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const dossiers = [];
 
 // Copie 05_site dans un dossier temporaire, applique une modification des données, puis génère le site.
