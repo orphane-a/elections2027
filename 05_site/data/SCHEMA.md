@@ -204,10 +204,11 @@ Spec : « Étiquette de mesure chiffrée ». Le niveau juge la solidité du chif
 
 ```json
 [
-  { "date": "2026-12-17", "texte": "Mise à jour programmée : fiches candidats et mesures vérifiées (38 sur 39). Marine Tondelier (Les Écologistes) a retiré sa candidature. Corrections : Fiche de X, thème santé : lien de source corrigé.", "maj": true },
+  { "date": "2027-01-04", "texte": "Mise à jour programmée : fiches candidats et mesures vérifiées (38 sur 39). Aucun nouveau candidat ni nouveau programme. Corrections : Fiche de X, thème santé : lien de source corrigé.", "maj": true, "corrections": ["Fiche de X, thème santé : lien de source corrigé."] },
+  { "date": "2026-12-17", "texte": "Mise à jour programmée : fiches candidats et mesures vérifiées. Marine Tondelier (Les Écologistes) a retiré sa candidature.", "maj": true },
   { "date": "2026-11-09", "texte": "Première version (V0) en préproduction : ..." }
 ]
 ```
 - Affiché par `historique.html`, la plus récente en haut.
-- Chaque mise à jour programmée (lundi et jeudi) y ajoute une entrée `maj: true`, écrite par `maj/maj.mjs` avec un gabarit unique : fiches vérifiées, grandes nouveautés (mêmes phrases que la cloche), puis les corrections passées par `--corrections`. Un second run le même jour remplace l'entrée automatique du jour.
+- Chaque mise à jour programmée (lundi et jeudi) y ajoute une entrée `maj: true`, écrite par `maj/maj.mjs` avec un gabarit unique : fiches vérifiées, grandes nouveautés (mêmes phrases que la cloche), puis les corrections passées par `--corrections`. Un second run le même jour remplace l'entrée automatique du jour, en gardant les corrections déjà inscrites (champ `corrections`). Les entrées rattrapées du 20 novembre au 17 décembre 2026 n'ont pas le compte des fiches, qui n'était pas noté à l'époque.
 - Une correction faite hors de la mise à jour (après un signalement par exemple) s'ajoute à la main, sans `maj`. Ces entrées ne sont jamais effacées par le script.

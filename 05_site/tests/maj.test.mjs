@@ -242,6 +242,11 @@ test('historique : sans nouveauté, l\'entrée le dit ; les corrections du run s
     assert.equal(h.filter((e) => e.maj).length, 1);
     assert.match(h.find((e) => e.maj).texte, /Corrections : Fiche de Teddy Riner, thème santé : lien de source corrigé\.$/);
     assert.ok(h.some((e) => e.texte === 'Correction écrite à la main.'));
+    // Un troisième run le même jour, sans correction : la correction déjà publiée reste
+    appliquer(preparerMaj({ racine: tmp, date: RUN_MAJ, corrections: ['Fiche de Teddy Riner, thème santé : lien de source corrigé.', 'Autre correction'] }).ecritures);
+    appliquer(preparerMaj({ racine: tmp, date: RUN_MAJ }).ecritures);
+    h = lire(fh);
+    assert.match(h.find((e) => e.maj).texte, /Corrections : Fiche de Teddy Riner, thème santé : lien de source corrigé\. Autre correction\.$/);
     assert.deepEqual(h.map((e) => e.date), [RUN_MAJ, RUN_MAJ, '2026-11-09']);
     // Correction vide ou historique illisible : rien n'est écrit
     assert.throws(() => preparerMaj({ racine: tmp, date: RUN_MAJ, corrections: [''] }), /correction vide/);
@@ -257,9 +262,9 @@ test('historique : le script en ligne de commande met à jour la page historique
     fs.writeFileSync(f, JSON.stringify(['Fiche de Teddy Riner : date de source corrigée.']));
     execFileSync(process.execPath, ['maj/maj.mjs', '--date', RUN_MAJ, '--corrections', f], { cwd: path.join(tmp, '05_site'), encoding: 'utf8' });
     const html = fs.readFileSync(path.join(tmp, '05_site/public/historique.html'), 'utf8');
-    const i = html.indexOf(`<strong>${RUN_MAJ_FR}</strong> : Mise à jour programmée`);
+    const i = html.indexOf(`<strong>${RUN_MAJ_FR}</strong>&nbsp;: Mise à jour programmée`);
     assert.ok(i > -1, 'entrée du run absente de historique.html');
-    assert.ok(i < html.indexOf('<strong>9 novembre 2026</strong>'), 'la plus récente doit être en haut');
-    assert.match(html, /Fiche de Teddy Riner : date de source corrigée\./);
+    assert.ok(i < html.indexOf('<strong>9 novembre 2026</strong>&nbsp;:'), 'la plus récente doit être en haut');
+    assert.match(html, /Fiche de Teddy Riner&nbsp;: date de source corrigée\./);
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 });

@@ -872,7 +872,7 @@ function pagesTexte() {
   const hist = [...(lireJSON(path.join(DATA, 'historique.json')) || [])].sort((a, b) => String(b.date).localeCompare(String(a.date)));
   pageTexte('historique.html', 'Historique des corrections', 'Historique public des versions et corrections du site Programmes 2027.', '#DDE3EE',
     'Historique des corrections <span aria-hidden="true">🗂️</span>', 'Chaque version et chaque correction du site, datée.', [
-      ['journal', 'Journal', `<ul class="plus">${hist.map((h) => `<li><strong>${dateFr(h.date)}</strong> : ${esc(h.texte)}</li>`).join('')}</ul>`],
+      ['journal', 'Journal', `<ul class="plus">${hist.map((h) => `<li><strong>${dateFr(h.date)}</strong>&nbsp;: ${esc(h.texte).replace(/ ([:;!?])/g, '&nbsp;$1')}</li>`).join('')}</ul>`],
     ]);
   pageNouveautes();
 }

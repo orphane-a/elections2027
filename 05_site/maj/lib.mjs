@@ -160,7 +160,10 @@ export function preparerMaj({ racine, date, echecs = [], verifies = null, nouvea
   const fh = path.join(data, 'historique.json');
   const historique = fs.existsSync(fh) ? lireHistorique(fh) : { ok: true, entrees: [] };
   if (!historique.ok) throw new Error(`data/historique.json : ${historique.erreur}`);
-  const entreeH = entreeHistorique({ date, verifies: aDater.length, total: ids.length, nouveautes: entree.nouveautes.map((n) => n.phrase), corrections });
+  // Les corrections déjà inscrites par un run du même jour sont gardées : une correction publiée ne disparaît jamais.
+  const dejaInscrites = historique.entrees.filter((e) => e.maj && e.date === date).flatMap((e) => (Array.isArray(e.corrections) ? e.corrections : []));
+  const toutesCorrections = [...new Set([...dejaInscrites, ...corrections.map((c) => c.trim())])];
+  const entreeH = entreeHistorique({ date, verifies: aDater.length, total: ids.length, nouveautes: entree.nouveautes.map((n) => n.phrase), corrections: toutesCorrections });
   const hist = [entreeH, ...historique.entrees.filter((e) => !(e.maj && e.date === date))].sort((a, b) => b.date.localeCompare(a.date));
   ecritures.push({ fichier: fh, contenu: JSON.stringify(hist, null, 2) + '\n' });
 
@@ -200,7 +203,7 @@ export function entreeHistorique({ date, verifies, total, nouveautes = [], corre
   const morceaux = [`Mise à jour programmée : fiches candidats et mesures vérifiées${total != null ? ` (${verifies} sur ${total})` : ''}.`];
   morceaux.push(nouveautes.length ? nouveautes.join(' ') : 'Aucun nouveau candidat ni nouveau programme.');
   if (corrections.length) morceaux.push(`Corrections : ${corrections.map((c) => point(c.trim())).join(' ')}`);
-  return { date, texte: morceaux.join(' '), maj: true };
+  return { date, texte: morceaux.join(' '), maj: true, ...(corrections.length ? { corrections: corrections.map((c) => c.trim()) } : {}) };
 }
 
 // Écrit toutes les écritures préparées : chaque fichier passe par un fichier temporaire, puis est renommé.
