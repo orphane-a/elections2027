@@ -2,9 +2,10 @@
 // Partie mécanique de la mise à jour (ticket 90). Aucun appel réseau, aucune clé d'API.
 // Usage (depuis 05_site) :
 //   node maj/maj.mjs [--date AAAA-MM-JJ] [--echecs id1,id2] [--nouveautes fichier.json]
-//                    [--contradictions fichier.json] [--essai] [--sans-build]
+//                    [--contradictions fichier.json] [--corrections fichier.json] [--essai] [--sans-build]
 // --nouveautes     : liste JSON [{ "type": "candidat_declare|programme_publie|candidat_retire", "candidat": "<id>", "source": { "titre", "url", "date" } }]
 // --contradictions : liste JSON de phrases, recopiées telles quelles dans le rapport
+// --corrections    : liste JSON de phrases, les erreurs corrigées pendant le run (inscrites dans data/historique.json)
 // --essai          : calcule et affiche le rapport sans rien écrire
 // En cas d'erreur, rien n'est écrit, aucune date ne change, et le code de sortie vaut 1.
 import fs from 'node:fs';
@@ -28,12 +29,13 @@ try {
   const echecs = (option('echecs') || '').split(',').map((s) => s.trim()).filter(Boolean);
   const nouveautes = lireListe(option('nouveautes'));
   const contradictions = lireListe(option('contradictions'));
-  const { ecritures, rapport } = preparerMaj({ racine: RACINE, date, echecs, nouveautes });
+  const corrections = lireListe(option('corrections'));
+  const { ecritures, rapport } = preparerMaj({ racine: RACINE, date, echecs, nouveautes, corrections });
   if (!process.argv.includes('--essai')) {
     appliquer(ecritures);
     if (!process.argv.includes('--sans-build')) execFileSync(process.execPath, ['build.mjs', '--preprod'], { cwd: SITE, stdio: 'inherit' });
   }
-  console.log(texteRapport(rapport, { contradictions }));
+  console.log(texteRapport(rapport, { contradictions, corrections }));
 } catch (e) {
   console.error(`Échec de la mise à jour : ${e.message}\nRien n'a été écrit, aucune date n'a changé.`);
   process.exit(1);

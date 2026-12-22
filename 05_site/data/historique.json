@@ -1,3 +1,31 @@
 [
-  { "date": "2026-11-09", "texte": "Première version (V0) en préproduction : liste des candidats déclarés, bilan du mandat et propositions sur les 10 thèmes, en cours de relecture." }
+  {
+    "date": "2026-12-17",
+    "texte": "Mise à jour programmée : fiches candidats et mesures vérifiées. Marine Tondelier (Les Écologistes) a retiré sa candidature.",
+    "maj": true
+  },
+  {
+    "date": "2026-12-11",
+    "texte": "Mise à jour programmée : fiches candidats et mesures vérifiées. Aucun nouveau candidat ni nouveau programme.",
+    "maj": true
+  },
+  {
+    "date": "2026-12-03",
+    "texte": "Mise à jour programmée : fiches candidats et mesures vérifiées. Karim Bouamrane (Parti socialiste (mouvement La France humaine et forte)) a retiré sa candidature.",
+    "maj": true
+  },
+  {
+    "date": "2026-11-26",
+    "texte": "Mise à jour programmée : fiches candidats et mesures vérifiées. François Ruffin (Debout !) a retiré sa candidature.",
+    "maj": true
+  },
+  {
+    "date": "2026-11-20",
+    "texte": "Mise à jour programmée : fiches candidats et mesures vérifiées. Dominique de Villepin (La France humaniste) a déclaré sa candidature. Dominique de Villepin (La France humaniste) a publié son programme.",
+    "maj": true
+  },
+  {
+    "date": "2026-11-09",
+    "texte": "Première version (V0) en préproduction : liste des candidats déclarés, bilan du mandat et propositions sur les 10 thèmes, en cours de relecture."
+  }
 ]

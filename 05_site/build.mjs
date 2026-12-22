@@ -868,10 +868,11 @@ function pagesTexte() {
       ['suite', 'Ce qui se passe ensuite', `<p>Nous vérifions la source. Si l'erreur est confirmée, la fiche est corrigée, sa date de version change et la correction est inscrite dans l'<a class="lnk" href="historique.html">historique des corrections</a>.</p>`],
     ]);
   pagePanel();
-  const hist = lireJSON(path.join(DATA, 'historique.json')) || [];
+  // La plus récente en haut (tri stable), y compris les entrées ajoutées par la mise à jour programmée (ticket 126).
+  const hist = [...(lireJSON(path.join(DATA, 'historique.json')) || [])].sort((a, b) => String(b.date).localeCompare(String(a.date)));
   pageTexte('historique.html', 'Historique des corrections', 'Historique public des versions et corrections du site Programmes 2027.', '#DDE3EE',
     'Historique des corrections <span aria-hidden="true">🗂️</span>', 'Chaque version et chaque correction du site, datée.', [
-      ['journal', 'Journal', `<ul class="plus">${hist.map((h) => `<li><strong>${dateFr(h.date)}</strong> : ${esc(h.texte)}</li>`).join('')}</ul>`],
+      ['journal', 'Journal', `<ul class="plus">${hist.map((h) => `<li><strong>${dateFr(h.date)}</strong>&nbsp;: ${esc(h.texte).replace(/ ([:;!?])/g, '&nbsp;$1')}</li>`).join('')}</ul>`],
     ]);
   pageNouveautes();
 }

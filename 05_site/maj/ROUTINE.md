@@ -39,10 +39,14 @@ aucune clé `ANTHROPIC_API_KEY`, aucun appel à l'API Claude payante.
 > 7. Écris les grandes nouveautés dans un fichier JSON, et seulement celles-ci (jamais une petite évolution de mesure) :
 >    `[{ "type": "candidat_declare" | "programme_publie" | "candidat_retire", "candidat": "<id>", "source": { "titre", "url", "date" } }]`.
 >    Une candidature `a_verifier` qui devient confirmée n'est pas une nouveauté.
-> 8. Lance depuis `05_site` :
->    `node maj/maj.mjs --nouveautes <fichier> --echecs <ids dont la vérification a échoué> --contradictions <fichier>`.
+> 8. Écris dans un second fichier JSON la liste des erreurs corrigées pendant le run (une phrase neutre par correction,
+>    par exemple « Fiche de <Prénom Nom>, thème <thème> : lien de source corrigé. »), liste vide s'il n'y en a pas.
+>    Une nouvelle mesure n'est pas une correction ; une information fausse ou datée que tu rectifies en est une.
+>    Lance depuis `05_site` :
+>    `node maj/maj.mjs --nouveautes <fichier> --echecs <ids dont la vérification a échoué> --contradictions <fichier> --corrections <fichier>`.
 >    Le script met la date du jour sur toutes les fiches vérifiées, garde l'ancienne date des fiches en échec,
->    ajoute l'entrée dans `data/nouveautes.json` (même vide) et régénère le site. Puis lance `npm test`.
+>    ajoute l'entrée dans `data/nouveautes.json` (même vide), ajoute l'entrée du run dans `data/historique.json`
+>    (page « Historique des corrections », ticket 126) et régénère le site. Puis lance `npm test`.
 > 9. Si le run ne peut pas aller au bout (quota atteint, source principale en panne, tests rouges) :
 >    ne lance pas `maj.mjs`, ne commite rien, ne pousse rien, et signale l'échec à Anne. Aucune date ne change.
 > 10. Sinon, commite, pousse la branche et ouvre une pull request en brouillon vers la branche par défaut,
