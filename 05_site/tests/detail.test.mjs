@@ -98,7 +98,7 @@ test('chaque détail contient soit « Mesure non chiffrée par le parti », soit
   }
 });
 
-test('le détail suit les données : non chiffrée sans ligne « Chiffrage annoncé », chiffrée avec la ligne puis le niveau', () => {
+test('le détail suit les données : non chiffrée sans ligne de chiffre, chiffrée avec la ligne (sans préfixe « Chiffrage annoncé ») puis le niveau', () => {
   let nbChiffrees = 0;
   let nbNonChiffrees = 0;
   for (const f of fs.readdirSync(path.join(SITE, 'data', 'mesures'))) {
@@ -111,7 +111,8 @@ test('le détail suit les données : non chiffrée sans ligne « Chiffrage annon
         if (!d) return; // candidat non publié
         if (aUnNombre(x)) {
           nbChiffrees++;
-          const c = d.texte.indexOf(`<p class="chiffre">Chiffrage annoncé : ${x.chiffrage}</p>`);
+          const c = d.texte.indexOf(`<p class="chiffre">${x.chiffrage}</p>`);
+          assert.ok(!d.texte.includes('Chiffrage annoncé'), `${cid}/${slug}/${i + 1} : ticket 124, plus de préfixe « Chiffrage annoncé »`);
           const n = d.texte.indexOf('<div class="nivbloc">');
           const p = d.texte.indexOf('<p class="t">Pourquoi ce niveau</p>');
           const s = d.texte.indexOf('Voir les sources du chiffrage</summary>');
@@ -194,7 +195,8 @@ test('page candidat : étiquette en une ligne details.niv, détail derrière le 
   assert.doesNotMatch(html, /<details class="niv" open/);
   assert.ok(decoder(html).includes(`<span class="niv-lib">${NIVEAUX.non_evaluable[0]}</span>`));
   assert.ok(decoder(html).includes(`<div class="niv-c"><p class="def">${NIVEAUX.non_evaluable[1]}</p><p class="t">Pourquoi ce niveau</p>`));
-  assert.ok(html.includes('Chiffrage annoncé : '));
+  assert.ok(html.includes('<p class="chiffre">'));
+  assert.ok(!html.includes('Chiffrage annoncé'), 'ticket 124 : plus de préfixe « Chiffrage annoncé »');
 });
 
 test('méthode : la phrase décrit le nouvel affichage', () => {

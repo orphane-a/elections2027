@@ -645,7 +645,7 @@ function carteCandidat(c, slug, col2 = false) {
 <button type="button" class="mbtn" aria-expanded="false" aria-controls="${id}">${PLUS}<span class="mt">${esc(x.texte)}</span></button>
 <div class="mdet" id="${id}">
 ${sub ? `<p><span class="tag">${esc(sub)}</span></p>` : ''}
-${x.chiffrage && /\d/.test(x.chiffrage) ? `<p class="chiffre">Chiffrage annoncé : ${esc(x.chiffrage)}</p>` : ''}${etiquette(x, c.id, slug)}
+${x.chiffrage && /\d/.test(x.chiffrage) ? `<p class="chiffre">${esc(x.chiffrage)}</p>` : ''}${etiquette(x, c.id, slug)}
 <p class="msource">Source : <a class="lnk" href="${url(s.url)}"${ext}>${esc(s.titre)}${ICONE_EXT}</a>${NOUVEL_ONGLET}${dates ? `<span class="mdates">${dates}</span>` : ''}</p>
 </div></li>`;
   }).join('\n');
@@ -793,7 +793,7 @@ function pageCandidats() {
         const s = x.source || {};
         const quand = s.date ? `, publiée le ${dateFr(s.date)}` : s.consulte ? `, consultée le ${dateFr(s.consulte)}` : '';
         return `<li class="mes"><p class="mt">${esc(x.texte)}</p>
-${x.chiffrage && /\d/.test(x.chiffrage) ? `<p class="chiffre">Chiffrage annoncé : ${esc(x.chiffrage)}</p>\n` : ''}${etiquetteDiscrete(x, c.id, t.slug)}
+${x.chiffrage && /\d/.test(x.chiffrage) ? `<p class="chiffre">${esc(x.chiffrage)}</p>\n` : ''}${etiquetteDiscrete(x, c.id, t.slug)}
 <p class="msrc">Source : <a class="lnk" href="${url(s.url)}"${ext}>${esc(s.titre || 'Source')}</a>${NOUVEL_ONGLET}${quand}</p></li>`;
       }).join('\n');
       return `<section class="tb" id="theme-${t.slug}" aria-labelledby="h-${t.slug}">
@@ -871,10 +871,11 @@ function pagesTexte() {
       ['suite', 'Ce qui se passe ensuite', `<p>Nous vérifions la source. Si l'erreur est confirmée, la fiche est corrigée, sa date de version change et la correction est inscrite dans l'<a class="lnk" href="historique.html">historique des corrections</a>.</p>`],
     ]);
   pagePanel();
-  const hist = lireJSON(path.join(DATA, 'historique.json')) || [];
+  // La plus récente en haut (tri stable), y compris les entrées ajoutées par la mise à jour programmée (ticket 126).
+  const hist = [...(lireJSON(path.join(DATA, 'historique.json')) || [])].sort((a, b) => String(b.date).localeCompare(String(a.date)));
   pageTexte('historique.html', 'Historique des corrections', 'Historique public des versions et corrections du site Programmes 2027.', '#DDE3EE',
     'Historique des corrections <span aria-hidden="true">🗂️</span>', 'Chaque version et chaque correction du site, datée.', [
-      ['journal', 'Journal', `<ul class="plus">${hist.map((h) => `<li><strong>${dateFr(h.date)}</strong> : ${esc(h.texte)}</li>`).join('')}</ul>`],
+      ['journal', 'Journal', `<ul class="plus">${hist.map((h) => `<li><strong>${dateFr(h.date)}</strong>&nbsp;: ${esc(h.texte).replace(/ ([:;!?])/g, '&nbsp;$1')}</li>`).join('')}</ul>`],
     ]);
   pageNouveautes();
 }
