@@ -15,5 +15,5 @@ Fichier généré par 05_site/build.mjs.
    Chiffrage : Mesure non chiffrée par le parti
    Source : Sud Radio, interview de Nicolas Dupont-Aignan, 2026-09-20, https://www.sudradio.fr/linvite-politique/nicolas-dupont-aignan-la-position-du-rn-est-incomprehensible (consulté le 2026-11-09)
 3. Rendre le pouvoir monétaire à une Banque de France autonome, qui pourra prêter directement à l'État à taux zéro.
-   Chiffrage : Économie annoncée : 10 milliards d'euros d'intérêts par an au bout de 5 ans selon le candidat
+   Chiffrage : Économie annoncée : 10 Md€ d'intérêts par an au bout de 5 ans
    Source : Debout la France, livret Économie « Produire en France et récompenser le travail », mesure 29, 2026-11-12, https://www.dupontaignan.fr/wp-content/uploads/2026/11/Economie-2026_11-12_Livret.pdf (consulté le 2026-12-03)

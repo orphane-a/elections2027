@@ -15,5 +15,5 @@ Fichier généré par 05_site/build.mjs.
    Chiffrage : Mesure non chiffrée par le parti
    Source : LCP, Natacha Polony annonce sa candidature (entretien sur France Inter), 2026-10-14, https://lcp.fr/actualites/natacha-polony-annonce-sa-candidature-a-l-election-presidentielle-443808 (consulté le 2026-11-09)
 3. Créer un million d'emplois industriels d'ici 2040 grâce à un fonds souverain alimenté en partie par l'épargne des Français.
-   Chiffrage : Fonds d'au moins 400 Md€, soit 27 Md€ injectés par an pendant 15 ans.
+   Chiffrage : Coût annoncé : au moins 400 Md€ pour le fonds, soit 27 Md€ injectés par an pendant 15 ans
    Source : Natacha Polony 2027, « Le projet : les 15 mesures », mesure 2, s.d., https://www.npolony.fr/projet/mesures (consulté le 2026-12-11)

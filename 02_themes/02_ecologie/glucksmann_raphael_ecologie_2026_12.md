@@ -15,5 +15,5 @@ Fichier généré par 05_site/build.mjs.
    Chiffrage : Mesure non chiffrée par le parti
    Source : LCP, dernier débat de la primaire socialiste sur BFMTV, 2026-10-04, https://lcp.fr/actualites/glucksmann-face-a-royal-divisions-sur-lfi-lycees-ce-qu-il-faut-retenir-du-dernier-debat (consulté le 2026-11-09)
 3. Investir 200 milliards d'euros d'argent public sur cinq ans pour sortir des énergies fossiles.
-   Chiffrage : 200 milliards d'euros sur cinq ans, dont 50 milliards par une contribution exceptionnelle sur les plus hauts patrimoines
+   Chiffrage : Coût annoncé : 200 Md€ sur cinq ans, dont 50 Md€ par une contribution exceptionnelle sur les plus hauts patrimoines
    Source : Révolution écologique : les premiers 100 jours (livret de campagne, première partie), 2026-11-09, https://glucks2027.fr/wp-content/uploads/2026/11/livret_100_jours_revolution_ecologique_accessible.pdf (consulté le 2026-11-20)

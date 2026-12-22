@@ -82,7 +82,7 @@ Non communiqué.
 ## Raphaël Glucksmann (Place publique)
 
 1. Il propose de faire adopter la proposition de loi intégrale transpartisane contre les violences sexistes et sexuelles faites aux femmes et aux enfants. (Mesure non chiffrée par le parti) Source : LCP, meeting de lancement de campagne à Aubervilliers, 2026-06-14, https://lcp.fr/actualites/gagner-en-2027-raphael-glucksmann-lance-sa-campagne-et-veut-ramener-la-gauche-au-pouvoir (consulté le 2026-11-09)
-2. Consacrer 1 milliard d'euros à la sécurité civile dès juin 2027 contre les canicules et les incendies, avec un fonds d'indemnisation des sinistrés. (1 milliard d'euros dès juin 2027) Source : Révolution écologique : les premiers 100 jours (livret de campagne, première partie), 2026-11-09, https://glucks2027.fr/wp-content/uploads/2026/11/livret_100_jours_revolution_ecologique_accessible.pdf (consulté le 2026-11-20)
+2. Consacrer 1 milliard d'euros à la sécurité civile dès juin 2027 contre les canicules et les incendies, avec un fonds d'indemnisation des sinistrés. (Coût annoncé : 1 Md€ dès juin 2027) Source : Révolution écologique : les premiers 100 jours (livret de campagne, première partie), 2026-11-09, https://glucks2027.fr/wp-content/uploads/2026/11/livret_100_jours_revolution_ecologique_accessible.pdf (consulté le 2026-11-20)
 
 ## Anasse Kazib (Révolution permanente)
 
@@ -182,7 +182,7 @@ Non communiqué.
 
 ## Fabien Roussel (Parti communiste français)
 
-1. Créer 60 000 postes de policiers, gendarmes et douaniers de proximité, notamment contre le narcotrafic. (Coût annoncé : 1 Md€ pour l'ensemble du plan sécurité.) Source : franceinfo, Fabien Roussel propose la mise en place de 60 000 « policiers, gendarmes et douaniers » de proximité (opération « Nos services publics »), 2026-11-12, https://www.franceinfo.fr/elections/presidentielle/presidentielle-fabien-roussel-propose-la-mise-en-place-de-60-000-policiers-gendarmes-et-douaniers-de-proximite_8279156.html (consulté le 2026-11-26)
+1. Créer 60 000 postes de policiers, gendarmes et douaniers de proximité, notamment contre le narcotrafic. (Coût annoncé : 1 Md€ pour l'ensemble du plan sécurité) Source : franceinfo, Fabien Roussel propose la mise en place de 60 000 « policiers, gendarmes et douaniers » de proximité (opération « Nos services publics »), 2026-11-12, https://www.franceinfo.fr/elections/presidentielle/presidentielle-fabien-roussel-propose-la-mise-en-place-de-60-000-policiers-gendarmes-et-douaniers-de-proximite_8279156.html (consulté le 2026-11-26)
 
 ## François Ruffin (Debout !)
 

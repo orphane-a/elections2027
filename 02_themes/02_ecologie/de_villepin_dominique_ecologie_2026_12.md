@@ -15,5 +15,5 @@ Fichier généré par 05_site/build.mjs.
    Chiffrage : Mesure non chiffrée par le parti
    Source : Réussir à nouveau, programme de Dominique de Villepin, chapitre 22, proposition 221, s.d., https://parti-humaniste.fr/programme/reussir-a-nouveau/chapitre-22.html (consulté le 2026-11-20)
 3. Créer une stratégie nationale de transformation agricole, avec des moyens supplémentaires chaque année.
-   Chiffrage : 1,5 milliard d'euros supplémentaires par an
+   Chiffrage : Coût annoncé : 1,5 Md€ supplémentaires par an
    Source : Réussir à nouveau, programme de Dominique de Villepin, chapitre 22, proposition 222, s.d., https://parti-humaniste.fr/programme/reussir-a-nouveau/chapitre-22.html (consulté le 2026-11-20)

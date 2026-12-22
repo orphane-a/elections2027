@@ -268,3 +268,17 @@ export function lireSousThemes(site) {
   const lireDos = (d) => fs.readdirSync(path.join(site, 'data', d)).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(fs.readFileSync(path.join(site, 'data', d, f), 'utf8')));
   return { themes: Object.fromEntries(lireDos('themes').map((t) => [t.slug, t])), mesures: lireDos('mesures') };
 }
+
+// ---------- Ligne de chiffre (ticket 127) ----------
+// Même forme pour tous les candidats : un des trois libellés, le montant en Md€ ou M€, sans point final ni « selon le candidat ».
+// Un chiffrage sans aucun nombre n'est pas affiché comme un chiffre : il n'est pas contrôlé.
+const FORME_CHIFFRAGE = /^(Coût annoncé|Économie annoncée|Recette annoncée) : (environ |au moins )?\d[\d\s]*(,\d+)? (Md€|M€)(?![\p{L}\d])/u;
+const HORS_FORME = /[.\s]$|milliard|million|selon le (candidat|parti)/i;
+export function problemesChiffrage(mesures, noms = {}) {
+  const pb = [];
+  for (const m of mesures) for (const [slug, liste] of Object.entries(m?.themes || {})) for (const { chiffrage: c } of liste || []) {
+    if (!c || !/\d/.test(c) || (FORME_CHIFFRAGE.test(c) && !HORS_FORME.test(c))) continue;
+    pb.push(`chiffrage hors format : ${m.id} / ${noms[slug] || slug}, « ${c} » (attendu : « Coût annoncé », « Économie annoncée » ou « Recette annoncée », deux points, montant en Md€ ou M€, sans point final)`);
+  }
+  return pb;
+}
