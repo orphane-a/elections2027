@@ -62,7 +62,7 @@ footer.pied .liens a{display:inline-flex;align-items:center;min-height:44px}
 .tete-themes h2{margin:0;font-weight:600;font-size:26px}
 .tuiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:10px}
 @media (max-width:520px){
-  .tuiles{grid-template-columns:1fr 1fr;gap:8px}
+  .tuiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .tuile{min-height:84px;padding:10px 12px;gap:6px}
   .tuile .emo{width:30px;height:30px;font-size:17px}
   .hero{margin-top:10px;padding:18px}
@@ -83,6 +83,13 @@ footer.pied .liens a{display:inline-flex;align-items:center;min-height:44px}
   .tuile.seule{flex-direction:row;align-items:center;justify-content:flex-start;min-height:64px;gap:10px}
   .tuile.seule :is(h2,h3){font-size:15px}
   .tuile.seule .emo{width:30px;height:30px;font-size:17px}
+}
+/* Petits téléphones (ticket 128) : les mots longs (« international », « Immigration ») doivent tenir dans la tuile */
+@media (max-width:374px){
+  .tuile.seule{padding:10px 8px;gap:8px}
+}
+@media (max-width:350px){
+  .tuile.seule{flex-direction:column;align-items:flex-start;gap:6px}
 }
 .etat{display:flex;align-items:center;gap:8px;margin-top:auto;font-size:14px;color:var(--doux)}
 .pt{display:inline-block;flex:none;width:12px;height:12px;border-radius:50%}
