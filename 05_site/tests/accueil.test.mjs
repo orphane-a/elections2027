@@ -78,3 +78,21 @@ test('page « Tous les thèmes » : plus de phrase « Point plein… Point point
   assert.equal(themes.includes('Point plein'), false);
   assert.match(themes, /<div class="tuiles" style="[^"]*margin-bottom:40px">/);
 });
+
+// Ticket 128 : à 320 px de large, la grille des thèmes dépassait de 15 px à droite.
+// Une colonne « 1fr » ne descend jamais sous la largeur de son mot le plus long : il faut minmax(0,1fr).
+for (const dossier of ['src', 'public']) {
+  test(`petit téléphone (${dossier}) : la grille des thèmes ne peut pas dépasser l'écran (ticket 128)`, () => {
+    const css = fs.readFileSync(path.join(SITE, dossier, 'style.css'), 'utf8');
+    const colonnes = [...css.matchAll(/\.tuiles\{[^}]*grid-template-columns:([^;}]+)/g)].map((m) => m[1]);
+    assert.deepEqual(colonnes, ['repeat(auto-fill,minmax(min(100%,190px),1fr))', 'repeat(2,minmax(0,1fr))']);
+  });
+
+  test(`petit téléphone (${dossier}) : l'icône passe au-dessus du nom pour laisser la place aux mots longs (ticket 128)`, () => {
+    const css = fs.readFileSync(path.join(SITE, dossier, 'style.css'), 'utf8');
+    const base = css.indexOf('.tuile.seule{flex-direction:row');
+    const etroit = css.search(/@media \(max-width:350px\)\{\s*\.tuile\.seule\{flex-direction:column/);
+    assert.ok(base > 0);
+    assert.ok(etroit > base, 'la règle des écrans étroits doit venir après la règle générale du téléphone');
+  });
+}

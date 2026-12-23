@@ -864,7 +864,7 @@ function pagesTexte() {
   pageTexte('signaler.html', 'Signaler une erreur', "Signaler une erreur sur le site Programmes 2027.", '#FFE6BF',
     'Signaler une erreur <span aria-hidden="true">✍️</span>', 'Une information fausse, datée ou mal présentée ? Dites-le nous : réponse sous 72 heures, correction publique si l\'erreur est confirmée.', [
       ['quoi', 'Ce qu\'il faut nous indiquer', `<ol><li>La page concernée (copiez son lien).</li><li>L'information qui pose problème.</li><li>La source qui montre l'erreur (lien et date).</li></ol><p>Les équipes de campagne peuvent aussi nous signaler une erreur factuelle sur leur candidat.</p>`],
-      ['comment', 'Comment nous écrire', `<p class="small">[Adresse de contact ou formulaire : à brancher avant la mise en ligne publique.]</p>`],
+      ['comment', 'Comment nous écrire', `<p>Écrivez-nous à <a class="lnk mail" href="mailto:contact@demandez-le-programme.fr">contact@demandez-le-programme.fr</a>.</p>`],
       ['suite', 'Ce qui se passe ensuite', `<p>Nous vérifions la source. Si l'erreur est confirmée, la fiche est corrigée, sa date de version change et la correction est inscrite dans l'<a class="lnk" href="historique.html">historique des corrections</a>.</p>`],
     ]);
   pagePanel();
