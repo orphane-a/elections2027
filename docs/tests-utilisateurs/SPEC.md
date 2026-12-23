@@ -130,6 +130,9 @@ Questions d’entretien :
 - Avec vos mots, à quoi sert ce site ?
 - De 0 à 10, recommanderiez vous ce site à un proche ?
 - Si vous aviez une baguette magique, que changeriez vous en premier ?
+
+> Modifié le 23 décembre 2026 (ticket 129) : un écran intermédiaire « Encore un instant » s'affiche entre la dernière question du scénario (répondue ou passée) et la première question finale, pour les 3 scénarios et aussi après « Je n'y arrive pas ». Il remercie le testeur et lui demande s'il veut bien donner son avis sur le site en général. « Oui, je continue » ouvre les questions finales. « Non, je m'arrête là » termine normalement le test (session terminée, scénario compté comme joué), sans confirmation ; les questions finales seront de nouveau proposées après un autre scénario. « Revenir à la question précédente » ramène à la dernière question du scénario, dont le bouton devient « Terminer cette partie ». Le choix est enregistré avec un événement `step`, libellé `avis_general_accepte` ou `avis_general_refuse`, présent dans l'export. Quitter depuis cet écran enregistre l'étape d'abandon « avis général proposé ». Un navigateur qui a déjà répondu aux questions finales ne voit pas cet écran.
+
 ## 📡 Parcours capturé
 Le suivi enregistre uniquement ce que fait le testeur sur le site pendant une session de test, jamais avant son accord, et jamais le contenu des champs de saisie du site. 🔒
 Événement
