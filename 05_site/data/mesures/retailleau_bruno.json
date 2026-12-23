@@ -67,19 +67,19 @@
       {
         "texte": "Il propose de baisser les charges sur le travail dès la première heure, financé par une allocation sociale unique plafonnée à 70 % du Smic.",
         "sous_theme": "Entreprises et industrie",
-        "chiffrage": "Coût annoncé : 30 Md€, financé par l'allocation sociale unique plafonnée à 70 % du Smic.",
+        "chiffrage": "Coût annoncé : 30 Md€, financé par l'allocation sociale unique plafonnée à 70 % du Smic",
         "source": { "titre": "Public Sénat, conférence de presse de Bruno Retailleau au siège de LR", "url": "https://www.publicsenat.fr/actualites/politique/essence-energie-logement-travail-bruno-retailleau-promet-daugmenter-le-pouvoir-dachat-des-francais-sans-un-euro-de-dette-en-plus", "date": "2026-09-15", "type": "presse", "consulte": "2026-11-09" }
       },
       {
         "texte": "Il propose d'aligner les règles de l'assurance chômage sur « les standards européens ».",
         "sous_theme": "Emploi et chômage",
-        "chiffrage": "Économie annoncée : 30 Md€ sur le quinquennat.",
+        "chiffrage": "Économie annoncée : 30 Md€ sur le quinquennat",
         "source": { "titre": "Public Sénat, plan d'économies de près de 200 milliards d'euros", "url": "https://www.publicsenat.fr/actualites/economie/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu", "date": "2026-10-12", "type": "presse", "consulte": "2026-11-09" }
       },
       {
         "texte": "Il propose une décote pour les départs entre 63 et 65 ans, une part de capitalisation et la fin des derniers régimes spéciaux.",
         "sous_theme": "Retraites",
-        "chiffrage": "Amélioration annoncée des comptes des retraites : environ 42 Md€, dont 12 Md€ liés à la décote.",
+        "chiffrage": "Économie annoncée : environ 42 Md€ pour les comptes des retraites, dont 12 Md€ liés à la décote",
         "source": { "titre": "Public Sénat, plan d'économies de près de 200 milliards d'euros", "url": "https://www.publicsenat.fr/actualites/economie/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu", "date": "2026-10-12", "type": "presse", "consulte": "2026-11-09" }
       }
     ],
@@ -87,7 +87,7 @@
       {
         "texte": "Il propose un jour de carence obligatoire dans le privé et des réexamens périodiques des arrêts maladie.",
         "sous_theme": "Assurance maladie et médicaments",
-        "chiffrage": "Économie annoncée : 4 Md€.",
+        "chiffrage": "Économie annoncée : 4 Md€",
         "source": { "titre": "Public Sénat, plan d'économies de près de 200 milliards d'euros", "url": "https://www.publicsenat.fr/actualites/economie/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu", "date": "2026-10-12", "type": "presse", "consulte": "2026-11-09" }
       },
       {
@@ -159,7 +159,7 @@
       {
         "texte": "Il propose d'exiger cinq ans de séjour et de travail pour les prestations non contributives, et d'examiner l'asile hors des frontières.",
         "sous_theme": "Intégration et droits",
-        "chiffrage": "Économie annoncée : 4,5 Md€, sous réserve d'une révision constitutionnelle par référendum.",
+        "chiffrage": "Économie annoncée : 4,5 Md€, sous réserve d'une révision constitutionnelle par référendum",
         "source": { "titre": "Public Sénat, plan d'économies de près de 200 milliards d'euros", "url": "https://www.publicsenat.fr/actualites/economie/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu", "date": "2026-10-12", "type": "presse", "consulte": "2026-11-09" }
       }
     ],

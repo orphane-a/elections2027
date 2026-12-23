@@ -15,7 +15,7 @@ Non communiqué.
 ## Gabriel Attal (Renaissance)
 
 1. Ramener la part des énergies fossiles de près de 60 % à 30 % en 2035, grâce à 14 réacteurs EPR et aux renouvelables. (Mesure non chiffrée par le parti) Source : attalpresident.fr, Réduire notre dépendance énergétique (plan Messmer II), s.d., https://attalpresident.fr/programme/mesures/plan-messmer-2 (consulté le 2026-11-09)
-2. Réparer en priorité les 500 réseaux d'eau les plus dégradés pour économiser 1 000 milliards de litres par an d'ici 2035. (Redéploiement de 600 M€ de crédits existants et prêts de long terme de la Banque des Territoires, sans impôt nouveau) Source : attalpresident.fr, Réparer les cinq cents réseaux d'eau les plus vétustes, s.d., https://attalpresident.fr/programme/mesures/reparer-cinq-cents-reseaux-eau (consulté le 2026-11-09)
+2. Réparer en priorité les 500 réseaux d'eau les plus dégradés pour économiser 1 000 milliards de litres par an d'ici 2035. (Coût annoncé : 600 M€ de crédits existants redéployés, plus des prêts de long terme de la Banque des Territoires, sans impôt nouveau) Source : attalpresident.fr, Réparer les cinq cents réseaux d'eau les plus vétustes, s.d., https://attalpresident.fr/programme/mesures/reparer-cinq-cents-reseaux-eau (consulté le 2026-11-09)
 3. Dépister automatiquement les polluants éternels (PFAS, substances chimiques très persistantes) dans les captages d'eau potable. (Mesure non chiffrée par le parti) Source : attalpresident.fr, Mes chantiers capitaux (mesure n° 22), s.d., https://attalpresident.fr/programme (consulté le 2026-11-09)
 
 ## Delphine Batho (Génération écologie)
@@ -62,11 +62,11 @@ Non communiqué.
 
 1. Réduire de moitié l'usage des produits phytosanitaires d'ici 2030 et restaurer haies et mares. (Mesure non chiffrée par le parti) Source : Réussir à nouveau, programme de Dominique de Villepin, chapitre 22, proposition 219, s.d., https://parti-humaniste.fr/programme/reussir-a-nouveau/chapitre-22.html (consulté le 2026-11-20)
 2. Appliquer l'objectif « zéro artificialisation nette » des sols, avec une mise en œuvre solidaire. (Mesure non chiffrée par le parti) Source : Réussir à nouveau, programme de Dominique de Villepin, chapitre 22, proposition 221, s.d., https://parti-humaniste.fr/programme/reussir-a-nouveau/chapitre-22.html (consulté le 2026-11-20)
-3. Créer une stratégie nationale de transformation agricole, avec des moyens supplémentaires chaque année. (1,5 milliard d'euros supplémentaires par an) Source : Réussir à nouveau, programme de Dominique de Villepin, chapitre 22, proposition 222, s.d., https://parti-humaniste.fr/programme/reussir-a-nouveau/chapitre-22.html (consulté le 2026-11-20)
+3. Créer une stratégie nationale de transformation agricole, avec des moyens supplémentaires chaque année. (Coût annoncé : 1,5 Md€ supplémentaires par an) Source : Réussir à nouveau, programme de Dominique de Villepin, chapitre 22, proposition 222, s.d., https://parti-humaniste.fr/programme/reussir-a-nouveau/chapitre-22.html (consulté le 2026-11-20)
 
 ## Nicolas Dupont-Aignan (Debout la France)
 
-1. Supprimer les aides de l'État aux éoliennes et aux panneaux solaires en annulant le décret de programmation de l'énergie (PPE3). (Économie annoncée : 10 milliards d'euros selon le candidat) Source : Debout la France, livret Économie « Produire en France et récompenser le travail », mesure 25, 2026-11-12, https://www.dupontaignan.fr/wp-content/uploads/2026/11/Economie-2026_11-12_Livret.pdf (consulté le 2026-12-03)
+1. Supprimer les aides de l'État aux éoliennes et aux panneaux solaires en annulant le décret de programmation de l'énergie (PPE3). (Économie annoncée : 10 Md€) Source : Debout la France, livret Économie « Produire en France et récompenser le travail », mesure 25, 2026-11-12, https://www.dupontaignan.fr/wp-content/uploads/2026/11/Economie-2026_11-12_Livret.pdf (consulté le 2026-12-03)
 2. Accélérer la construction des réacteurs nucléaires EPR2 et des petits réacteurs modulaires pour remplacer les centrales en fin de vie. (Mesure non chiffrée par le parti) Source : Debout la France, livret Économie « Produire en France et récompenser le travail », mesure 30, 2026-11-12, https://www.dupontaignan.fr/wp-content/uploads/2026/11/Economie-2026_11-12_Livret.pdf (consulté le 2026-12-03)
 3. Supprimer les zones à faibles émissions (ZFE, zones urbaines interdites aux véhicules les plus polluants). (Mesure non chiffrée par le parti) Source : Debout la France, livret Économie « Produire en France et récompenser le travail », mesure 2, 2026-11-12, https://www.dupontaignan.fr/wp-content/uploads/2026/11/Economie-2026_11-12_Livret.pdf (consulté le 2026-12-03)
 
@@ -86,7 +86,7 @@ Non communiqué.
 
 1. Il propose de permettre aux ménages modestes d'accéder à une voiture électrique pour un loyer de 100 euros par mois. (Mesure non chiffrée par le parti) Source : LCP, meeting de lancement de campagne à Aubervilliers, 2026-06-14, https://lcp.fr/actualites/gagner-en-2027-raphael-glucksmann-lance-sa-campagne-et-veut-ramener-la-gauche-au-pouvoir (consulté le 2026-11-09)
 2. Il propose de conserver le nucléaire tout en développant les énergies renouvelables. (Mesure non chiffrée par le parti) Source : LCP, dernier débat de la primaire socialiste sur BFMTV, 2026-10-04, https://lcp.fr/actualites/glucksmann-face-a-royal-divisions-sur-lfi-lycees-ce-qu-il-faut-retenir-du-dernier-debat (consulté le 2026-11-09)
-3. Investir 200 milliards d'euros d'argent public sur cinq ans pour sortir des énergies fossiles. (200 milliards d'euros sur cinq ans, dont 50 milliards par une contribution exceptionnelle sur les plus hauts patrimoines) Source : Révolution écologique : les premiers 100 jours (livret de campagne, première partie), 2026-11-09, https://glucks2027.fr/wp-content/uploads/2026/11/livret_100_jours_revolution_ecologique_accessible.pdf (consulté le 2026-11-20)
+3. Investir 200 milliards d'euros d'argent public sur cinq ans pour sortir des énergies fossiles. (Coût annoncé : 200 Md€ sur cinq ans, dont 50 Md€ par une contribution exceptionnelle sur les plus hauts patrimoines) Source : Révolution écologique : les premiers 100 jours (livret de campagne, première partie), 2026-11-09, https://glucks2027.fr/wp-content/uploads/2026/11/livret_100_jours_revolution_ecologique_accessible.pdf (consulté le 2026-11-20)
 
 ## Anasse Kazib (Révolution permanente)
 
@@ -154,7 +154,7 @@ Non communiqué.
 
 ## Édouard Philippe (Horizons)
 
-1. Créer un fonds unique d'adaptation au changement climatique de 2 milliards d'euros par an. (2 Md€ par an, par fusion du fonds Barnier et du Fonds vert) Source : Avec Édouard 2027, Pour une France plus conquérante, s.d., https://www.edouardphilippe.fr/priorites/pour-une-france-plus-conquerante (consulté le 2026-11-09)
+1. Créer un fonds unique d'adaptation au changement climatique de 2 milliards d'euros par an. (Coût annoncé : 2 Md€ par an, par fusion du fonds Barnier et du Fonds vert) Source : Avec Édouard 2027, Pour une France plus conquérante, s.d., https://www.edouardphilippe.fr/priorites/pour-une-france-plus-conquerante (consulté le 2026-11-09)
 2. Lancer 8 réacteurs nucléaires EPR en plus des 6 déjà prévus. (Mesure non chiffrée par le parti) Source : Avec Édouard 2027, Pour une France plus conquérante, s.d., https://www.edouardphilippe.fr/priorites/pour-une-france-plus-conquerante (consulté le 2026-11-09)
 3. Instaurer un prix du carbone aux frontières de l'Union européenne. (Mesure non chiffrée par le parti) Source : Avec Édouard 2027, Pour une France plus conquérante, s.d., https://www.edouardphilippe.fr/priorites/pour-une-france-plus-conquerante (consulté le 2026-11-09)
 
@@ -198,7 +198,7 @@ Non communiqué.
 
 ## Marine Tondelier (Les Écologistes)
 
-1. Doter le Plan national d'adaptation au changement climatique de 7 milliards d'euros par an d'ici 2032. (Montant annoncé : 7 Md€ par an d'ici 2032) Source : Programme des Écologistes (juillet 2026), chapitre 4 « Adapter la France à +4° », 2026-07-01, https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf (consulté le 2026-11-09)
+1. Doter le Plan national d'adaptation au changement climatique de 7 milliards d'euros par an d'ici 2032. (Coût annoncé : 7 Md€ par an d'ici 2032) Source : Programme des Écologistes (juillet 2026), chapitre 4 « Adapter la France à +4° », 2026-07-01, https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf (consulté le 2026-11-09)
 2. Porter les énergies renouvelables à 44 % de la consommation d'électricité en 2030, dans une loi de programmation énergie-climat. (Mesure non chiffrée par le parti) Source : Programme des Écologistes (juillet 2026), chapitre 1 « Gagner la bataille du climat », 2026-07-01, https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf (consulté le 2026-11-09)
 3. Décréter un moratoire sur tous les projets de mégabassines (grandes réserves d'eau pour l'irrigation). (Mesure non chiffrée par le parti) Source : Programme des Écologistes (juillet 2026), partie I « Garantir un monde habitable », 2026-07-01, https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf (consulté le 2026-11-09)
 

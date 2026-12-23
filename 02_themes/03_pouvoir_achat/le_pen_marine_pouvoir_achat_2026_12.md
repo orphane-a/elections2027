@@ -9,7 +9,7 @@ Fichier généré par 05_site/build.mjs.
 ## Mesures clefs
 
 1. Baisser la TVA sur l'essence, le gazole, l'électricité et le gaz de 20 % à 5,5 %.
-   Chiffrage : Coût annoncé par le RN : 12 Md€, financé par la fin d'aides aux étrangers et la baisse de la contribution à l'UE.
+   Chiffrage : Coût annoncé : 12 Md€, financé par la fin d'aides aux étrangers et la baisse de la contribution à l'UE
    Source : Orange Actualités (6Medias), Carburants : la baisse de la TVA réclamée par Marine Le Pen, 2026-09-21, https://actu.orange.fr/question-du-jour-2026-09-21-CNT000002s0few.html (consulté le 2026-11-09)
 2. Exonérer d'impôt sur le revenu les moins de 30 ans, jusqu'à quatre fois le Smic.
    Chiffrage : Mesure non chiffrée par le parti

@@ -67,7 +67,7 @@ Non communiqué.
 
 1. Il propose que la France sorte de l'Union européenne. (Mesure non chiffrée par le parti) Source : Sud Radio, interview de Nicolas Dupont-Aignan, 2026-09-20, https://www.sudradio.fr/linvite-politique/nicolas-dupont-aignan-la-position-du-rn-est-incomprehensible (consulté le 2026-11-09)
 2. Il propose une paix en Ukraine, avec une Ukraine neutre, hors de l'OTAN et de l'Union européenne. (Mesure non chiffrée par le parti) Source : Sud Radio, interview de Nicolas Dupont-Aignan, 2026-09-20, https://www.sudradio.fr/linvite-politique/nicolas-dupont-aignan-la-position-du-rn-est-incomprehensible (consulté le 2026-11-09)
-3. Rendre le pouvoir monétaire à une Banque de France autonome, qui pourra prêter directement à l'État à taux zéro. (Économie annoncée : 10 milliards d'euros d'intérêts par an au bout de 5 ans selon le candidat) Source : Debout la France, livret Économie « Produire en France et récompenser le travail », mesure 29, 2026-11-12, https://www.dupontaignan.fr/wp-content/uploads/2026/11/Economie-2026_11-12_Livret.pdf (consulté le 2026-12-03)
+3. Rendre le pouvoir monétaire à une Banque de France autonome, qui pourra prêter directement à l'État à taux zéro. (Économie annoncée : 10 Md€ d'intérêts par an au bout de 5 ans) Source : Debout la France, livret Économie « Produire en France et récompenser le travail », mesure 29, 2026-11-12, https://www.dupontaignan.fr/wp-content/uploads/2026/11/Economie-2026_11-12_Livret.pdf (consulté le 2026-12-03)
 
 ## Sylvain Durif (Elvita)
 
@@ -156,7 +156,7 @@ Non communiqué.
 
 ## Florian Philippot (Les Patriotes)
 
-1. Il propose que la France sorte de l'Union européenne (Frexit) en activant l'article 50 du traité sur l'Union européenne. (Gain annoncé par le parti : environ 15 Md€ par an de contribution nette à l'UE, jusqu'à 20 Md€ après 2028.) Source : Les Patriotes, projet patriote édition 2026-2027, pages 27 et 29, s.d., https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf (consulté le 2026-11-09)
+1. Il propose que la France sorte de l'Union européenne (Frexit) en activant l'article 50 du traité sur l'Union européenne. (Économie annoncée : environ 15 Md€ par an de contribution nette à l'UE, jusqu'à 20 Md€ après 2028) Source : Les Patriotes, projet patriote édition 2026-2027, pages 27 et 29, s.d., https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf (consulté le 2026-11-09)
 2. Il propose de sortir de l'euro et de revenir au franc, avec au départ 1 nouveau franc pour 1 euro. (Mesure non chiffrée par le parti) Source : Les Patriotes, projet patriote édition 2026-2027, pages 14 et 28, s.d., https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf (consulté le 2026-11-09)
 3. Il propose que la France quitte l'OTAN. (Mesure non chiffrée par le parti) Source : Les Patriotes, projet patriote édition 2026-2027, page 17, s.d., https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf (consulté le 2026-11-09)
 

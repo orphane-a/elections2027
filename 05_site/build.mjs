@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
-import { lireJournal, phrase, finPhrase, problemesSousThemes } from './maj/lib.mjs';
+import { lireJournal, phrase, finPhrase, problemesSousThemes, problemesChiffrage } from './maj/lib.mjs';
 // Mélange de Fisher Yates, le même que celui du navigateur (ticket 109)
 const { melanger } = createRequire(import.meta.url)('./src/app.js');
 
@@ -1005,6 +1005,7 @@ function controles() {
   const nbHors = pbSous.filter((p) => p.startsWith('sous thème ')).length;
   console.log(`🗂️  Sous thèmes : ${nbMesures - nbHors} mesures rangées, ${nbHors} hors liste`);
   pb.push(...pbSous);
+  pb.push(...problemesChiffrage(Object.values(mesures), NOMS_THEMES)); // même forme de chiffre pour tous (ticket 127)
   for (const t of Object.values(themesData)) {
     if (t.faits?.length < 3 || t.faits?.length > 5) pb.push(`${t.slug} : ${t.faits?.length} faits (attendu 3 à 5)`);
     t.faits?.forEach((f) => { if (!/^https?:/.test(f.source?.url || '')) pb.push(`${t.slug} : fait sans URL`); });

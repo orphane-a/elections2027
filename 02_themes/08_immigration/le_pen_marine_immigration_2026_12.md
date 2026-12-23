@@ -15,5 +15,5 @@ Fichier généré par 05_site/build.mjs.
    Chiffrage : Mesure non chiffrée par le parti
    Source : Sud Radio (AFP), Le Pen à Hénin-Beaumont pour reprendre le fil d'une campagne à deux visages, 2026-09-13, https://www.sudradio.fr/societe/le-pen-a-henin-beaumont-pour-reprendre-le-fil-dune-campagne-a-deux-visages (consulté le 2026-11-09)
 3. Réduire les dépenses publiques liées à l'immigration.
-   Chiffrage : Économie annoncée : 15 Md€ en 2027 et 29 Md€ en année pleine.
+   Chiffrage : Économie annoncée : 15 Md€ en 2027 et 29 Md€ en année pleine
    Source : Public Sénat, 140 milliards d'euros d'économies d'ici 2032 : l'effort proposé par Marine Le Pen, 2026-10-06, https://www.publicsenat.fr/actualites/politique/140-milliards-deuros-deconomies-dici-2032-leffort-radical-propose-par-marine-le-pen-pour-redresser-les-f (consulté le 2026-11-09)
