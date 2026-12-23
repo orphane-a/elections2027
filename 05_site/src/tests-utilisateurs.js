@@ -309,12 +309,11 @@
     return { chargement: 'chargement', consigne: 'consigne', bloque: 'je n\'y arrive pas', tache: 'tache ' + ((etat.tache || 0) + 1), questions: 'question ' + ((etat.question || 0) + 1), avis: 'avis général proposé', finales: 'question finale ' + ((etat.question || 0) + 1), merci: 'remerciement' }[etat.etape] || etat.etape;
   }
   var fond = null;
-  // Double tap : le second tap tombe sur le bouton apparu sous le doigt. Sur l'écran intermédiaire et le remerciement,
-  // les clics (souris, doigt) sont ignorés juste après l'affichage. Le clavier (detail à 0) n'est pas concerné.
-  var DELAI_DOUBLE_TAP = 600, affiche = 0;
+  // Double tap : le second tap tombe sur le bouton apparu sous le doigt. Sur l'écran intermédiaire, le remerciement
+  // et au retour à la dernière question, les clics (souris, doigt) sont ignorés juste après l'affichage. Le clavier (detail à 0) n'est pas concerné.
+  var DELAI_DOUBLE_TAP = 600, protegeJusque = 0;
   function ignorerDoubleTap(e) {
-    if (!etat || (etat.etape !== 'avis' && etat.etape !== 'merci')) return;
-    if (e.detail > 0 && Date.now() - affiche < DELAI_DOUBLE_TAP) { e.preventDefault(); e.stopPropagation(); }
+    if (e.detail > 0 && Date.now() < protegeJusque) { e.preventDefault(); e.stopPropagation(); }
   }
   function afficherPanneau(focus) {
     if (!panneau) {
@@ -345,7 +344,7 @@
     panneau.appendChild(corps);
     ({ chargement: vueChargement, erreur: vueErreur, consigne: vueConsigne, tache: vueTache, bloque: vueBloque, questions: vueQuestion, avis: vueAvis, finales: vueFinale, merci: vueMerci }[etat.etape] || vueChargement)(corps);
     if (focus) {
-      affiche = Date.now();
+      protegeJusque = etat.etape === 'avis' || etat.etape === 'merci' ? Date.now() + DELAI_DOUBLE_TAP : 0;
       var cible = corps.querySelector('h2, h3, [data-focus]');
       if (cible) { cible.setAttribute('tabindex', '-1'); cible.focus({ preventScroll: true }); }
     }
@@ -582,6 +581,7 @@
     ]));
     c.appendChild(el('div', { class: 'tu-liens' }, [bouton('Revenir à la question précédente', 'tu-lien', function () {
       etat.etape = 'questions'; etat.question = SCENARIOS[etat.scenario].questions.length - 1; sauver(); afficherPanneau(true);
+      protegeJusque = Date.now() + DELAI_DOUBLE_TAP;
     })]));
   }
   function vueFinale(c) {

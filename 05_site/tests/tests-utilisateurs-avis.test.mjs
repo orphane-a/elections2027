@@ -235,3 +235,17 @@ test('avis général : un double tap ne choisit pas à la place du testeur', () 
   p.taper('Retourner sur le site');
   assert.equal(p.panneau(), null);
 });
+
+test('avis général : un double tap sur « Revenir à la question précédente » garde la réponse', () => {
+  const p = a6(1);
+  p.cliquer('Terminer cette partie');
+  p.avancer(700);
+  p.taper('Revenir à la question précédente');
+  p.avancer(250);
+  p.taper('Passer cette question');
+  assert.match(p.texte(), /Question 6 sur 6/);
+  assert.equal(p.etat().reponses.s1_q6, 'Le coût');
+  p.avancer(400);
+  p.taper('Terminer cette partie');
+  verifierEcran(p);
+});
