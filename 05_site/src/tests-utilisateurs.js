@@ -309,9 +309,17 @@
     return { chargement: 'chargement', consigne: 'consigne', bloque: 'je n\'y arrive pas', tache: 'tache ' + ((etat.tache || 0) + 1), questions: 'question ' + ((etat.question || 0) + 1), avis: 'avis général proposé', finales: 'question finale ' + ((etat.question || 0) + 1), merci: 'remerciement' }[etat.etape] || etat.etape;
   }
   var fond = null;
+  // Double tap : le second tap tombe sur le bouton apparu sous le doigt. Sur l'écran intermédiaire et le remerciement,
+  // les clics (souris, doigt) sont ignorés juste après l'affichage. Le clavier (detail à 0) n'est pas concerné.
+  var DELAI_DOUBLE_TAP = 600, affiche = 0;
+  function ignorerDoubleTap(e) {
+    if (!etat || (etat.etape !== 'avis' && etat.etape !== 'merci')) return;
+    if (e.detail > 0 && Date.now() - affiche < DELAI_DOUBLE_TAP) { e.preventDefault(); e.stopPropagation(); }
+  }
   function afficherPanneau(focus) {
     if (!panneau) {
       panneau = el('aside', { class: 'tu-panneau', 'aria-label': 'Test de la version bêta' });
+      panneau.addEventListener('click', ignorerDoubleTap, true);
       document.body.appendChild(panneau);
     }
     // Le panneau se pose par dessus la page : la page ne bouge jamais (ni l'en-tête, ni la position de lecture).
@@ -337,6 +345,7 @@
     panneau.appendChild(corps);
     ({ chargement: vueChargement, erreur: vueErreur, consigne: vueConsigne, tache: vueTache, bloque: vueBloque, questions: vueQuestion, avis: vueAvis, finales: vueFinale, merci: vueMerci }[etat.etape] || vueChargement)(corps);
     if (focus) {
+      affiche = Date.now();
       var cible = corps.querySelector('h2, h3, [data-focus]');
       if (cible) { cible.setAttribute('tabindex', '-1'); cible.focus({ preventScroll: true }); }
     }
@@ -561,8 +570,8 @@
   // Écran intermédiaire (ticket 129) : fin des questions sur le scénario, le testeur choisit de donner ou non
   // son avis sur le site en général. S'arrêter là termine normalement le test, sans marquer FINALES comme posées.
   function vueAvis(c) {
-    c.appendChild(el('h2', { text: 'Merci pour vos réponses sur ce scénario !' }));
-    c.appendChild(el('p', { text: 'Pouvez vous rester encore avec nous pour nous donner votre avis sur ce site en général ?' }));
+    c.appendChild(el('h2', { text: 'Merci pour vos réponses sur ce scénario\u00a0!' }));
+    c.appendChild(el('p', { text: 'Pouvez vous rester encore avec nous pour nous donner votre avis sur ce site en général\u00a0?' }));
     c.appendChild(el('p', { class: 'tu-mini', text: 'Il reste ' + FINALES.length + ' questions courtes. Vous pouvez passer celles que vous voulez.' }));
     c.appendChild(el('div', { class: 'tu-actions tu-colonne' }, [
       bouton('Oui, je continue', 'tu-btn tu-plein', function () {

@@ -48,6 +48,8 @@ function stockage(donnees) {
 // Ouvre une page du site. `local` et `session` sont gardés d'une page à l'autre, comme dans un navigateur.
 function ouvrir({ local = {}, session = {}, panne = false } = {}) {
   const appels = [];
+  let decalage = 0;
+  class Horloge extends Date { static now() { return Date.now() + decalage; } }
   const document = new Noeud('#document', null);
   document.doc = document;
   document.body = new Noeud('body', document);
@@ -60,7 +62,7 @@ function ouvrir({ local = {}, session = {}, panne = false } = {}) {
   document.contains = (e) => document.body.contains(e);
   const window = { innerWidth: 375, innerHeight: 800, scrollX: 0, scrollY: 0, scrollTo() {}, addEventListener() {}, localStorage: stockage(local), sessionStorage: stockage(session) };
   vm.runInNewContext(SOURCE, {
-    window, document, navigator: { userAgent: 'test', language: 'fr' }, location: { pathname: '/', hash: '' },
+    Date: Horloge, window, document, navigator: { userAgent: 'test', language: 'fr' }, location: { pathname: '/', hash: '' },
     setTimeout: () => 0, clearTimeout() {}, setInterval: () => 0, clearInterval() {},
     fetch: async (url, o) => {
       appels.push({ methode: o.method, url: url.replace('/api/feedback', ''), corps: o.body ? JSON.parse(o.body) : null });
@@ -79,6 +81,15 @@ function ouvrir({ local = {}, session = {}, panne = false } = {}) {
       assert.ok(b, `bouton « ${t} » absent : ${page.boutons().join(' | ')}`);
       b.ecoutes.click.forEach((f) => f({}));
     },
+    // Clic à la souris ou au doigt : passe d'abord par le panneau (écoute en capture), comme dans un navigateur.
+    taper: (t) => {
+      const b = document.body.querySelectorAll('button').find((x) => x.textContent === t);
+      let arrete = false;
+      const e = { detail: 1, preventDefault() {}, stopPropagation() { arrete = true; } };
+      (page.panneau().ecoutes.click || []).forEach((f) => f(e));
+      if (!arrete) b.ecoutes.click.forEach((f) => f(e));
+    },
+    avancer: (ms) => { decalage += ms; },
     echap: () => document.ecoutes.keydown.forEach((f) => f({ key: 'Escape', preventDefault() {} })),
     etat: () => JSON.parse(local['tu-etat'] ?? 'null'),
     attendre: () => new Promise((ok) => setImmediate(ok)),
@@ -95,8 +106,8 @@ const a6 = (scenario, opts = {}) => ouvrir({ ...opts, local: { ...opts.local, 't
 
 function verifierEcran(p) {
   assert.equal(p.titre(), 'Encore un instant');
-  assert.equal(p.panneau().querySelector('h2').textContent, 'Merci pour vos réponses sur ce scénario !');
-  assert.match(p.texte(), /Pouvez vous rester encore avec nous pour nous donner votre avis sur ce site en général \?/);
+  assert.equal(p.panneau().querySelector('h2').textContent, 'Merci pour vos réponses sur ce scénario\u00a0!');
+  assert.match(p.texte(), /Pouvez vous rester encore avec nous pour nous donner votre avis sur ce site en général\u00a0\?/);
   assert.match(p.texte(), /Il reste 4 questions courtes\. Vous pouvez passer celles que vous voulez\./);
   assert.deepEqual(p.boutons(), ['Quitter le test', 'Oui, je continue', 'Non, je m\'arrête là', 'Revenir à la question précédente']);
 }
@@ -205,4 +216,22 @@ test('avis général : « Revenir à la question précédente » retrouve la ré
   assert.equal(p.panneau().querySelector('textarea').value, 'Le coût');
   p.cliquer('Terminer cette partie');
   verifierEcran(p);
+});
+
+test('avis général : un double tap ne choisit pas à la place du testeur', () => {
+  const p = a6(1);
+  p.taper('Terminer cette partie');
+  p.avancer(400);
+  p.taper('Non, je m\'arrête là'); // second tap, tombé sur le bouton apparu sous le doigt
+  verifierEcran(p);
+  assert.deepEqual(p.etapes(), []);
+  p.avancer(400);
+  p.taper('Non, je m\'arrête là');
+  assert.equal(p.titre(), 'Terminé');
+  p.avancer(200);
+  p.taper('Retourner sur le site');
+  assert.equal(p.titre(), 'Terminé'); // le remerciement reste lisible
+  p.avancer(700);
+  p.taper('Retourner sur le site');
+  assert.equal(p.panneau(), null);
 });
