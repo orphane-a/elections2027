@@ -15,6 +15,7 @@ a{color:inherit}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
 .lnk{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
 .lnk:hover{color:var(--texte)}
+.lnk.mail{display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
 .wrap{max-width:1280px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip{position:absolute;left:-999px;top:0;background:var(--texte);color:#fff;padding:10px 16px;z-index:99}
@@ -62,7 +63,7 @@ footer.pied .liens a{display:inline-flex;align-items:center;min-height:44px}
 .tete-themes h2{margin:0;font-weight:600;font-size:26px}
 .tuiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:10px}
 @media (max-width:520px){
-  .tuiles{grid-template-columns:1fr 1fr;gap:8px}
+  .tuiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .tuile{min-height:84px;padding:10px 12px;gap:6px}
   .tuile .emo{width:30px;height:30px;font-size:17px}
   .hero{margin-top:10px;padding:18px}
@@ -83,6 +84,13 @@ footer.pied .liens a{display:inline-flex;align-items:center;min-height:44px}
   .tuile.seule{flex-direction:row;align-items:center;justify-content:flex-start;min-height:64px;gap:10px}
   .tuile.seule :is(h2,h3){font-size:15px}
   .tuile.seule .emo{width:30px;height:30px;font-size:17px}
+}
+/* Petits téléphones (ticket 128) : les mots longs (« international », « Immigration ») doivent tenir dans la tuile */
+@media (max-width:374px){
+  .tuile.seule{padding:10px 8px;gap:8px}
+}
+@media (max-width:350px){
+  .tuile.seule{flex-direction:column;align-items:flex-start;gap:6px}
 }
 .etat{display:flex;align-items:center;gap:8px;margin-top:auto;font-size:14px;color:var(--doux)}
 .pt{display:inline-block;flex:none;width:12px;height:12px;border-radius:50%}
