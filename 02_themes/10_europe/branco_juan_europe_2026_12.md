@@ -2,7 +2,7 @@
 
 Thème : Europe et international
 Candidat : Juan Branco (Les Ruches (mouvement citoyen))
-Date de mise à jour : 2026-12-17
+Date de mise à jour : 2026-12-24
 Niveau de confiance des sources : Moyen
 Fichier généré par 05_site/build.mjs.
 

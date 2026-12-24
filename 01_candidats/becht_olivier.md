@@ -7,7 +7,7 @@ Statut : Déclaré. Candidature annoncée le 24 septembre 2026 dans Paris Match,
 À vérifier : non
 Site de campagne : non trouvé
 Programme officiel (lien et date) : pas encore publié
-Mesures retenues par thème : Éducation 2, Écologie 1, Pouvoir d'achat 0, Travail 2, Santé 0, Logement 0, Sécurité 1, Immigration 0, Institutions 1, Europe 1 (détail dans 02_themes et 05_site/data/mesures/becht_olivier.json)
+Mesures retenues par thème : Éducation 3, Écologie 1, Pouvoir d'achat 0, Travail 2, Santé 0, Logement 0, Sécurité 1, Immigration 0, Institutions 1, Europe 1 (détail dans 02_themes et 05_site/data/mesures/becht_olivier.json)
 Niveau de confiance des sources : Moyen
 Sources de cette fiche :
 1. LCP, liste des candidats déjà en lice (14 octobre 2026) https://lcp.fr/actualites/presidentielle-2027-la-liste-des-candidats-deja-en-lice-et-des-pretendants-436373, consulté le 9 novembre 2026

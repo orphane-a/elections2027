@@ -2,7 +2,7 @@
 
 Thème : Immigration et intégration
 Candidat : Erwan Rohou (Mouvement écologiste indépendant)
-Date de mise à jour : 2026-12-17
+Date de mise à jour : 2026-12-24
 Niveau de confiance des sources : Moyen
 Fichier généré par 05_site/build.mjs.
 

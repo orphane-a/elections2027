@@ -1,6 +1,6 @@
 {
   "id": "polony_natacha",
-  "date_verif": "2026-12-17",
+  "date_verif": "2026-12-24",
   "programme_publie": false,
   "themes": {
     "education": [
@@ -35,6 +35,12 @@
         "sous_theme": "Agriculture et alimentation",
         "chiffrage": null,
         "source": { "titre": "Pleinchamp, Natacha Polony candidate à l'Élysée avec l'agriculture comme champ de bataille", "url": "https://www.pleinchamp.com/actualite/natacha-polony-candidate-a-l-elysee-avec-l-agriculture-comme-champ-de-bataille", "date": "2026-10-14", "type": "presse", "consulte": "2026-12-11" }
+      },
+      {
+        "texte": "Faire passer la part du rail dans le transport de marchandises de 9 % à 25 %.",
+        "sous_theme": "Transports",
+        "chiffrage": "Coût annoncé : au moins 2 Md€ d'investissement supplémentaire dans les infrastructures et les terminaux",
+        "source": { "titre": "Natacha Polony 2027, proposition « Train »", "url": "https://www.npolony.fr/projet/train", "date": "2026-11-17", "type": "site", "consulte": "2026-12-24" }
       }
     ],
     "pouvoir_achat": [
@@ -49,6 +55,12 @@
         "sous_theme": "Salaires et revenus",
         "chiffrage": null,
         "source": { "titre": "Natacha Polony 2027, « Le projet : les 15 mesures », mesure 1", "url": "https://www.npolony.fr/projet/mesures", "date": null, "type": "site", "consulte": "2026-12-11" }
+      },
+      {
+        "texte": "Remettre en place une taxe flottante sur les carburants (TICPE), qui baisse quand le prix hors taxe augmente.",
+        "sous_theme": "Prix et énergie",
+        "chiffrage": null,
+        "source": { "titre": "Natacha Polony 2027, proposition « Carburants »", "url": "https://www.npolony.fr/projet/carburants", "date": "2026-09-23", "type": "site", "consulte": "2026-12-24" }
       }
     ],
     "travail": [
@@ -97,6 +109,18 @@
         "sous_theme": "Location et loyers",
         "chiffrage": null,
         "source": { "titre": "Natacha Polony 2027, « Le projet : les 15 mesures », mesure 4", "url": "https://www.npolony.fr/projet/mesures", "date": null, "type": "site", "consulte": "2026-12-11" }
+      },
+      {
+        "texte": "Contrôler strictement les locations meublées de courte durée de type Airbnb.",
+        "sous_theme": "Location et loyers",
+        "chiffrage": null,
+        "source": { "titre": "Natacha Polony 2027, « Le projet : les 15 mesures », mesure 4", "url": "https://www.npolony.fr/projet/mesures", "date": null, "type": "site", "consulte": "2026-12-24" }
+      },
+      {
+        "texte": "Mobiliser les bureaux vides pour créer des logements.",
+        "sous_theme": "Construction et logement social",
+        "chiffrage": null,
+        "source": { "titre": "Natacha Polony 2027, « Le projet : les 15 mesures », mesure 4", "url": "https://www.npolony.fr/projet/mesures", "date": null, "type": "site", "consulte": "2026-12-24" }
       }
     ],
     "securite": [
@@ -171,6 +195,12 @@
         "sous_theme": "Commerce et économie",
         "chiffrage": null,
         "source": { "titre": "Pleinchamp, Natacha Polony candidate à l'Élysée avec l'agriculture comme champ de bataille", "url": "https://www.pleinchamp.com/actualite/natacha-polony-candidate-a-l-elysee-avec-l-agriculture-comme-champ-de-bataille", "date": "2026-10-14", "type": "presse", "consulte": "2026-12-11" }
+      },
+      {
+        "texte": "Rester dans l'euro et défendre une vision française de la politique monétaire au sein de la Banque centrale européenne.",
+        "sous_theme": "Commerce et économie",
+        "chiffrage": null,
+        "source": { "titre": "Natacha Polony 2027, proposition « Monnaie »", "url": "https://www.npolony.fr/projet/monnaie", "date": "2026-07-04", "type": "site", "consulte": "2026-12-24" }
       }
     ]
   }

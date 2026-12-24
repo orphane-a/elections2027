@@ -1,6 +1,6 @@
 {
   "id": "batho_delphine",
-  "date_verif": "2026-12-17",
+  "date_verif": "2026-12-24",
   "programme_publie": true,
   "themes": {
     "education": [
@@ -104,6 +104,13 @@
         "source": { "titre": "Site de campagne, priorité « La République terrestre »", "url": "https://www.delphinebatho.fr/priorites/la-republique-terrestre/", "date": "2026-11-03", "type": "site", "consulte": "2026-11-09" }
       }
     ],
-    "europe": []
+    "europe": [
+      {
+        "texte": "Mener une diplomatie qui défend les biens communs, les droits humains, l'émancipation des femmes et la paix.",
+        "sous_theme": "Diplomatie",
+        "chiffrage": null,
+        "source": { "titre": "Site de campagne, priorité « La République terrestre »", "url": "https://www.delphinebatho.fr/priorites/la-republique-terrestre/", "date": null, "type": "site", "consulte": "2026-12-24" }
+      }
+    ]
   }
 }

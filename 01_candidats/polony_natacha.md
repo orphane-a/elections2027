@@ -7,7 +7,7 @@ Statut : Déclarée. Candidature annoncée le 14 octobre 2026 sur France Inter. 
 À vérifier : non
 Site de campagne : https://www.npolony.fr/ (l'ancienne adresse natachapolony2027.fr y renvoie, constaté le 11 décembre 2026)
 Programme officiel (lien et date) : pas encore publié
-Mesures retenues par thème : Éducation 3, Écologie 2, Pouvoir d'achat 2, Travail 3, Santé 3, Logement 1, Sécurité 3, Immigration 3, Institutions 3, Europe 2 (détail dans 02_themes et 05_site/data/mesures/polony_natacha.json)
+Mesures retenues par thème : Éducation 3, Écologie 3, Pouvoir d'achat 3, Travail 3, Santé 3, Logement 3, Sécurité 3, Immigration 3, Institutions 3, Europe 3 (détail dans 02_themes et 05_site/data/mesures/polony_natacha.json)
 Niveau de confiance des sources : Bon
 Sources de cette fiche :
 1. LCP, Natacha Polony annonce sa candidature à l'élection présidentielle (14 octobre 2026) https://lcp.fr/actualites/natacha-polony-annonce-sa-candidature-a-l-election-presidentielle-443808, consulté le 9 novembre 2026

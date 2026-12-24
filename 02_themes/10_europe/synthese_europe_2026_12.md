@@ -1,7 +1,7 @@
 # ⭐ Europe et international : synthèse comparée
 
 Thème : Europe et international
-Date de mise à jour : 2026-12-18
+Date de mise à jour : 2026-12-24
 Fichier généré par 05_site/build.mjs à partir de 05_site/data. Ne pas modifier à la main : modifier les JSON.
 
 ## Nathalie Arthaud (Lutte ouvrière)
@@ -22,7 +22,7 @@ Non communiqué.
 
 ## Delphine Batho (Génération écologie)
 
-Non communiqué.
+1. Mener une diplomatie qui défend les biens communs, les droits humains, l'émancipation des femmes et la paix. (Mesure non chiffrée par le parti) Source : Site de campagne, priorité « La République terrestre », s.d., https://www.delphinebatho.fr/priorites/la-republique-terrestre/ (consulté le 2026-12-24)
 
 ## Olivier Becht (Le Projet France (mouvement politique), sans parti)
 
@@ -164,6 +164,7 @@ Non communiqué.
 
 1. Renégocier les accords de Schengen. (Mesure non chiffrée par le parti) Source : Natacha Polony 2027, « Le projet : les 15 mesures », mesure 11, s.d., https://www.npolony.fr/projet/mesures (consulté le 2026-12-11)
 2. Refuser la renationalisation de la politique agricole commune (PAC). (Mesure non chiffrée par le parti) Source : Pleinchamp, Natacha Polony candidate à l'Élysée avec l'agriculture comme champ de bataille, 2026-10-14, https://www.pleinchamp.com/actualite/natacha-polony-candidate-a-l-elysee-avec-l-agriculture-comme-champ-de-bataille (consulté le 2026-12-11)
+3. Rester dans l'euro et défendre une vision française de la politique monétaire au sein de la Banque centrale européenne. (Mesure non chiffrée par le parti) Source : Natacha Polony 2027, proposition « Monnaie », 2026-07-04, https://www.npolony.fr/projet/monnaie (consulté le 2026-12-24)
 
 ## Bruno Retailleau (Les Républicains)
 

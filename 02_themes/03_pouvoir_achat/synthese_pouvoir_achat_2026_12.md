@@ -1,7 +1,7 @@
 # 💶 Pouvoir d'achat : synthèse comparée
 
 Thème : Pouvoir d'achat
-Date de mise à jour : 2026-12-18
+Date de mise à jour : 2026-12-24
 Fichier généré par 05_site/build.mjs à partir de 05_site/data. Ne pas modifier à la main : modifier les JSON.
 
 ## Nathalie Arthaud (Lutte ouvrière)
@@ -163,6 +163,7 @@ Non communiqué.
 
 1. Augmenter les salaires de 20 à 30 %. (Mesure non chiffrée par le parti) Source : LCP, Natacha Polony annonce sa candidature (entretien sur France Inter), 2026-10-14, https://lcp.fr/actualites/natacha-polony-annonce-sa-candidature-a-l-election-presidentielle-443808 (consulté le 2026-11-09)
 2. Augmenter les salaires nets de 250 € par mois jusqu'à 4 500 € brut, en transférant des cotisations vers une CSG élargie. (Mesure non chiffrée par le parti) Source : Natacha Polony 2027, « Le projet : les 15 mesures », mesure 1, s.d., https://www.npolony.fr/projet/mesures (consulté le 2026-12-11)
+3. Remettre en place une taxe flottante sur les carburants (TICPE), qui baisse quand le prix hors taxe augmente. (Mesure non chiffrée par le parti) Source : Natacha Polony 2027, proposition « Carburants », 2026-09-23, https://www.npolony.fr/projet/carburants (consulté le 2026-12-24)
 
 ## Bruno Retailleau (Les Républicains)
 

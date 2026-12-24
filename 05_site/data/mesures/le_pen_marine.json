@@ -1,6 +1,6 @@
 {
   "id": "le_pen_marine",
-  "date_verif": "2026-12-17",
+  "date_verif": "2026-12-24",
   "programme_publie": false,
   "themes": {
     "education": [
@@ -89,6 +89,12 @@
         "sous_theme": "Hôpital",
         "chiffrage": null,
         "source": { "titre": "Discours de Marine Le Pen à Bouéni (Mayotte)", "url": "https://www.marinelepen.com/actualites/discours-de-marine-a", "date": "2026-12-13", "type": "site", "consulte": "2026-12-17" }
+      },
+      {
+        "texte": "Prendre des mesures pour attirer et garder à Mayotte médecins, infirmiers et kinésithérapeutes.",
+        "sous_theme": "Accès aux soins",
+        "chiffrage": null,
+        "source": { "titre": "Discours de Marine Le Pen à Bouéni (Mayotte)", "url": "https://www.marinelepen.com/actualites/discours-de-marine-a", "date": "2026-12-13", "type": "site", "consulte": "2026-12-24" }
       }
     ],
     "logement": [

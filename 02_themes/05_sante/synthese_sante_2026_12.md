@@ -1,7 +1,7 @@
 # ❤️ Santé : synthèse comparée
 
 Thème : Santé
-Date de mise à jour : 2026-12-18
+Date de mise à jour : 2026-12-24
 Fichier généré par 05_site/build.mjs à partir de 05_site/data. Ne pas modifier à la main : modifier les JSON.
 
 ## Nathalie Arthaud (Lutte ouvrière)
@@ -105,11 +105,13 @@ Non communiqué.
 ## Marine Le Pen (Rassemblement national)
 
 1. Créer un second pôle hospitalier à Mayotte et moderniser le centre hospitalier de Mayotte (CHM). (Mesure non chiffrée par le parti) Source : Discours de Marine Le Pen à Bouéni (Mayotte), 2026-12-13, https://www.marinelepen.com/actualites/discours-de-marine-a (consulté le 2026-12-17)
+2. Prendre des mesures pour attirer et garder à Mayotte médecins, infirmiers et kinésithérapeutes. (Mesure non chiffrée par le parti) Source : Discours de Marine Le Pen à Bouéni (Mayotte), 2026-12-13, https://www.marinelepen.com/actualites/discours-de-marine-a (consulté le 2026-12-24)
 
 ## Jean-François Legendre (À nous maintenant)
 
 1. Réduire les remboursements d'actes et de médicaments. (Mesure non chiffrée par le parti) Source : Jean-François Legendre, manifeste « 64 % : vers une alternative citoyenne en France », s.d., https://docs.google.com/document/d/1G4dUZaI20umZghEgSgRGCQeiWDJ2fiwhLZvtUK7hofc/edit (consulté le 2026-11-16)
 2. Créer un numéro d'urgence pour les agriculteurs en détresse. (Mesure non chiffrée par le parti) Source : Jean-François Legendre, manifeste « 64 % : vers une alternative citoyenne en France », s.d., https://docs.google.com/document/d/1G4dUZaI20umZghEgSgRGCQeiWDJ2fiwhLZvtUK7hofc/edit (consulté le 2026-11-16)
+3. Cesser de fermer les maternités dans les campagnes. (Mesure non chiffrée par le parti) Source : Jean-François Legendre, manifeste « 64 % : vers une alternative citoyenne en France », s.d., https://docs.google.com/document/d/1G4dUZaI20umZghEgSgRGCQeiWDJ2fiwhLZvtUK7hofc/edit (consulté le 2026-12-24)
 
 ## David Lisnard (Nouvelle Énergie)
 
