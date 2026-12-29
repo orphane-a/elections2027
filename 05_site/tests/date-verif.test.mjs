@@ -113,7 +113,8 @@ test('page thème : propositions vérifiées à la date globale, plus de « Vers
   const meta = html.match(/<p class="meta">([^<]*)/)[1];
   assert.equal(meta.trim(), 'Propositions vérifiées le 3 décembre 2026.');
   assert.equal(html.includes('Version du'), false);
-  assert.match(html, /Propositions vérifiées le 3 décembre 2026\. Bilan du mandat rédigé le 16 novembre 2026\. Relecture/);
+  assert.match(html, /Propositions vérifiées le 3 décembre 2026\. Bilan du mandat rédigé le 16 novembre 2026\.<\/p>/);
+  assert.equal(html.includes('Relecture : en attente'), false);
 });
 
 test('page Candidats et page des mises à jour : date globale', () => {
