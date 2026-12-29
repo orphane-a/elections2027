@@ -319,8 +319,8 @@ function robotsEtSitemap() {
 
 // ---------- Accueil ----------
 function accueil() {
-  const tuiles = THEMES.map((t) => `<a class="tuile seule" href="${t.slug}.html" style="background:${t.bg}">
-<span class="emo" aria-hidden="true">${t.emoji}</span><h3>${esc(t.nom)}</h3></a>`).join('\n');
+  const tuiles = THEMES.map((t) => `<a class="vignette" href="${t.slug}.html" style="background:${t.bg}">
+<span class="emo" aria-hidden="true">${t.emoji}</span><h3>${esc(t.nom)}</h3><span class="fleche" aria-hidden="true">→</span></a>`).join('\n');
   const cands = candidats.map((c) => `<a class="cand" href="candidat-${esc(c.id)}.html">${photo(c)}<span class="txt"><span class="nm">${esc(nomComplet(c))}</span><span class="pt2">${esc(c.parti || 'Sans parti')}</span></span>${logoParti(c, true)}</a>`).join('\n');
   const regles = [
     ['Mêmes règles pour tous', "Même gabarit, 3 mesures au maximum par thème, même ton. Les candidats sont présentés dans un ordre aléatoire sur les fiches thème, et dans l'ordre alphabétique sur la liste des candidats."],
@@ -390,8 +390,8 @@ ${exemple ? `<a class="btn noprint" href="${exemple.slug}.html">Voir un exemple 
 
 // ---------- Page de tous les thèmes ----------
 function pageThemes() {
-  const tuiles = THEMES.map((t) => `<a class="tuile seule" href="${t.slug}.html" style="background:${t.bg}">
-<span class="emo" aria-hidden="true">${t.emoji}</span><h2>${esc(t.nom)}</h2></a>`).join('\n');
+  const tuiles = THEMES.map((t) => `<a class="vignette" href="${t.slug}.html" style="background:${t.bg}">
+<span class="emo" aria-hidden="true">${t.emoji}</span><h2>${esc(t.nom)}</h2><span class="fleche" aria-hidden="true">→</span></a>`).join('\n');
   page({
     fichier: 'themes.html', titre: 'Tous les thèmes', courant: 'themes.html',
     description: "Les 10 thèmes du site : pour chacun, le bilan du mandat 2022-2027 et les propositions des candidats à la présidentielle 2027.",

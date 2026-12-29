@@ -61,37 +61,21 @@ footer.pied .liens a{display:inline-flex;align-items:center;min-height:44px}
 .bloc>p.intro{margin:0 0 20px;max-width:66ch;color:var(--doux2)}
 .tete-themes{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 24px;margin:20px 0 14px}
 .tete-themes h2{margin:0;font-weight:600;font-size:26px}
-.tuiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:10px}
+.tuiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
 @media (max-width:520px){
-  .tuiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .tuile{min-height:84px;padding:10px 12px;gap:6px}
-  .tuile .emo{width:30px;height:30px;font-size:17px}
+  .tuiles{grid-template-columns:minmax(0,1fr)}
   .hero{margin-top:10px;padding:18px}
   .hero h1{font-size:26px}
   .hero p{font-size:15px;margin-top:8px}
   .tete-themes{margin:14px 0 10px}
   .tete-themes h2{font-size:22px}
 }
-.tuile{display:flex;flex-direction:column;gap:8px;min-height:104px;padding:14px;border:1px solid rgba(20,32,46,.08);border-radius:16px;text-decoration:none;color:var(--texte);transition:border-color .15s,box-shadow .15s}
-.tuile:hover{border-color:var(--texte);box-shadow:0 0 0 1px var(--texte)}
-.tuile .emo{display:flex;align-items:center;justify-content:center;width:36px;height:36px;background:#fff;border-radius:50%;font-size:20px;line-height:1}
-.tuile h3{margin:0;font-family:var(--corps);font-size:16px;font-weight:600;line-height:1.25;letter-spacing:0}
-/* Cartouche de thème sans état ni date (ticket 108) : icône et nom seuls */
-.tuile.seule{justify-content:space-between;gap:14px;min-height:96px}
-.tuile.seule .emo{flex:none}
-.tuile.seule :is(h2,h3){margin:0;font-family:var(--corps);font-size:17px;font-weight:600;line-height:1.25;letter-spacing:0}
-@media (max-width:520px){
-  .tuile.seule{flex-direction:row;align-items:center;justify-content:flex-start;min-height:64px;gap:10px}
-  .tuile.seule :is(h2,h3){font-size:15px}
-  .tuile.seule .emo{width:30px;height:30px;font-size:17px}
-}
-/* Petits téléphones (ticket 128) : les mots longs (« international », « Immigration ») doivent tenir dans la tuile */
-@media (max-width:374px){
-  .tuile.seule{padding:10px 8px;gap:8px}
-}
-@media (max-width:350px){
-  .tuile.seule{flex-direction:column;align-items:flex-start;gap:6px}
-}
+/* Vignette de thème (accueil et Tous les thèmes) : une ligne, emoji dans un rond blanc, nom, flèche décorative */
+.vignette{display:flex;align-items:center;gap:12px;min-height:72px;padding:12px 14px;border:1px solid rgba(20,32,46,.08);border-radius:16px;text-decoration:none;color:var(--texte);transition:border-color .15s,box-shadow .15s}
+.vignette:hover{border-color:var(--texte);box-shadow:0 0 0 1px var(--texte)}
+.vignette .emo{flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;background:#fff;border-radius:50%;font-size:20px;line-height:1}
+.vignette :is(h2,h3){flex:1;min-width:0;margin:0;font-family:var(--corps);font-size:17px;font-weight:600;line-height:1.25;letter-spacing:0;overflow-wrap:anywhere}
+.vignette .fleche{flex:none;font-size:18px;line-height:1}
 .etat{display:flex;align-items:center;gap:8px;margin-top:auto;font-size:14px;color:var(--doux)}
 .pt{display:inline-block;flex:none;width:12px;height:12px;border-radius:50%}
 .pt.ok{background:var(--texte)}

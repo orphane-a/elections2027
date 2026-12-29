@@ -85,14 +85,12 @@ for (const dossier of ['src', 'public']) {
   test(`petit téléphone (${dossier}) : la grille des thèmes ne peut pas dépasser l'écran (ticket 128)`, () => {
     const css = fs.readFileSync(path.join(SITE, dossier, 'style.css'), 'utf8');
     const colonnes = [...css.matchAll(/\.tuiles\{[^}]*grid-template-columns:([^;}]+)/g)].map((m) => m[1]);
-    assert.deepEqual(colonnes, ['repeat(auto-fill,minmax(min(100%,190px),1fr))', 'repeat(2,minmax(0,1fr))']);
+    assert.deepEqual(colonnes, ['repeat(auto-fill,minmax(min(100%,220px),1fr))', 'minmax(0,1fr)']);
   });
 
-  test(`petit téléphone (${dossier}) : l'icône passe au-dessus du nom pour laisser la place aux mots longs (ticket 128)`, () => {
+  test(`petit téléphone (${dossier}) : une seule colonne sur téléphone, les mots longs passent à la ligne dans la vignette (ticket 128)`, () => {
     const css = fs.readFileSync(path.join(SITE, dossier, 'style.css'), 'utf8');
-    const base = css.indexOf('.tuile.seule{flex-direction:row');
-    const etroit = css.search(/@media \(max-width:350px\)\{\s*\.tuile\.seule\{flex-direction:column/);
-    assert.ok(base > 0);
-    assert.ok(etroit > base, 'la règle des écrans étroits doit venir après la règle générale du téléphone');
+    assert.match(css, /@media \(max-width:520px\)\{\s*\.tuiles\{grid-template-columns:minmax\(0,1fr\)\}/);
+    assert.match(css, /\.vignette :is\(h2,h3\)\{[^}]*min-width:0[^}]*overflow-wrap:anywhere/);
   });
 }
