@@ -63,7 +63,7 @@ footer.pied .liens a{display:inline-flex;align-items:center;min-height:44px}
 .tete-themes h2{margin:0;font-weight:600;font-size:26px}
 .tuiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
 @media (max-width:520px){
-  .tuiles{grid-template-columns:minmax(0,1fr)}
+  .tuiles{grid-template-columns:minmax(0,1fr);gap:8px}
   .hero{margin-top:10px;padding:18px}
   .hero h1{font-size:26px}
   .hero p{font-size:15px;margin-top:8px}
@@ -72,10 +72,10 @@ footer.pied .liens a{display:inline-flex;align-items:center;min-height:44px}
 }
 /* Vignette de thème (accueil et Tous les thèmes) : une ligne, emoji dans un rond blanc, nom, flèche décorative */
 .vignette{display:flex;align-items:center;gap:12px;min-height:72px;padding:12px 14px;border:1px solid rgba(20,32,46,.08);border-radius:16px;text-decoration:none;color:var(--texte);transition:border-color .15s,box-shadow .15s}
-.vignette:hover{border-color:var(--texte);box-shadow:0 0 0 1px var(--texte)}
-.vignette .emo{flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;background:#fff;border-radius:50%;font-size:20px;line-height:1}
+.vignette:hover{box-shadow:0 0 0 2px var(--texte)}
+.vignette .emo{flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;background:#fff;border-radius:50%;font-size:22px;line-height:1}
 .vignette :is(h2,h3){flex:1;min-width:0;margin:0;font-family:var(--corps);font-size:17px;font-weight:600;line-height:1.25;letter-spacing:0;overflow-wrap:anywhere}
-.vignette .fleche{flex:none;font-size:18px;line-height:1}
+.vignette .fleche{flex:none;font-size:20px;font-weight:600;line-height:1}
 .etat{display:flex;align-items:center;gap:8px;margin-top:auto;font-size:14px;color:var(--doux)}
 .pt{display:inline-block;flex:none;width:12px;height:12px;border-radius:50%}
 .pt.ok{background:var(--texte)}

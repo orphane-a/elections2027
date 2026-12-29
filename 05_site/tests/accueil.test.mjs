@@ -90,7 +90,7 @@ for (const dossier of ['src', 'public']) {
 
   test(`petit téléphone (${dossier}) : une seule colonne sur téléphone, les mots longs passent à la ligne dans la vignette (ticket 128)`, () => {
     const css = fs.readFileSync(path.join(SITE, dossier, 'style.css'), 'utf8');
-    assert.match(css, /@media \(max-width:520px\)\{\s*\.tuiles\{grid-template-columns:minmax\(0,1fr\)\}/);
+    assert.match(css, /@media \(max-width:520px\)\{\s*\.tuiles\{grid-template-columns:minmax\(0,1fr\);gap:8px\}/);
     assert.match(css, /\.vignette :is\(h2,h3\)\{[^}]*min-width:0[^}]*overflow-wrap:anywhere/);
   });
 }

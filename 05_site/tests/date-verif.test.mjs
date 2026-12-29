@@ -174,5 +174,5 @@ test('téléphone : la page Tous les thèmes garde la grille commune, une seule 
   assert.match(html, /<div class="tuiles" style="margin-bottom:40px">/);
   assert.equal(/<div class="tuiles" style="[^"]*grid-template-columns/.test(html), false);
   const css = fs.readFileSync(path.join(tmp, '05_site', 'src', 'style.css'), 'utf8');
-  assert.match(css, /@media \(max-width:520px\)\{\s*\.tuiles\{grid-template-columns:minmax\(0,1fr\)\}/);
+  assert.match(css, /@media \(max-width:520px\)\{\s*\.tuiles\{grid-template-columns:minmax\(0,1fr\);gap:8px\}/);
 });
