@@ -23,6 +23,7 @@ Anne, projet individuel. Elle ne code pas à la main : elle travaille avec Claud
 3. Chaque affirmation porte un lien et une date de consultation.
 4. Pas de source = pas d'affirmation.
 5. Les programmes évoluent : toujours noter la date de mise à jour.
+6. Photos des candidats : d'abord une photo sous licence libre (Wikimedia Commons). À défaut, le portrait officiel publié par le candidat sur son site de campagne, avec le nom de l'auteur et la mention « droits réservés ». Cette exception a été décidée par Anne le 2027-01-02, sans accord écrit des auteurs.
 
 ## 🗂️ Organisation du dossier
 00_cadrage : liste des 10 thèmes, gabarit de fiche
