@@ -15,7 +15,8 @@ const THEMES = [
   ['securite', '⚖️', 'Sécurité et justice', '#DDE3EE'], ['immigration', '🌍', 'Immigration et intégration', '#D3EDF1'],
   ['institutions', '🏛️', 'Institutions et démocratie', '#EADDF6'], ['europe', '⭐', 'Europe et international', '#FFDACB'],
 ];
-const decoder = (s) => s.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+// L'espace insécable autour des guillemets (ticket 123) est lue comme une espace simple.
+const decoder = (s) => s.replace(/\u00a0/g, ' ').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const DOSSIER_MES = path.join(SITE, 'data', 'mesures');
 const mesuresDe = (cid) => lire(path.join(DOSSIER_MES, `${cid}.json`));
 const nbMesures = (cid) => THEMES.map(([s]) => (mesuresDe(cid).themes?.[s] || []).slice(0, 3).length);
