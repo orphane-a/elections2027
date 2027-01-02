@@ -32,7 +32,7 @@ function situation({ journal = [{ date: '2026-12-03', nouveautes: [] }, { date: 
 }
 
 const pied = (html) => html.slice(html.indexOf('<footer class="pied">'), html.indexOf('</footer>'));
-const tuiles = (html) => [...html.matchAll(/<a class="tuile[^"]*"[^>]*>[\s\S]*?<\/a>/g)].map((m) => m[0]);
+const tuiles = (html) => [...html.matchAll(/<a class="vignette"[^>]*>[\s\S]*?<\/a>/g)].map((m) => m[0]);
 const DATE_FR = /\d{1,2}(er)? (janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre) \d{4}/;
 
 before(() => {
@@ -54,7 +54,7 @@ test('accueil : un thème publié (bilan du 16 novembre 2026) a une cartouche sa
   const t = tuiles(index);
   assert.equal(t.length, 10);
   const tSante = t.find((x) => x.includes('href="sante.html"'));
-  assert.match(tSante, /<span class="emo" aria-hidden="true">❤️<\/span><h3>Santé<\/h3><\/a>$/);
+  assert.match(tSante, /<span class="emo" aria-hidden="true">❤️<\/span><h3>Santé<\/h3><span class="fleche" aria-hidden="true">→<\/span><\/a>$/);
   for (const x of t) {
     assert.doesNotMatch(x, DATE_FR);
     assert.equal(x.includes('Publiée'), false);
@@ -73,7 +73,7 @@ test('accueil et Tous les thèmes : un thème sans bilan publié a aussi une car
     assert.ok(tLog, p);
     assert.doesNotMatch(tLog, DATE_FR);
     assert.equal(tLog.includes('En préparation'), false);
-    assert.match(tLog, /Logement<\/h[23]><\/a>$/);
+    assert.match(tLog, /Logement<\/h[23]><span class="fleche" aria-hidden="true">→<\/span><\/a>$/);
   }
 });
 
@@ -83,7 +83,7 @@ test('Tous les thèmes : même cartouche que l\'accueil, icône et nom seuls', (
   const t = tuiles(html);
   assert.equal(t.length, 10);
   for (const x of t) {
-    assert.match(x, /^<a class="tuile seule" href="[a-z_]+\.html" style="background:#[0-9A-F]{6}">\n<span class="emo" aria-hidden="true">[^<]+<\/span><h2>[^<]+<\/h2><\/a>$/);
+    assert.match(x, /^<a class="vignette" href="[a-z_]+\.html" style="background:#[0-9A-F]{6}">\n<span class="emo" aria-hidden="true">[^<]+<\/span><h2>[^<]+<\/h2><span class="fleche" aria-hidden="true">→<\/span><\/a>$/);
   }
 });
 
@@ -113,7 +113,8 @@ test('page thème : propositions vérifiées à la date globale, plus de « Vers
   const meta = html.match(/<p class="meta">([^<]*)/)[1];
   assert.equal(meta.trim(), 'Propositions vérifiées le 3 décembre 2026.');
   assert.equal(html.includes('Version du'), false);
-  assert.match(html, /Propositions vérifiées le 3 décembre 2026\. Bilan du mandat rédigé le 16 novembre 2026\. Relecture/);
+  assert.match(html, /Propositions vérifiées le 3 décembre 2026\. Bilan du mandat rédigé le 16 novembre 2026\.<\/p>/);
+  assert.equal(html.includes('Relecture : en attente'), false);
 });
 
 test('page Candidats et page des mises à jour : date globale', () => {
@@ -157,24 +158,21 @@ test('console de build : les fiches antérieures à la date globale sont dans «
   assert.equal(/fiche attal_gabriel :/.test(points), false);
 });
 
-test('style : cartouche sans état, 96 pixels sur ordinateur, 64 pixels en ligne sur téléphone', () => {
+test('style : vignette sur une ligne, 72 pixels minimum, marges 12 px 14 px, espace de 12 px', () => {
   const css = fs.readFileSync(path.join(tmp, '05_site', 'src', 'style.css'), 'utf8');
-  assert.match(css, /\.tuile\.seule\{justify-content:space-between;gap:14px;min-height:96px\}/);
-  assert.match(css, /\.tuile\.seule :is\(h2,h3\)\{[^}]*font-size:17px/);
-  // La règle téléphone vient après la règle ordinateur pour l'emporter
-  const iOrdi = css.indexOf('.tuile.seule{justify-content');
-  const iTel = css.indexOf('.tuile.seule{flex-direction:row;align-items:center;justify-content:flex-start;min-height:64px;gap:10px}');
-  assert.ok(iOrdi > 0 && iTel > iOrdi);
-  assert.match(css.slice(iTel), /\.tuile\.seule :is\(h2,h3\)\{font-size:15px\}/);
+  assert.match(css, /\.vignette\{display:flex;align-items:center;gap:12px;min-height:72px;padding:12px 14px;/);
+  assert.match(css, /\.tuiles\{display:grid;grid-template-columns:repeat\(auto-fill,minmax\(min\(100%,220px\),1fr\)\);gap:12px\}/);
+  assert.match(css, /\.vignette \.emo\{[^}]*width:40px;height:40px;background:#fff;border-radius:50%/);
+  assert.match(css, /\.vignette \.fleche\{/);
+  // Les anciennes règles .tuile ont disparu
+  assert.equal(/\.tuile[{:. ]/.test(css.replace(/\.tuile-ic/g, '')), false);
 });
 
-test('téléphone : la page Tous les thèmes garde la grille commune (deux colonnes), l\'icône ne se tasse pas', () => {
+test('téléphone : la page Tous les thèmes garde la grille commune, une seule colonne sur téléphone', () => {
   situation();
   const { 'themes.html': html } = generer(tmp);
   assert.match(html, /<div class="tuiles" style="margin-bottom:40px">/);
   assert.equal(/<div class="tuiles" style="[^"]*grid-template-columns/.test(html), false);
   const css = fs.readFileSync(path.join(tmp, '05_site', 'src', 'style.css'), 'utf8');
-  assert.match(css, /\.tuile\.seule \.emo\{flex:none\}/);
-  const iTel = css.indexOf('.tuile.seule{flex-direction:row');
-  assert.match(css.slice(iTel), /^[^}]*\}\s*\.tuile\.seule :is\(h2,h3\)\{font-size:15px\}\s*\.tuile\.seule \.emo\{width:30px;height:30px;font-size:17px\}/);
+  assert.match(css, /@media \(max-width:520px\)\{\s*\.tuiles\{grid-template-columns:minmax\(0,1fr\);gap:8px\}/);
 });

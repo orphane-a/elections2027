@@ -7,7 +7,7 @@ Statut : Déclaré. Candidat au nom du mouvement citoyen À nous maintenant, cr�
 À vérifier : non
 Site de campagne : https://www.anousmaintenant.fr
 Programme officiel (lien et date) : Manifeste « 64 % : vers une alternative citoyenne en France », https://docs.google.com/document/d/1G4dUZaI20umZghEgSgRGCQeiWDJ2fiwhLZvtUK7hofc/edit (date non indiquée)
-Mesures retenues par thème : Éducation 3, Écologie 3, Pouvoir d'achat 3, Travail 3, Santé 2, Logement 2, Sécurité 3, Immigration 3, Institutions 3, Europe 3 (détail dans 05_site/data/mesures/legendre_jean_francois.json et 02_themes)
+Mesures retenues par thème : Éducation 3, Écologie 3, Pouvoir d'achat 3, Travail 3, Santé 3, Logement 2, Sécurité 3, Immigration 3, Institutions 3, Europe 3 (détail dans 05_site/data/mesures/legendre_jean_francois.json et 02_themes)
 Niveau de confiance des sources : Moyen
 Sources de cette fiche :
 1. LCP, Présidentielle 2027 : la liste des candidats déclarés et potentiels (10 novembre 2026) https://lcp.fr/actualites/presidentielle-2027-la-liste-des-candidats-declares-et-potentiels-444932 (consulté le 16 novembre 2026)

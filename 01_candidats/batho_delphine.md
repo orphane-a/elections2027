@@ -7,7 +7,7 @@ Statut : Déclarée. Candidature annoncée dans un entretien au Nouvel Obs publi
 À vérifier : non
 Site de campagne : https://www.delphinebatho.fr/
 Programme officiel (lien et date) : Faire de la France une République terrestre : priorités et premières propositions, https://www.delphinebatho.fr/priorites/, 3 novembre 2026
-Mesures retenues par thème : Éducation 1, Écologie 3, Pouvoir d'achat 1, Travail 1, Santé 3, Logement 1, Sécurité 1, Immigration 0, Institutions 3, Europe 0 (détail dans 02_themes et 05_site/data/mesures/batho_delphine.json)
+Mesures retenues par thème : Éducation 1, Écologie 3, Pouvoir d'achat 1, Travail 1, Santé 3, Logement 1, Sécurité 1, Immigration 0, Institutions 3, Europe 1 (détail dans 02_themes et 05_site/data/mesures/batho_delphine.json)
 Niveau de confiance des sources : Bon
 Sources de cette fiche :
 1. Génération écologie, « Je suis candidate à l'élection présidentielle pour reconstruire une écologie capable de gouverner » (26 novembre 2025) https://www.generationecologie.fr/2025/11/26/je-suis-candidate-a-lelection-presidentielle-pour-reconstruire-une-ecologie-capable-de-gouverner/, consulté le 9 novembre 2026

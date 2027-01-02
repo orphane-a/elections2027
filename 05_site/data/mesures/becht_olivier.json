@@ -1,6 +1,6 @@
 {
   "id": "becht_olivier",
-  "date_verif": "2026-12-11",
+  "date_verif": "2026-12-24",
   "programme_publie": false,
   "themes": {
     "education": [
@@ -26,6 +26,18 @@
           "date": "2026-10-11",
           "type": "declaration",
           "consulte": "2026-11-09"
+        }
+      },
+      {
+        "texte": "Garantir qu'un enseignant soit présent devant chaque classe.",
+        "sous_theme": "Enseignants",
+        "chiffrage": null,
+        "source": {
+          "titre": "Sud Radio, Olivier Becht : « Je suis candidat à l'élection présidentielle et j'irai jusqu'au bout »",
+          "url": "https://www.sudradio.fr/politique/olivier-becht-je-suis-candidat-a-lelection-presidentielle-et-jirai-jusquau-bout",
+          "date": "2026-10-11",
+          "type": "declaration",
+          "consulte": "2026-12-24"
         }
       }
     ],

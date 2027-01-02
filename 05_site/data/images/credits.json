@@ -56,6 +56,13 @@
       "page": "https://commons.wikimedia.org/wiki/File:Juan_Branco_Pick.jpg",
       "date": "2024-09-12"
     },
+    "de_villepin_dominique": {
+      "fichier": "Dominique de Villepin (2010).jpg",
+      "auteur": "Georges Seguin (Okki)",
+      "licence": "CC BY-SA 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Dominique_de_Villepin_(2010).jpg",
+      "date": "2010-03-30"
+    },
     "dupont_aignan_nicolas": {
       "fichier": "Nicolas Dupont-Aignan, homme politique français.jpg",
       "auteur": "Debout la France",
@@ -90,6 +97,13 @@
       "licence": "FAL",
       "page": "https://commons.wikimedia.org/wiki/File:Francis_Lalanne.png",
       "date": "2011-08-09"
+    },
+    "lassalle_jean": {
+      "fichier": "Jean Lassalle 03 (cropped).jpg",
+      "auteur": "Antoine Lamielle",
+      "licence": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Jean_Lassalle_03_(cropped).jpg",
+      "date": "2017-06-21"
     },
     "le_pen_marine": {
       "fichier": "Марин Ле Пен (28-01-2022).jpg",
@@ -133,6 +147,30 @@
       "page": "https://commons.wikimedia.org/wiki/File:Florian_Philippot.jpg",
       "date": "2024-09-12"
     },
+    "cheve_joel": {
+      "fichier": "portrait.png (site de campagne joelcheve.fr)",
+      "auteur": "Joël Chevé, site de campagne",
+      "licence": "droits réservés (photo publiée par le candidat)",
+      "page": "https://joelcheve.fr/",
+      "date": "consultée le 2027-01-02",
+      "source": "Site de campagne"
+    },
+    "mathieu_benoit": {
+      "fichier": "portrait-officiel-veste-benoit-mathieu-delphine-herbin.jpg (benoitmathieu2027.fr)",
+      "auteur": "Delphine Herbin",
+      "licence": "droits réservés (portrait officiel publié par le candidat)",
+      "page": "https://benoitmathieu2027.fr/",
+      "date": "consultée le 2027-01-02",
+      "source": "Site de campagne"
+    },
+    "rohou_erwan": {
+      "fichier": "photo du candidat (les-ecologistes-mei.org)",
+      "auteur": "Franck Buchy",
+      "licence": "droits réservés (photo publiée par le candidat)",
+      "page": "https://www.les-ecologistes-mei.org/",
+      "date": "consultée le 2027-01-02",
+      "source": "Site de campagne"
+    },
     "polony_natacha": {
       "fichier": "Natacha Polony Cannes 2015.jpg",
       "auteur": "Georges Biard",
@@ -146,6 +184,13 @@
       "licence": "CC BY 4.0",
       "page": "https://commons.wikimedia.org/wiki/File:Bruno_Retailleau_-_Ministre_de_l%27Int%C3%A9rieur_fran%C3%A7ais_(cropped).jpg",
       "date": "2025-06-05 16:19:39"
+    },
+    "riner_teddy": {
+      "fichier": "Teddy Riner Cannes 2016.jpg",
+      "auteur": "Georges Biard",
+      "licence": "CC BY-SA 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Teddy_Riner_Cannes_2016.jpg",
+      "date": "2016-05-21"
     },
     "roussel_fabien": {
       "fichier": "Roussel Fabien 1.jpg",

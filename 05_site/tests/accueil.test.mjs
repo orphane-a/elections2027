@@ -78,3 +78,19 @@ test('page « Tous les thèmes » : plus de phrase « Point plein… Point point
   assert.equal(themes.includes('Point plein'), false);
   assert.match(themes, /<div class="tuiles" style="[^"]*margin-bottom:40px">/);
 });
+
+// Ticket 128 : à 320 px de large, la grille des thèmes dépassait de 15 px à droite.
+// Une colonne « 1fr » ne descend jamais sous la largeur de son mot le plus long : il faut minmax(0,1fr).
+for (const dossier of ['src', 'public']) {
+  test(`petit téléphone (${dossier}) : la grille des thèmes ne peut pas dépasser l'écran (ticket 128)`, () => {
+    const css = fs.readFileSync(path.join(SITE, dossier, 'style.css'), 'utf8');
+    const colonnes = [...css.matchAll(/\.tuiles\{[^}]*grid-template-columns:([^;}]+)/g)].map((m) => m[1]);
+    assert.deepEqual(colonnes, ['repeat(auto-fill,minmax(min(100%,220px),1fr))', 'minmax(0,1fr)']);
+  });
+
+  test(`petit téléphone (${dossier}) : une seule colonne sur téléphone, les mots longs passent à la ligne dans la vignette (ticket 128)`, () => {
+    const css = fs.readFileSync(path.join(SITE, dossier, 'style.css'), 'utf8');
+    assert.match(css, /@media \(max-width:520px\)\{\s*\.tuiles\{grid-template-columns:minmax\(0,1fr\);gap:8px\}/);
+    assert.match(css, /\.vignette :is\(h2,h3\)\{[^}]*min-width:0[^}]*overflow-wrap:anywhere/);
+  });
+}

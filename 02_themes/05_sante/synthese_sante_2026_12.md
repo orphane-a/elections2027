@@ -1,7 +1,7 @@
 # ❤️ Santé : synthèse comparée
 
 Thème : Santé
-Date de mise à jour : 2026-12-18
+Date de mise à jour : 2026-12-24
 Fichier généré par 05_site/build.mjs à partir de 05_site/data. Ne pas modifier à la main : modifier les JSON.
 
 ## Nathalie Arthaud (Lutte ouvrière)
@@ -105,11 +105,13 @@ Non communiqué.
 ## Marine Le Pen (Rassemblement national)
 
 1. Créer un second pôle hospitalier à Mayotte et moderniser le centre hospitalier de Mayotte (CHM). (Mesure non chiffrée par le parti) Source : Discours de Marine Le Pen à Bouéni (Mayotte), 2026-12-13, https://www.marinelepen.com/actualites/discours-de-marine-a (consulté le 2026-12-17)
+2. Prendre des mesures pour attirer et garder à Mayotte médecins, infirmiers et kinésithérapeutes. (Mesure non chiffrée par le parti) Source : Discours de Marine Le Pen à Bouéni (Mayotte), 2026-12-13, https://www.marinelepen.com/actualites/discours-de-marine-a (consulté le 2026-12-24)
 
 ## Jean-François Legendre (À nous maintenant)
 
 1. Réduire les remboursements d'actes et de médicaments. (Mesure non chiffrée par le parti) Source : Jean-François Legendre, manifeste « 64 % : vers une alternative citoyenne en France », s.d., https://docs.google.com/document/d/1G4dUZaI20umZghEgSgRGCQeiWDJ2fiwhLZvtUK7hofc/edit (consulté le 2026-11-16)
 2. Créer un numéro d'urgence pour les agriculteurs en détresse. (Mesure non chiffrée par le parti) Source : Jean-François Legendre, manifeste « 64 % : vers une alternative citoyenne en France », s.d., https://docs.google.com/document/d/1G4dUZaI20umZghEgSgRGCQeiWDJ2fiwhLZvtUK7hofc/edit (consulté le 2026-11-16)
+3. Cesser de fermer les maternités dans les campagnes. (Mesure non chiffrée par le parti) Source : Jean-François Legendre, manifeste « 64 % : vers une alternative citoyenne en France », s.d., https://docs.google.com/document/d/1G4dUZaI20umZghEgSgRGCQeiWDJ2fiwhLZvtUK7hofc/edit (consulté le 2026-12-24)
 
 ## David Lisnard (Nouvelle Énergie)
 
@@ -165,7 +167,7 @@ Non communiqué.
 
 ## Bruno Retailleau (Les Républicains)
 
-1. Il propose un jour de carence obligatoire dans le privé et des réexamens périodiques des arrêts maladie. (Économie annoncée : 4 Md€.) Source : Public Sénat, plan d'économies de près de 200 milliards d'euros, 2026-10-12, https://www.publicsenat.fr/actualites/economie/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu (consulté le 2026-11-09)
+1. Il propose un jour de carence obligatoire dans le privé et des réexamens périodiques des arrêts maladie. (Économie annoncée : 4 Md€) Source : Public Sénat, plan d'économies de près de 200 milliards d'euros, 2026-10-12, https://www.publicsenat.fr/actualites/economie/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu (consulté le 2026-11-09)
 2. Confier la direction de chaque hôpital à un médecin, assisté d'un administrateur. (Mesure non chiffrée par le parti) Source : franceinfo, Bruno Retailleau veut économiser 300 000 postes dans la fonction publique, 2026-11-12, https://www.franceinfo.fr/elections/presidentielle/presidentielle-bruno-retailleau-veut-economiser-300-000-postes-dans-la-fonction-publique-grace-a-l-intelligence-artificielle_8279522.html (consulté le 2026-11-20)
 3. Confier la prévention aux mutuelles, avec des cotisations réduites pour les assurés qui suivent les recommandations. (Mesure non chiffrée par le parti) Source : franceinfo, Bruno Retailleau veut économiser 300 000 postes dans la fonction publique, 2026-11-12, https://www.franceinfo.fr/elections/presidentielle/presidentielle-bruno-retailleau-veut-economiser-300-000-postes-dans-la-fonction-publique-grace-a-l-intelligence-artificielle_8279522.html (consulté le 2026-11-20)
 

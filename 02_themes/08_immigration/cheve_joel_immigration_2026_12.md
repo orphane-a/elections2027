@@ -2,7 +2,7 @@
 
 Thème : Immigration et intégration
 Candidat : Joël Chevé (La France adulte)
-Date de mise à jour : 2026-12-17
+Date de mise à jour : 2026-12-24
 Niveau de confiance des sources : Faible
 Fichier généré par 05_site/build.mjs.
 

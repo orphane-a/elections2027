@@ -7,7 +7,7 @@ Statut : Déclarée. Candidature annoncée le 7 juillet 2026. Le même jour, la 
 À vérifier : non
 Site de campagne : https://www.marinelepen.com/
 Programme officiel (lien et date) : pas encore publié
-Mesures retenues par thème : Éducation 3, Écologie 3, Pouvoir d'achat 3, Travail 3, Santé 1, Logement 3, Sécurité 3, Immigration 3, Institutions 3, Europe 3 (détail dans 02_themes et 05_site/data/mesures/le_pen_marine.json)
+Mesures retenues par thème : Éducation 3, Écologie 3, Pouvoir d'achat 3, Travail 3, Santé 2, Logement 3, Sécurité 3, Immigration 3, Institutions 3, Europe 3 (détail dans 02_themes et 05_site/data/mesures/le_pen_marine.json)
 Niveau de confiance des sources : Bon
 Sources de cette fiche :
 1. LCP, liste des candidats déjà en lice (14 octobre 2026) https://lcp.fr/actualites/presidentielle-2027-la-liste-des-candidats-deja-en-lice-et-des-pretendants-436373, consulté le 9 novembre 2026

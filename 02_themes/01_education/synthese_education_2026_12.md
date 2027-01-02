@@ -1,7 +1,7 @@
 # 🎓 Éducation : synthèse comparée
 
 Thème : Éducation
-Date de mise à jour : 2026-12-18
+Date de mise à jour : 2026-12-24
 Fichier généré par 05_site/build.mjs à partir de 05_site/data. Ne pas modifier à la main : modifier les JSON.
 
 ## Nathalie Arthaud (Lutte ouvrière)
@@ -26,6 +26,7 @@ Non communiqué.
 
 1. Supprimer et remplacer Parcoursup, en tenant mieux compte des épreuves du bac et avec une épreuve de spécialité pour l'orientation. (Mesure non chiffrée par le parti) Source : Sud Radio, Olivier Becht : « Je suis candidat à l'élection présidentielle et j'irai jusqu'au bout », 2026-10-11, https://www.sudradio.fr/politique/olivier-becht-je-suis-candidat-a-lelection-presidentielle-et-jirai-jusquau-bout (consulté le 2026-11-09)
 2. Décentraliser la gestion des enseignants et donner plus d'autonomie aux établissements, sans régionaliser les programmes. (Mesure non chiffrée par le parti) Source : Sud Radio, Olivier Becht : « Je suis candidat à l'élection présidentielle et j'irai jusqu'au bout », 2026-10-11, https://www.sudradio.fr/politique/olivier-becht-je-suis-candidat-a-lelection-presidentielle-et-jirai-jusquau-bout (consulté le 2026-11-09)
+3. Garantir qu'un enseignant soit présent devant chaque classe. (Mesure non chiffrée par le parti) Source : Sud Radio, Olivier Becht : « Je suis candidat à l'élection présidentielle et j'irai jusqu'au bout », 2026-10-11, https://www.sudradio.fr/politique/olivier-becht-je-suis-candidat-a-lelection-presidentielle-et-jirai-jusquau-bout (consulté le 2026-12-24)
 
 ## Xavier Bertrand (Nous France)
 

@@ -306,12 +306,19 @@
 
   // ---------- 3. Panneau latéral ----------
   function etapeLib() {
-    return { chargement: 'chargement', consigne: 'consigne', bloque: 'je n\'y arrive pas', tache: 'tache ' + ((etat.tache || 0) + 1), questions: 'question ' + ((etat.question || 0) + 1), finales: 'question finale ' + ((etat.question || 0) + 1), merci: 'remerciement' }[etat.etape] || etat.etape;
+    return { chargement: 'chargement', consigne: 'consigne', bloque: 'je n\'y arrive pas', tache: 'tache ' + ((etat.tache || 0) + 1), questions: 'question ' + ((etat.question || 0) + 1), avis: 'avis général proposé', finales: 'question finale ' + ((etat.question || 0) + 1), merci: 'remerciement' }[etat.etape] || etat.etape;
   }
   var fond = null;
+  // Double tap : le second tap tombe sur le bouton apparu sous le doigt. Sur l'écran intermédiaire, le remerciement
+  // et au retour à la dernière question, les clics (souris, doigt) sont ignorés juste après l'affichage. Le clavier (detail à 0) n'est pas concerné.
+  var DELAI_DOUBLE_TAP = 600, protegeJusque = 0;
+  function ignorerDoubleTap(e) {
+    if (e.detail > 0 && Date.now() < protegeJusque) { e.preventDefault(); e.stopPropagation(); }
+  }
   function afficherPanneau(focus) {
     if (!panneau) {
       panneau = el('aside', { class: 'tu-panneau', 'aria-label': 'Test de la version bêta' });
+      panneau.addEventListener('click', ignorerDoubleTap, true);
       document.body.appendChild(panneau);
     }
     // Le panneau se pose par dessus la page : la page ne bouge jamais (ni l'en-tête, ni la position de lecture).
@@ -328,15 +335,16 @@
       document.body.insertBefore(fond, panneau);
     } else if (reduit && fond) { fond.remove(); fond = null; }
     panneau.textContent = '';
-    var titre = { consigne: 'Test de la version bêta', tache: 'Votre mission, étape ' + ((etat.tache || 0) + 1) + ' sur ' + (etat.scenario ? SCENARIOS[etat.scenario].taches.length : ''), bloque: 'Votre mission', questions: 'Quelques questions', finales: 'Dernières questions', merci: 'Terminé' }[etat.etape] || 'Test de la version bêta';
+    var titre = { consigne: 'Test de la version bêta', tache: 'Votre mission, étape ' + ((etat.tache || 0) + 1) + ' sur ' + (etat.scenario ? SCENARIOS[etat.scenario].taches.length : ''), bloque: 'Votre mission', questions: 'Quelques questions', avis: 'Encore un instant', finales: 'Dernières questions', merci: 'Terminé' }[etat.etape] || 'Test de la version bêta';
     var tete = el('div', { class: 'tu-tete' }, [el('p', { class: 'tu-tete-t', text: titre })]);
     if (etat.etape !== 'merci') tete.appendChild(bouton('Quitter le test', 'tu-quitter', ouvrirConfirmation, { 'aria-haspopup': 'dialog' }));
     else tete.appendChild(bouton('Fermer', 'tu-quitter', fermerApresMerci));
     var corps = el('div', { class: 'tu-corps' });
     panneau.appendChild(tete);
     panneau.appendChild(corps);
-    ({ chargement: vueChargement, erreur: vueErreur, consigne: vueConsigne, tache: vueTache, bloque: vueBloque, questions: vueQuestion, finales: vueFinale, merci: vueMerci }[etat.etape] || vueChargement)(corps);
+    ({ chargement: vueChargement, erreur: vueErreur, consigne: vueConsigne, tache: vueTache, bloque: vueBloque, questions: vueQuestion, avis: vueAvis, finales: vueFinale, merci: vueMerci }[etat.etape] || vueChargement)(corps);
     if (focus) {
+      protegeJusque = etat.etape === 'avis' || etat.etape === 'merci' ? Date.now() + DELAI_DOUBLE_TAP : 0;
       var cible = corps.querySelector('h2, h3, [data-focus]');
       if (cible) { cible.setAttribute('tabindex', '-1'); cible.focus({ preventScroll: true }); }
     }
@@ -553,10 +561,28 @@
   // une autre situation passe directement des questions du scénario au remerciement.
   function vueQuestion(c) {
     var s = SCENARIOS[etat.scenario], dejaFinales = lire('localStorage', LS.finales, false);
-    ecranQuestion(c, s.questions, function (k) { return 's' + etat.scenario + '_q' + (k + 1); }, function (k) { return k === 0 ? 'note' : 'texte'; }, dejaFinales ? 'Envoyer mes réponses' : 'Question suivante', function () {
+    ecranQuestion(c, s.questions, function (k) { return 's' + etat.scenario + '_q' + (k + 1); }, function (k) { return k === 0 ? 'note' : 'texte'; }, dejaFinales ? 'Envoyer mes réponses' : 'Terminer cette partie', function () {
       if (dejaFinales) { terminer(); return; }
-      etat.etape = 'finales'; etat.question = 0; sauver(); afficherPanneau(true);
+      etat.etape = 'avis'; sauver(); afficherPanneau(true);
     });
+  }
+  // Écran intermédiaire (ticket 129) : fin des questions sur le scénario, le testeur choisit de donner ou non
+  // son avis sur le site en général. S'arrêter là termine normalement le test, sans marquer FINALES comme posées.
+  function vueAvis(c) {
+    c.appendChild(el('h2', { text: 'Merci pour vos réponses sur ce scénario\u00a0!' }));
+    c.appendChild(el('p', { text: 'Pouvez vous rester encore avec nous pour nous donner votre avis sur ce site en général\u00a0?' }));
+    c.appendChild(el('p', { class: 'tu-mini', text: 'Il reste ' + FINALES.length + ' questions courtes. Vous pouvez passer celles que vous voulez.' }));
+    c.appendChild(el('div', { class: 'tu-actions tu-colonne' }, [
+      bouton('Oui, je continue', 'tu-btn tu-plein', function () {
+        noter('step', 'avis_general_accepte');
+        etat.etape = 'finales'; etat.question = 0; sauver(); afficherPanneau(true);
+      }),
+      bouton('Non, je m\'arrête là', 'tu-btn', function () { noter('step', 'avis_general_refuse'); terminer(); }),
+    ]));
+    c.appendChild(el('div', { class: 'tu-liens' }, [bouton('Revenir à la question précédente', 'tu-lien', function () {
+      etat.etape = 'questions'; etat.question = SCENARIOS[etat.scenario].questions.length - 1; sauver(); afficherPanneau(true);
+      protegeJusque = Date.now() + DELAI_DOUBLE_TAP;
+    })]));
   }
   function vueFinale(c) {
     ecranQuestion(c, FINALES, function (k) { return FINALES[k].cle; }, function (k) { return FINALES[k].type; }, 'Envoyer mes réponses', terminer);
