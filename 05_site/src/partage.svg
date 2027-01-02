@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#fff"/>
+<g transform="translate(110 203) scale(8)"><rect x="1" y="1" width="26" height="11" rx="2" fill="#3A35C8"/><rect x="1.75" y="16.75" width="24.5" height="9.5" rx="2" fill="none" stroke="#3A35C8" stroke-width="1.5" stroke-dasharray="4 3"/></g>
+<g font-family="Bricolage Grotesque" font-weight="800" fill="#17162B">
+<text x="390" y="300" font-size="86">Programmes</text><text x="390" y="400" font-size="86">2027</text>
+</g>
+<text x="600" y="555" text-anchor="middle" font-family="Bricolage Grotesque" font-size="36" fill="#3A35C8">demandez-le-programme.fr</text>
+</svg>

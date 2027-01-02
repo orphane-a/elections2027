@@ -273,6 +273,14 @@ function page({ fichier, titre, description, courant, corps, scripts = false }) 
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${urlPage(fichier)}">
 <meta property="og:url" content="${urlPage(fichier)}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${esc(titre)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:image" content="${SITE_URL}/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo Programmes 2027">
+<meta name="twitter:card" content="summary_large_image">
 ${PREPROD ?'<meta name="robots" content="noindex, nofollow">\n' : ''}<link rel="stylesheet" href="style.css">${TESTS ? '\n<link rel="stylesheet" href="tests-utilisateurs.css">' : ''}
 <script>document.documentElement.classList.add('js')</script>
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent(LOGO_SVG.replace('aria-hidden="true"', 'xmlns="http://www.w3.org/2000/svg"'))}">
@@ -1070,6 +1078,7 @@ fs.mkdirSync(path.join(OUT, 'fonts'), { recursive: true });
 for (const f of fs.readdirSync(OUT)) if (f.endsWith('.html')) fs.rmSync(path.join(OUT, f));
 fs.copyFileSync(path.join(ICI, 'src', 'style.css'), path.join(OUT, 'style.css'));
 fs.copyFileSync(path.join(ICI, 'src', 'app.js'), path.join(OUT, 'app.js'));
+fs.copyFileSync(path.join(ICI, 'src', 'partage.png'), path.join(OUT, 'partage.png'));
 for (const f of ['tests-utilisateurs.js', 'tests-utilisateurs.css', 'tests-utilisateurs.json']) fs.rmSync(path.join(OUT, f), { force: true });
 if (TESTS) for (const f of ['tests-utilisateurs.js', 'tests-utilisateurs.css']) fs.copyFileSync(path.join(ICI, 'src', f), path.join(OUT, f));
 fs.rmSync(path.join(OUT, 'img'), { recursive: true, force: true });
